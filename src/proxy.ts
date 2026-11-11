@@ -24,5 +24,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|api/context|api/doohsight-market|api/ai-fill|icon.svg|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|gif)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|api/context|api/doohsight-market|api/ai-fill|api/keepalive|icon.svg|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|gif)$).*)"],
 };
