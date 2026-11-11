@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { PrivacyRibbon } from "@/components/PrivacyRibbon";
+import { getPublishedPosts } from "@/lib/blog-data";
 import { COUNTS } from "@/lib/calculators/data";
 import { buildSearchIndex } from "@/lib/search-index";
 import { BASE_OPEN_GRAPH, siteJsonLd } from "@/lib/seo";
@@ -32,7 +33,7 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sora.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body className="flex min-h-dvh flex-col">
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={siteJsonLd()} />
         <Backdrop />
         <AuthProvider>
-          <Header searchIndex={buildSearchIndex()} />
+          <Header searchIndex={buildSearchIndex(await getPublishedPosts())} />
           <main id="main" className="flex-1">
             {children}
           </main>

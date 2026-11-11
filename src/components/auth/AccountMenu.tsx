@@ -3,7 +3,25 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { getBrowserSupabase } from "@/lib/supabase/client";
 import { useAuth } from "./AuthProvider";
+
+/** True when the signed-in user can use the blog CMS. Only decides whether to show the link; the database enforces access. */
+function useIsBlogEditor() {
+  const { user } = useAuth();
+  const [editor, setEditor] = useState(false);
+  useEffect(() => {
+    if (!user) return setEditor(false);
+    let alive = true;
+    getBrowserSupabase()
+      ?.rpc("is_blog_editor")
+      .then(({ data }) => alive && setEditor(data === true));
+    return () => {
+      alive = false;
+    };
+  }, [user]);
+  return editor;
+}
 
 const btn = "inline-flex h-10 shrink-0 items-center bg-accent px-5 font-display text-sm font-semibold text-on-accent transition-colors hover:bg-accent-strong rounded-full";
 
@@ -14,6 +32,7 @@ export function AccountMenu({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const menuId = useId();
+  const isEditor = useIsBlogEditor();
 
   useEffect(() => {
     if (!open) return;
@@ -60,6 +79,11 @@ export function AccountMenu({ className = "" }: { className?: string }) {
           <Link href="/saved" onClick={() => setOpen(false)} className="block px-4 py-3 font-display font-semibold hover:bg-accent-soft">
             My saved items
           </Link>
+          {isEditor && (
+            <Link href="/admin/blog" onClick={() => setOpen(false)} className="block border-t border-line px-4 py-3 font-display font-semibold hover:bg-accent-soft">
+              Blog CMS
+            </Link>
+          )}
           <button
             type="button"
             onClick={async () => {
@@ -82,6 +106,7 @@ export function AccountMenu({ className = "" }: { className?: string }) {
 export function MobileAccount() {
   const { user, signOut } = useAuth();
   const router = useRouter();
+  const isEditor = useIsBlogEditor();
   if (!user) {
     return (
       <Link href="/login" className="inline-flex h-12 items-center justify-center bg-red font-display font-semibold text-white hover:bg-red-strong rounded-full">
@@ -107,6 +132,11 @@ export function MobileAccount() {
           Sign out
         </button>
       </div>
+      {isEditor && (
+        <Link href="/admin/blog" className="glass mt-2 flex h-12 items-center justify-center rounded-full font-display font-semibold">
+          Blog CMS
+        </Link>
+      )}
     </div>
   );
 }

@@ -2,8 +2,8 @@
 // Pure functions so ranking can be unit-tested; the index is built on the
 // server and handed to the client header as a small JSON prop.
 
-export type SearchGroup = "Buy-Side" | "Sell-Side" | "Pages";
-export const GROUP_ORDER: SearchGroup[] = ["Buy-Side", "Sell-Side", "Pages"];
+export type SearchGroup = "Buy-Side" | "Sell-Side" | "Pages" | "Blog";
+export const GROUP_ORDER: SearchGroup[] = ["Buy-Side", "Sell-Side", "Pages", "Blog"];
 
 export type SearchEntry = {
   group: SearchGroup;

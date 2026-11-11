@@ -88,6 +88,11 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "Governance",
         blurb: "AI in advertising: disclosure, platform policy, data and consent.",
       },
+      {
+        href: "/blog",
+        label: "Blog",
+        blurb: "Practical articles on ad metrics, pricing and planning, linked to the calculators.",
+      },
     ],
   },
 ];

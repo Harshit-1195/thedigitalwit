@@ -1,3 +1,4 @@
+import { postHref, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { NAV_GROUPS, SITE, SITE_URL } from "./site";
@@ -44,14 +45,20 @@ function toolsSection() {
   return NAV_GROUPS.map((g) => [`## ${g.label}`, "", ...g.links.map((l) => `- [${l.label}](${url(l.href)}): ${l.blurb}`)].join("\n")).join("\n\n");
 }
 
+function blogSection(posts: BlogSummary[]) {
+  posts = posts.filter((p) => !p.noindex);
+  if (!posts.length) return "";
+  return ["## Blog", "", ...posts.map((p) => `- [${p.title}](${url(postHref(p.slug))}): ${p.description}`)].join("\n");
+}
+
 const OPTIONAL = `## Optional
 
 - [Privacy policy](${url("/privacy")}): what data the site collects and why.
 - [Terms of use](${url("/terms")}): results are estimates, not professional advice.
 - [Full calculator reference](${url("/llms-full.txt")}): every formula and explanation in one file.`;
 
-export function llmsTxt() {
-  return [INTRO, toolsSection(), sideSection("buy", false), sideSection("sell", false), OPTIONAL].join("\n\n") + "\n";
+export function llmsTxt(posts: BlogSummary[] = []) {
+  return [INTRO, toolsSection(), sideSection("buy", false), sideSection("sell", false), blogSection(posts), OPTIONAL].filter(Boolean).join("\n\n") + "\n";
 }
 
 export function llmsFullTxt() {

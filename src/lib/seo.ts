@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { ALL_PAGES, SITE, SITE_URL } from "./site";
@@ -9,17 +10,36 @@ const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${SI
 
 export const BASE_OPEN_GRAPH = { type: "website", siteName: SITE.name, locale: "en_US" } as const;
 
+type ArticleMeta = { published: string; modified?: string; tags: string[]; authors: string[]; image?: { url: string; alt: string } };
+
 /**
  * Adds the canonical URL, Open Graph and Twitter card fields to a page's metadata.
  * A page-level `openGraph` replaces the layout's wholesale (image included), so it is rebuilt in full here.
  */
-export function pageMetadata(path: string, meta: Metadata, { noindex = false } = {}): Metadata {
+export function pageMetadata(path: string, meta: Metadata, { noindex = false, article }: { noindex?: boolean; article?: ArticleMeta } = {}): Metadata {
+  const image = article?.image ?? OG_IMAGE;
   return {
     ...meta,
     alternates: { canonical: path },
-    openGraph: { ...BASE_OPEN_GRAPH, url: path, images: [OG_IMAGE] },
-    twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
-    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    openGraph: article
+      ? {
+          ...BASE_OPEN_GRAPH,
+          type: "article",
+          url: path,
+          images: [image],
+          publishedTime: article.published,
+          modifiedTime: article.modified,
+          authors: article.authors,
+          tags: article.tags,
+        }
+      : { ...BASE_OPEN_GRAPH, url: path, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", images: [image.url] },
+    ...(noindex
+      ? { robots: { index: false, follow: true } }
+      : article
+        ? // Lets Google show a large image preview for articles (Discover and article results).
+          { robots: { index: true, follow: true, "max-image-preview": "large", googleBot: { index: true, follow: true, "max-image-preview": "large" } } }
+        : {}),
   };
 }
 
@@ -83,5 +103,60 @@ export function toolJsonLd(path: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [webApp(link.label, path, link.blurb), breadcrumbs([{ name: "Home", path: "/" }, { name: link.label, path }])],
+  };
+}
+
+export function blogIndexJsonLd(posts: BlogSummary[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${abs(BLOG_PATH)}#blog`,
+        name: `${SITE.name} blog`,
+        url: abs(BLOG_PATH),
+        publisher: { "@id": PUBLISHER["@id"] },
+        blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: abs(postHref(p.slug)), datePublished: p.published_at })),
+      },
+      breadcrumbs([{ name: "Home", path: "/" }, { name: "Blog", path: BLOG_PATH }]),
+    ],
+  };
+}
+
+/** BlogPosting per Google's Article structured data guidance: headline, images, dates and a named author. */
+export function blogPostJsonLd(post: BlogPost) {
+  const path = postHref(post.slug);
+  const author = {
+    "@type": "Person",
+    name: post.author_name,
+    ...(post.author_url ? { url: post.author_url } : {}),
+    ...(post.author_role ? { jobTitle: post.author_role } : {}),
+    ...(post.author_bio ? { description: post.author_bio } : {}),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        url: abs(path),
+        mainEntityOfPage: abs(path),
+        image: [post.cover_image_url ?? abs("/opengraph-image")],
+        datePublished: post.published_at,
+        dateModified: lastModified(post),
+        author: post.author_name ? [author] : [{ "@id": PUBLISHER["@id"] }],
+        publisher: { "@id": PUBLISHER["@id"] },
+        keywords: post.tags.join(", "),
+        wordCount: wordCount(post.body),
+        inLanguage: "en",
+        isPartOf: { "@id": `${abs(BLOG_PATH)}#blog` },
+      },
+      breadcrumbs([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: BLOG_PATH },
+        { name: post.title, path },
+      ]),
+    ],
   };
 }

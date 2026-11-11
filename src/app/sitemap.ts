@@ -1,13 +1,22 @@
 import type { MetadataRoute } from "next";
+import { lastModified, postHref } from "@/lib/blog";
+import { getPublishedPosts } from "@/lib/blog-data";
 import { calculatorHref, SIDES, type Side } from "@/lib/calculators/data";
 import { ALL_PAGES, SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = ALL_PAGES.filter((p) => p.href !== "/saved" && p.href !== "/login").map((p) => p.href);
   const calculators = (["buy", "sell"] as Side[]).flatMap((side) => SIDES[side].calculators.map((c) => calculatorHref(side, c.id)));
-  return [...pages, ...calculators].map((path) => ({
+  const fixed = [...pages, ...calculators].map<MetadataRoute.Sitemap[number]>((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "monthly",
     priority: path === "/" ? 1 : path.includes("/calculators/") ? 0.6 : 0.8,
   }));
+  // Posts marked noindex stay out: a sitemap should list only pages you want indexed.
+  const posts = (await getPublishedPosts())
+    .filter((p) => !p.noindex)
+    .map<MetadataRoute.Sitemap[number]>((p) => ({ url: `${SITE_URL}${postHref(p.slug)}`, lastModified: lastModified(p), changeFrequency: "monthly", priority: 0.7 }));
+  return [...fixed, ...posts];
 }
