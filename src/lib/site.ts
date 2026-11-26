@@ -1,3 +1,5 @@
+import { SERVICES, serviceHref } from "./agency";
+
 // Single source for navigation. Header, footer, home index and (Phase 4)
 // header search all read from here, so a page is added in one place.
 
@@ -21,10 +23,18 @@ export const SITE_URL = (
 
 export const SITE = {
   name: "thedigitalwit",
-  tagline: "The free reference hub for digital advertising.",
-  /** Shown on the privacy policy and terms; the only public contact route. */
+  tagline: "Media buying across programmatic, social, CTV, retail media, DOOH and earned media, led by AI, data and audience behaviour.",
+  /** Shown on the contact page, privacy policy and terms. */
   contactEmail: "hello@thedigitalwit.com",
+  /** "Book a meeting" link (Calendly, Google Calendar, etc). The button is hidden while this is empty. */
+  bookingUrl: "",
+  /** WhatsApp number in international format, digits only (e.g. "971501234567"). The button is hidden while empty. */
+  whatsapp: "",
 } as const;
+
+export function whatsappHref(text = "Hi thedigitalwit, I'd like to talk about media buying.") {
+  return SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}` : "";
+}
 
 export const PILLARS = {
   buy: {
@@ -100,6 +110,10 @@ export const NAV_GROUPS: NavGroup[] = [
 // Every top-level page, for the footer and (Phase 4) search.
 export const ALL_PAGES: NavLink[] = [
   { href: "/", label: "Home", blurb: SITE.tagline },
+  { href: "/services", label: "Services", blurb: "Programmatic, paid social, CTV, retail media, DOOH and earned media." },
+  ...SERVICES.map((s) => ({ href: serviceHref(s.slug), label: s.name, blurb: s.short })),
+  { href: "/contact", label: "Contact", blurb: "Request a proposal, book a meeting or message us on WhatsApp." },
+  { href: "/tools", label: "Free tools", blurb: "KPI calculators, media mix model, planning and creative tools. Free, no login." },
   { href: PILLARS.buy.href, label: "Buy-Side calculators", blurb: PILLARS.buy.blurb },
   { href: PILLARS.sell.href, label: "Sell-Side calculators", blurb: PILLARS.sell.blurb },
   ...NAV_GROUPS.flatMap((g) => g.links),

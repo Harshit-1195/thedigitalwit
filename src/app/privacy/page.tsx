@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/privacy", {
   description: "What data thedigitalwit collects, why, who processes it, how long it is kept, and your rights wherever you live.",
 });
 
-const UPDATED = "1 November 2026";
+const UPDATED = "26 November 2026";
 
 const SECTIONS = [
   { id: "summary", label: "The short version" },
@@ -99,6 +99,14 @@ export default function PrivacyPage() {
             search term, not your IP address or account. Results are cached in server memory for a short time.
           </p>
         </Sub>
+        <Sub title="When you send an enquiry">
+          <p>
+            If you use the form on our <Link href="/contact" className="underline underline-offset-4">contact page</Link>, we
+            store your name, work email, company, and anything else you choose to give: website, main market, channels of
+            interest, budget range and your message. We also record the page you came from. We use this only to reply to you
+            and discuss working together.
+          </p>
+        </Sub>
         <Sub title="What stays on your device">
           <p>
             Creative files you preview, spreadsheets or pasted data in the Media Mix Model, and numbers you type into the
@@ -146,6 +154,10 @@ export default function PrivacyPage() {
             interests).
           </li>
           <li>
+            <strong>To answer enquiries about our agency services</strong> sent through the contact form, with your consent
+            and to take steps you ask for before entering a contract. You can withdraw consent at any time by emailing us.
+          </li>
+          <li>
             <strong>To reply when you contact us</strong>, and to meet legal obligations.
           </li>
         </List>
@@ -166,7 +178,7 @@ export default function PrivacyPage() {
             <strong>Vercel</strong>: website hosting and request logs.
           </li>
           <li>
-            <strong>Supabase</strong>: sign-in, sign-in emails and the database for saved items.
+            <strong>Supabase</strong>: sign-in, sign-in emails and the database for saved items, blog posts and enquiries.
           </li>
           <li>
             <strong>Anthropic</strong>: reads &ldquo;Describe your case&rdquo; text. Under its commercial terms, Anthropic
@@ -195,6 +207,10 @@ export default function PrivacyPage() {
           <li>
             <strong>Account and saved items:</strong> until you delete them or ask us to delete your account. You can delete
             saved items yourself from <Link href="/saved" className="underline underline-offset-4">My saved items</Link>.
+          </li>
+          <li>
+            <strong>Enquiries:</strong> for up to 24 months after our last contact with you, unless we start working together,
+            or sooner if you ask us to delete them.
           </li>
           <li>
             <strong>Request logs:</strong> for the short period set by our hosting provider, usually days to a few weeks.

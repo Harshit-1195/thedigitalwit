@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
+import { REGIONS, SERVICES, serviceHref, type Service } from "./agency";
 import { ALL_PAGES, SITE, SITE_URL } from "./site";
 
 // Search and share metadata shared by every page, plus schema.org JSON-LD builders.
 
-const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE.name}: free ad KPI calculators and media tools` };
+const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE.name}: media buying agency and free advertising tools` };
 
 export const BASE_OPEN_GRAPH = { type: "website", siteName: SITE.name, locale: "en_US" } as const;
 
@@ -156,6 +157,72 @@ export function blogPostJsonLd(post: BlogPost) {
         { name: "Home", path: "/" },
         { name: "Blog", path: BLOG_PATH },
         { name: post.title, path },
+      ]),
+    ],
+  };
+}
+
+/* ---------------- Agency ---------------- */
+
+const AREAS = REGIONS.map((r) => ({ "@type": "Place", name: r.name }));
+
+/** Homepage: the agency as a ProfessionalService offering each channel. */
+export function agencyJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": `${SITE_URL}/#agency`,
+        name: SITE.name,
+        url: `${SITE_URL}/`,
+        description: SITE.tagline,
+        email: SITE.contactEmail,
+        parentOrganization: { "@id": PUBLISHER["@id"] },
+        areaServed: AREAS,
+        knowsAbout: [...SERVICES.map((s) => s.name), "Media buying", "Audience targeting", "Marketing data and AI"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Media buying services",
+          itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: abs(serviceHref(s.slug)) } })),
+        },
+      },
+    ],
+  };
+}
+
+export function servicesIndexJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        name: "Media buying services",
+        itemListElement: SERVICES.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: abs(serviceHref(s.slug)) })),
+      },
+      breadcrumbs([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]),
+    ],
+  };
+}
+
+export function serviceJsonLd(s: Service) {
+  const path = serviceHref(s.slug);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: `${s.name} media buying`,
+        serviceType: s.name,
+        description: s.intro,
+        url: abs(path),
+        provider: { "@id": PUBLISHER["@id"] },
+        areaServed: AREAS,
+      },
+      breadcrumbs([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: s.name, path },
       ]),
     ],
   };

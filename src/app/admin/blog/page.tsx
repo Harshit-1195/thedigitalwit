@@ -24,9 +24,14 @@ export default async function AdminBlogPage() {
           <p className="eyebrow text-accent">Blog CMS</p>
           <h1 className="mt-3 text-[clamp(2.5rem,6vw,4rem)] font-extrabold">Posts</h1>
         </div>
-        <Link href="/admin/blog/new" className="inline-flex h-11 items-center rounded-full bg-accent px-6 font-display font-semibold text-on-accent hover:bg-accent-strong">
-          New post
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/admin/leads" className="glass inline-flex h-11 items-center rounded-full px-5 font-display text-sm font-semibold">
+            Enquiries
+          </Link>
+          <Link href="/admin/blog/new" className="inline-flex h-11 items-center rounded-full bg-accent px-6 font-display font-semibold text-on-accent hover:bg-accent-strong">
+            New post
+          </Link>
+        </div>
       </div>
 
       {error && <p className="mt-6 rounded-2xl bg-red-soft px-4 py-3 text-sm">Couldn&rsquo;t load posts: {error.message}</p>}

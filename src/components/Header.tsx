@@ -5,10 +5,34 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { SearchEntry } from "@/lib/search";
+import { SERVICES, serviceHref } from "@/lib/agency";
 import { NAV_GROUPS, PILLARS, isActive, type NavGroup } from "@/lib/site";
 import { AccountMenu, MobileAccount } from "./auth/AccountMenu";
 import { HeaderSearch } from "./HeaderSearch";
 import { Wordmark } from "./Wordmark";
+
+const SERVICES_GROUP: NavGroup = {
+  label: "Services",
+  links: [
+    ...SERVICES.map((sv) => ({ href: serviceHref(sv.slug), label: sv.name, blurb: sv.short })),
+    { href: "/services", label: "All services", blurb: "How the channels work together in one plan." },
+  ],
+};
+
+// Desktop: agency services first, then the free toolkit (calculators and tools in one menu), then knowledge.
+const DESKTOP_GROUPS: NavGroup[] = [
+  SERVICES_GROUP,
+  {
+    label: "Free tools",
+    links: [
+      { href: "/tools", label: "All free tools", blurb: "Every calculator and tool on one page." },
+      { href: PILLARS.buy.href, label: "Buy-side calculators", blurb: PILLARS.buy.blurb },
+      { href: PILLARS.sell.href, label: "Sell-side calculators", blurb: PILLARS.sell.blurb },
+      ...NAV_GROUPS.filter((g) => g.label !== "Knowledge").flatMap((g) => g.links),
+    ],
+  },
+  ...NAV_GROUPS.filter((g) => g.label === "Knowledge"),
+];
 
 export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const pathname = usePathname();
@@ -37,12 +61,16 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
         </Link>
 
         <nav aria-label="Main" className="ml-6 hidden items-center gap-1 lg:ml-1 lg:flex lg:gap-0 xl:ml-6 xl:gap-1">
-          <PillarLink href={PILLARS.buy.href} label={PILLARS.buy.label} tone="red" active={isActive(pathname, PILLARS.buy.href)} />
-          <PillarLink href={PILLARS.sell.href} label={PILLARS.sell.label} tone="charcoal" active={isActive(pathname, PILLARS.sell.href)} />
-          <span aria-hidden className="mx-1 h-6 w-px bg-line xl:mx-2" />
-          {NAV_GROUPS.map((g) => (
+          {DESKTOP_GROUPS.map((g) => (
             <NavDropdown key={g.label} group={g} pathname={pathname} />
           ))}
+          <Link
+            href="/contact"
+            aria-current={isActive(pathname, "/contact") ? "page" : undefined}
+            className="inline-flex h-10 items-center px-2 font-display text-[0.95rem] font-medium tracking-tight whitespace-nowrap hover:text-accent-strong aria-[current=page]:text-accent-strong xl:px-3"
+          >
+            Contact
+          </Link>
         </nav>
 
         <div className="ml-auto hidden w-full max-w-64 min-w-40 lg:block">
@@ -78,28 +106,19 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
             <div className="wrap flex flex-col gap-8 py-6">
               <HeaderSearch index={searchIndex} />
               <nav aria-label="Main" className="flex flex-col gap-8">
-                <div className="grid grid-cols-2 gap-3">
-                  <MobilePillar href={PILLARS.buy.href} label={PILLARS.buy.label} sell={false} />
-                  <MobilePillar href={PILLARS.sell.href} label={PILLARS.sell.label} sell />
+                <Link href="/contact" className="inline-flex h-14 items-center justify-between rounded-full bg-red px-6 font-display text-lg font-semibold text-white">
+                  Request a proposal <span aria-hidden>→</span>
+                </Link>
+                <MobileGroup group={SERVICES_GROUP} pathname={pathname} />
+                <div>
+                  <p className="eyebrow mb-3 text-muted">Free calculators</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <MobilePillar href={PILLARS.buy.href} label={PILLARS.buy.label} sell={false} />
+                    <MobilePillar href={PILLARS.sell.href} label={PILLARS.sell.label} sell />
+                  </div>
                 </div>
                 {NAV_GROUPS.map((g) => (
-                  <div key={g.label}>
-                    <p className="eyebrow mb-3 text-muted">{g.label}</p>
-                    <ul className="border-t border-line">
-                      {g.links.map((l) => (
-                        <li key={l.href} className="border-b border-line">
-                          <Link
-                            href={l.href}
-                            aria-current={isActive(pathname, l.href) ? "page" : undefined}
-                            className="flex items-center justify-between py-3 font-display text-xl font-semibold tracking-tight aria-[current=page]:text-red"
-                          >
-                            {l.label}
-                            <span aria-hidden>→</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <MobileGroup key={g.label} group={g} pathname={pathname} />
                 ))}
               </nav>
               <MobileAccount />
@@ -111,20 +130,25 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
   );
 }
 
-function PillarLink({ href, label, tone, active }: { href: string; label: string; tone: "red" | "charcoal"; active: boolean }) {
+function MobileGroup({ group, pathname }: { group: NavGroup; pathname: string }) {
   return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className="group relative inline-flex h-10 items-center gap-2 px-2 font-display whitespace-nowrap xl:px-3 text-[0.95rem] font-semibold tracking-tight"
-    >
-      <span aria-hidden className={`size-2 ${tone === "red" ? "bg-red" : "bg-charcoal"}`} />
-      {label}
-      <span
-        aria-hidden
-        className={`absolute inset-x-2 -bottom-px h-0.5 xl:inset-x-3 origin-left transition-transform ${tone === "red" ? "bg-red" : "bg-charcoal"} ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
-      />
-    </Link>
+    <div>
+      <p className="eyebrow mb-3 text-muted">{group.label}</p>
+      <ul className="border-t border-line">
+        {group.links.map((l) => (
+          <li key={l.href} className="border-b border-line">
+            <Link
+              href={l.href}
+              aria-current={isActive(pathname, l.href) ? "page" : undefined}
+              className="flex items-center justify-between py-3 font-display text-xl font-semibold tracking-tight aria-[current=page]:text-red"
+            >
+              {l.label}
+              <span aria-hidden>→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

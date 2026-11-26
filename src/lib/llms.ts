@@ -1,4 +1,5 @@
 import { postHref, type BlogSummary } from "./blog";
+import { SERVICES, serviceHref } from "./agency";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { NAV_GROUPS, SITE, SITE_URL } from "./site";
@@ -10,9 +11,11 @@ const url = (path: string) => `${SITE_URL}${path}`;
 
 const INTRO = `# ${SITE.name}
 
-> ${SITE.tagline} KPI calculators for media buyers and publishers, plus planning, measurement and creative tools. No paywall and no login needed; most tools run entirely in the browser.
+> ${SITE.tagline}
 
-Each calculator solves for any one of its values from the others, shows the formula and a worked example. Benchmarks and default values on the site are illustrative starting points, not verified industry data.`;
+${SITE.name} is a media and advertising agency. It plans and buys programmatic, paid social, connected TV, e-commerce and retail media, digital out-of-home and earned media for B2B, B2C and D2C brands across the Americas, Europe, the GCC, Asia and the CIS, using AI, data and online audience behaviour to target likely buyers. Contact: ${SITE.contactEmail} or ${SITE_URL}/contact.
+
+The site also offers free tools with no paywall and no login: KPI calculators for media buyers and publishers, plus planning, measurement and creative tools. Each calculator solves for any one of its values from the others and shows the formula and a worked example. Benchmarks and default values are illustrative starting points, not verified industry data.`;
 
 function sideSection(side: Side, full: boolean) {
   const meta = SIDES[side];
@@ -41,8 +44,13 @@ function calculatorDetail(side: Side, c: Calculator) {
   ].join("\n");
 }
 
+function servicesSection() {
+  return ["## Agency services", "", `- [All services](${url("/services")})`, ...SERVICES.map((sv) => `- [${sv.name}](${url(serviceHref(sv.slug))}): ${sv.short}`), `- [Contact](${url("/contact")}): request a proposal.`].join("\n");
+}
+
 function toolsSection() {
-  return NAV_GROUPS.map((g) => [`## ${g.label}`, "", ...g.links.map((l) => `- [${l.label}](${url(l.href)}): ${l.blurb}`)].join("\n")).join("\n\n");
+  const hub = `## Free tools\n\n- [All free tools](${url("/tools")}): every calculator and tool on one page.`;
+  return hub + "\n\n" + NAV_GROUPS.map((g) => [`## ${g.label}`, "", ...g.links.map((l) => `- [${l.label}](${url(l.href)}): ${l.blurb}`)].join("\n")).join("\n\n");
 }
 
 function blogSection(posts: BlogSummary[]) {
@@ -58,7 +66,7 @@ const OPTIONAL = `## Optional
 - [Full calculator reference](${url("/llms-full.txt")}): every formula and explanation in one file.`;
 
 export function llmsTxt(posts: BlogSummary[] = []) {
-  return [INTRO, toolsSection(), sideSection("buy", false), sideSection("sell", false), blogSection(posts), OPTIONAL].filter(Boolean).join("\n\n") + "\n";
+  return [INTRO, servicesSection(), toolsSection(), sideSection("buy", false), sideSection("sell", false), blogSection(posts), OPTIONAL].filter(Boolean).join("\n\n") + "\n";
 }
 
 export function llmsFullTxt() {

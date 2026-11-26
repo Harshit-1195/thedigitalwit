@@ -1,13 +1,21 @@
 import Link from "next/link";
+import { SERVICES, serviceHref } from "@/lib/agency";
 import { NAV_GROUPS, PILLARS, SITE } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
 
 export function Footer() {
   const columns = [
     {
+      label: "Agency",
+      links: [
+        ...SERVICES.map((sv) => ({ href: serviceHref(sv.slug), label: sv.name })),
+        { href: "/contact", label: "Contact us" },
+      ],
+    },
+    {
       label: "Calculators",
       links: [
-        { href: "/", label: "Home" },
+        { href: "/tools", label: "All free tools" },
         { href: PILLARS.buy.href, label: "Buy-Side" },
         { href: PILLARS.sell.href, label: "Sell-Side" },
       ],
@@ -23,7 +31,7 @@ export function Footer() {
           <Link href="/" aria-label="thedigitalwit home">
             <Wordmark className="text-3xl! sm:text-4xl!" />
           </Link>
-          <p className="mt-4 max-w-xs text-white/70">{SITE.tagline} Free to use. Log in only to save your work.</p>
+          <p className="mt-4 max-w-xs text-white/70">{SITE.tagline}</p>
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">

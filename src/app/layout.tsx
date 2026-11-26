@@ -20,11 +20,10 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "thedigitalwit: free ad KPI calculators and media tools",
+    default: "thedigitalwit: media buying agency and free advertising tools",
     template: "%s · thedigitalwit",
   },
-  description:
-    `${COUNTS.total} free KPI calculators for media buyers and publishers, plus media mix modelling, GTM planning, creative specs and a 50-format Creative Studio. No login needed.`,
+  description: `Media and advertising agency for programmatic, social, CTV, retail media, DOOH and earned media, led by AI, data and audience behaviour. Plus ${COUNTS.total} free KPI calculators and planning tools.`,
   openGraph: BASE_OPEN_GRAPH,
   twitter: { card: "summary_large_image" },
 };
