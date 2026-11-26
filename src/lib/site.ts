@@ -1,4 +1,4 @@
-import { SERVICES, serviceHref } from "./agency";
+import { SERVICES, serviceHref, TARGETING } from "./agency";
 
 // Single source for navigation. Header, footer, home index and (Phase 4)
 // header search all read from here, so a page is added in one place.
@@ -23,7 +23,7 @@ export const SITE_URL = (
 
 export const SITE = {
   name: "thedigitalwit",
-  tagline: "Media buying across programmatic, social, CTV, retail media, DOOH and earned media, led by AI, data and audience behaviour.",
+  tagline: "Media buying agency for programmatic, social, CTV, audio, retail media, DOOH and earned media, with precise audience and geotargeting led by AI and data.",
   /** Shown on the contact page, privacy policy and terms. */
   contactEmail: "hello@thedigitalwit.com",
   /** "Book a meeting" link (Calendly, Google Calendar, etc). The button is hidden while this is empty. */
@@ -110,8 +110,9 @@ export const NAV_GROUPS: NavGroup[] = [
 // Every top-level page, for the footer and (Phase 4) search.
 export const ALL_PAGES: NavLink[] = [
   { href: "/", label: "Home", blurb: SITE.tagline },
-  { href: "/services", label: "Services", blurb: "Programmatic, paid social, CTV, retail media, DOOH and earned media." },
+  { href: "/services", label: "Services", blurb: "Programmatic, paid social, CTV, digital audio, retail media, DOOH and earned media." },
   ...SERVICES.map((s) => ({ href: serviceHref(s.slug), label: s.name, blurb: s.short })),
+  { href: TARGETING.path, label: TARGETING.name, blurb: "Geotargeting, geofencing, audience, intent, contextual and account-based targeting." },
   { href: "/contact", label: "Contact", blurb: "Request a proposal, book a meeting or message us on WhatsApp." },
   { href: "/tools", label: "Free tools", blurb: "KPI calculators, media mix model, planning and creative tools. Free, no login." },
   { href: PILLARS.buy.href, label: "Buy-Side calculators", blurb: PILLARS.buy.blurb },

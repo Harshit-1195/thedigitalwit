@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
-import { REGIONS, SERVICES, serviceHref, type Service } from "./agency";
+import { HOME_FAQS, REGIONS, SERVICES, serviceHref, TARGETING, type Service } from "./agency";
 import { ALL_PAGES, SITE, SITE_URL } from "./site";
 
 // Search and share metadata shared by every page, plus schema.org JSON-LD builders.
@@ -166,6 +166,15 @@ export function blogPostJsonLd(post: BlogPost) {
 
 const AREAS = REGIONS.map((r) => ({ "@type": "Place", name: r.name }));
 
+/** Question-and-answer markup. Google shows FAQ rich results only for some sites, but answer engines and AI assistants read it. */
+function faqPage(path: string, faqs: { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${abs(path)}#faq`,
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
 /** Homepage: the agency as a ProfessionalService offering each channel. */
 export function agencyJsonLd() {
   return {
@@ -180,13 +189,28 @@ export function agencyJsonLd() {
         email: SITE.contactEmail,
         parentOrganization: { "@id": PUBLISHER["@id"] },
         areaServed: AREAS,
-        knowsAbout: [...SERVICES.map((s) => s.name), "Media buying", "Audience targeting", "Marketing data and AI"],
+        slogan: "Media that finds the buyer.",
+        knowsAbout: [
+          ...SERVICES.map((s) => s.name),
+          "Media buying",
+          "Media planning",
+          "Geotargeting",
+          "Geofencing",
+          "Audience targeting",
+          "Contextual targeting",
+          "Account-based marketing",
+          "Marketing data and AI",
+        ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Media buying services",
-          itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: abs(serviceHref(s.slug)) } })),
+          itemListElement: [
+            ...SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.seoTitle, url: abs(serviceHref(s.slug)) } })),
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: TARGETING.name, url: abs(TARGETING.path) } },
+          ],
         },
       },
+      faqPage("/", HOME_FAQS),
     ],
   };
 }
@@ -212,17 +236,41 @@ export function serviceJsonLd(s: Service) {
     "@graph": [
       {
         "@type": "Service",
-        name: `${s.name} media buying`,
+        name: s.seoTitle,
         serviceType: s.name,
-        description: s.intro,
+        description: `${s.definition.a} ${s.intro}`,
         url: abs(path),
         provider: { "@id": PUBLISHER["@id"] },
         areaServed: AREAS,
       },
+      faqPage(path, [s.definition, ...s.faqs]),
       breadcrumbs([
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },
         { name: s.name, path },
+      ]),
+    ],
+  };
+}
+
+export function targetingJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: TARGETING.seoTitle,
+        serviceType: "Ad targeting and geotargeting",
+        description: `${TARGETING.definition.a} ${TARGETING.intro}`,
+        url: abs(TARGETING.path),
+        provider: { "@id": PUBLISHER["@id"] },
+        areaServed: AREAS,
+      },
+      faqPage(TARGETING.path, [TARGETING.definition, ...TARGETING.faqs]),
+      breadcrumbs([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: TARGETING.name, path: TARGETING.path },
       ]),
     ],
   };

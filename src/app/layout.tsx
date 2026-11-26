@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: "thedigitalwit: media buying agency and free advertising tools",
     template: "%s · thedigitalwit",
   },
-  description: `Media and advertising agency for programmatic, social, CTV, retail media, DOOH and earned media, led by AI, data and audience behaviour. Plus ${COUNTS.total} free KPI calculators and planning tools.`,
+  description: `Media buying agency for programmatic, social, CTV, audio, retail media, DOOH and earned media, with AI-led audience and geotargeting. Plus ${COUNTS.total} free KPI calculators and planning tools.`,
   openGraph: BASE_OPEN_GRAPH,
   twitter: { card: "summary_large_image" },
 };

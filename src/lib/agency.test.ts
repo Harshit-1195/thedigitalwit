@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { SERVICES } from "./agency";
+import { HOME_FAQS, SERVICES, TARGETING } from "./agency";
 import { SIDES } from "./calculators/data";
 import { validateLead, type LeadInput } from "./leads";
-import { llmsTxt } from "./llms";
+import { llmsFullTxt, llmsTxt } from "./llms";
+import { agencyJsonLd, serviceJsonLd, targetingJsonLd } from "./seo";
 import { ALL_PAGES } from "./site";
 
 const ok: LeadInput = {
@@ -27,10 +28,47 @@ describe("agency content", () => {
 
   it("lists services, contact and the tools hub in the page index and llms.txt", () => {
     const hrefs = ALL_PAGES.map((p) => p.href);
-    for (const h of ["/services", "/contact", "/tools", ...SERVICES.map((s) => `/services/${s.slug}`)]) {
+    for (const h of ["/services", "/contact", "/tools", "/targeting", ...SERVICES.map((s) => `/services/${s.slug}`)]) {
       expect(hrefs).toContain(h);
       expect(llmsTxt()).toContain(`${h})`);
     }
+  });
+});
+
+describe("search and answer-engine content", () => {
+  const words = (t: string) => t.trim().split(/\s+/).length;
+  // Each page's title gets " · thedigitalwit" (16 characters) added; Google shows roughly 60.
+  const pages = [...SERVICES.map((s) => ({ id: s.slug, ...s })), { id: "targeting", ...TARGETING }];
+
+  it("keeps titles and descriptions within what Google shows", () => {
+    for (const p of pages) {
+      expect(p.seoTitle.length + 16, p.id).toBeLessThanOrEqual(65);
+      expect(p.seoDescription.length, p.id).toBeGreaterThanOrEqual(110);
+      expect(p.seoDescription.length, p.id).toBeLessThanOrEqual(165);
+    }
+  });
+
+  it("opens every page with a quotable 30–80 word answer", () => {
+    for (const p of pages) {
+      expect(p.definition.q.endsWith("?"), p.id).toBe(true);
+      expect(words(p.definition.a), p.id).toBeGreaterThanOrEqual(30);
+      expect(words(p.definition.a), p.id).toBeLessThanOrEqual(80);
+    }
+  });
+
+  it("puts the same questions in FAQ markup as on the page", () => {
+    const qs = (ld: { "@graph": object[] }) =>
+      (ld["@graph"].find((n) => (n as { "@type": string })["@type"] === "FAQPage") as { mainEntity: { name: string }[] }).mainEntity.map((m) => m.name);
+    expect(qs(agencyJsonLd())).toEqual(HOME_FAQS.map((f) => f.q));
+    for (const s of SERVICES) expect(qs(serviceJsonLd(s))).toEqual([s.definition.q, ...s.faqs.map((f) => f.q)]);
+    expect(qs(targetingJsonLd())).toEqual([TARGETING.definition.q, ...TARGETING.faqs.map((f) => f.q)]);
+  });
+
+  it("gives AI assistants the full agency detail in llms-full.txt", () => {
+    const full = llmsFullTxt();
+    for (const s of SERVICES) expect(full).toContain(s.definition.a);
+    for (const f of HOME_FAQS) expect(full).toContain(f.a);
+    expect(full).toContain(TARGETING.definition.a);
   });
 });
 

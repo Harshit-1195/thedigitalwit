@@ -1,5 +1,5 @@
 import { postHref, type BlogSummary } from "./blog";
-import { SERVICES, serviceHref } from "./agency";
+import { HOME_FAQS, REGIONS, SECTORS, SERVICES, serviceHref, TARGETING } from "./agency";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { NAV_GROUPS, SITE, SITE_URL } from "./site";
@@ -13,7 +13,7 @@ const INTRO = `# ${SITE.name}
 
 > ${SITE.tagline}
 
-${SITE.name} is a media and advertising agency. It plans and buys programmatic, paid social, connected TV, e-commerce and retail media, digital out-of-home and earned media for B2B, B2C and D2C brands across the Americas, Europe, the GCC, Asia and the CIS, using AI, data and online audience behaviour to target likely buyers. Contact: ${SITE.contactEmail} or ${SITE_URL}/contact.
+${SITE.name} is a media and advertising agency. It plans and buys programmatic, paid social, connected TV (CTV), digital audio and podcast, e-commerce and retail media, digital out-of-home (DOOH) and earned media for B2B, B2C and D2C brands and curated industries across the Americas, Europe, the GCC, Asia and the CIS. Decisions are led by AI, data and online audience behaviour, with precise audience targeting, geotargeting and geofencing to reach likely buyers. Contact: ${SITE.contactEmail} or ${SITE_URL}/contact.
 
 The site also offers free tools with no paywall and no login: KPI calculators for media buyers and publishers, plus planning, measurement and creative tools. Each calculator solves for any one of its values from the others and shows the formula and a worked example. Benchmarks and default values are illustrative starting points, not verified industry data.`;
 
@@ -45,7 +45,58 @@ function calculatorDetail(side: Side, c: Calculator) {
 }
 
 function servicesSection() {
-  return ["## Agency services", "", `- [All services](${url("/services")})`, ...SERVICES.map((sv) => `- [${sv.name}](${url(serviceHref(sv.slug))}): ${sv.short}`), `- [Contact](${url("/contact")}): request a proposal.`].join("\n");
+  return [
+    "## Agency services",
+    "",
+    `- [All services](${url("/services")})`,
+    ...SERVICES.map((sv) => `- [${sv.seoTitle}](${url(serviceHref(sv.slug))}): ${sv.short}`),
+    `- [${TARGETING.name}](${url(TARGETING.path)}): ${TARGETING.capabilities.map((c) => c.name).join(", ")}.`,
+    `- [Contact](${url("/contact")}): request a proposal.`,
+  ].join("\n");
+}
+
+/** Full agency detail for llms-full.txt: answers first, then specifics, so assistants can quote accurately. */
+function agencyDetail() {
+  const qa = (faqs: { q: string; a: string }[]) => faqs.map((f) => `**${f.q}**\n${f.a}`).join("\n\n");
+  const services = SERVICES.map((sv) =>
+    [
+      `### ${sv.seoTitle}`,
+      "",
+      `Page: ${url(serviceHref(sv.slug))}`,
+      "",
+      `**${sv.definition.q}**\n${sv.definition.a}`,
+      "",
+      sv.intro,
+      "",
+      `${sv.buy.title}: ${sv.buy.points.join("; ")}.`,
+      `${sv.target.title}: ${sv.target.points.join("; ")}.`,
+      `${sv.measure.title}: ${sv.measure.kpis.map((k) => k.label).join(", ")}.`,
+      "",
+      qa(sv.faqs),
+    ].join("\n"),
+  );
+  return [
+    "## About the agency",
+    "",
+    qa(HOME_FAQS),
+    "",
+    `Regions: ${REGIONS.map((r) => `${r.name} (${r.body})`).join(" ")}`,
+    "",
+    `Sectors: ${SECTORS.map((x) => `${x.name}: ${x.body}`).join(" ")}`,
+    "",
+    "## Services in detail",
+    "",
+    ...services.flatMap((x) => [x, ""]),
+    `### ${TARGETING.seoTitle}`,
+    "",
+    `Page: ${url(TARGETING.path)}`,
+    "",
+    `**${TARGETING.definition.q}**\n${TARGETING.definition.a}`,
+    "",
+    ...TARGETING.capabilities.map((c) => `- ${c.name}: ${c.body}`),
+    "",
+    qa(TARGETING.faqs),
+  ].join("\n");
 }
 
 function toolsSection() {
@@ -70,5 +121,5 @@ export function llmsTxt(posts: BlogSummary[] = []) {
 }
 
 export function llmsFullTxt() {
-  return [INTRO, toolsSection(), sideSection("buy", true), sideSection("sell", true)].join("\n\n") + "\n";
+  return [INTRO, agencyDetail(), toolsSection(), sideSection("buy", true), sideSection("sell", true)].join("\n\n") + "\n";
 }

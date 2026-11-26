@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SERVICES, serviceHref } from "@/lib/agency";
+import { SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { NAV_GROUPS, PILLARS, SITE } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
 
@@ -9,6 +9,7 @@ export function Footer() {
       label: "Agency",
       links: [
         ...SERVICES.map((sv) => ({ href: serviceHref(sv.slug), label: sv.name })),
+        { href: TARGETING.path, label: "Precision & geotargeting" },
         { href: "/contact", label: "Contact us" },
       ],
     },

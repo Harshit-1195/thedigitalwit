@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
+import { Faq } from "@/components/agency/Faq";
+import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
-import { APPROACH, REGIONS, SECTORS, SERVICES, serviceHref } from "@/lib/agency";
+import { APPROACH, HOME_FAQS, REGIONS, SECTORS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { COUNTS } from "@/lib/calculators/data";
 import { agencyJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/", {
-  title: { absolute: "thedigitalwit: media buying agency for programmatic, social, CTV and DOOH" },
+  title: { absolute: "Media buying agency for programmatic, CTV & DOOH | thedigitalwit" },
   description:
-    "Media and advertising agency buying programmatic, paid social, CTV, retail media, DOOH and earned media, with AI, data and audience behaviour driving every decision. B2B, B2C and D2C across the Americas, Europe, GCC, Asia and CIS.",
+    "Media buying agency for programmatic, paid social, CTV, audio, retail media and DOOH, with AI-led audience and geotargeting. B2B, B2C and D2C across the Americas, Europe, GCC, Asia and CIS.",
 });
 
 export default function HomePage() {
@@ -19,10 +21,12 @@ export default function HomePage() {
       <JsonLd data={agencyJsonLd()} />
       <Hero />
       <Channels />
+      <Targeting />
       <Approach />
       <Sectors />
       <Regions />
       <Toolkit />
+      <Faq id="home-faq" title="Questions, answered" faqs={HOME_FAQS} />
       <ContactCta />
     </>
   );
@@ -31,20 +35,33 @@ export default function HomePage() {
 /* -------------------------------------------------------------------- */
 
 function Hero() {
+  // Lines rise in one after another (CSS), then drift apart as you scroll (ScrollProgress sets --p).
+  const lines = [
+    { text: "Media that", cls: "[transform:translateX(calc(var(--p)*-14%))]" },
+    { text: "finds the", cls: "pl-[6vw] [transform:translateX(calc(var(--p)*10%))]" },
+    { text: "buyer.", cls: "text-red [transform:translateX(calc(var(--p)*-24%))]", sweep: true },
+  ];
+  const tape = [...SERVICES.map((s) => s.name), "Geotargeting", "Geofencing", "Audience data", "AI optimisation"];
   return (
-    <section className="relative overflow-hidden border-b-2 border-ink">
-      <div className="wrap pt-10 pb-14 sm:pt-16 lg:pt-20 lg:pb-20">
-        <p className="eyebrow text-red">Media &amp; advertising agency</p>
+    <ScrollProgress className="relative overflow-hidden border-b-2 border-ink">
+      <div className="wrap pt-10 pb-12 sm:pt-16 lg:pt-20 lg:pb-16">
+        <p className="eyebrow text-red">Media &amp; advertising agency · Americas · Europe · GCC · Asia · CIS</p>
         <h1 className="display-xl mt-8 sm:mt-12">
-          <span className="block">Media that</span>{" "}
-          <span className="block pl-[6vw]">finds the</span>{" "}
-          <span className="block text-red">buyer.</span>
+          {lines.map((l, i) => (
+            <span key={l.text} className={`block will-change-transform ${l.cls}`}>
+              <span className="hero-line">
+                <span className={l.sweep ? "hero-sweep" : undefined} style={{ "--d": `${i * 140}ms` } as React.CSSProperties}>
+                  {l.text}
+                </span>
+              </span>{" "}
+            </span>
+          ))}
         </h1>
         <div className="mt-10 grid gap-8 border-t-2 border-ink pt-8 lg:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-2xl text-lg leading-relaxed sm:text-xl">
-            We plan and buy media across programmatic, social, connected TV, retail media, digital out-of-home and earned
-            media. AI, data and live audience behaviour decide where every dollar goes, so you{" "}
-            <strong className="font-semibold">reach the people most likely to buy.</strong>
+            We plan and buy media across programmatic, social, connected TV, audio, retail media, digital out-of-home and
+            earned media. AI, data and live audience behaviour decide where every dollar goes, and{" "}
+            <strong className="font-semibold">precise audience and geotargeting put it in front of the people most likely to buy.</strong>
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link href="/contact" className="inline-flex h-14 items-center justify-between gap-6 rounded-full bg-red px-6 font-display font-semibold text-white transition-colors hover:bg-red-strong">
@@ -55,15 +72,20 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <ul aria-label="Where we work" className="mt-10 flex flex-wrap gap-2">
-          {REGIONS.map((r) => (
-            <li key={r.name} className="glass rounded-full px-4 py-1.5 font-display text-sm font-semibold">
-              {r.name}
-            </li>
-          ))}
-        </ul>
       </div>
-    </section>
+
+      {/* Channel tape: drifts sideways as you scroll. Decorative; the same words are links further down. */}
+      <div aria-hidden className="overflow-hidden border-t border-ink/10 bg-white/50 py-3 backdrop-blur">
+        <p className="font-display text-sm font-semibold whitespace-nowrap text-muted will-change-transform [transform:translateX(calc(var(--p)*-40%))]">
+          {[...tape, ...tape, ...tape].map((t, i) => (
+            <span key={i} className="mr-10">
+              <span className="mr-10 text-red">●</span>
+              {t}
+            </span>
+          ))}
+        </p>
+      </div>
+    </ScrollProgress>
   );
 }
 
@@ -95,6 +117,38 @@ function Channels() {
           </Reveal>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------- */
+
+function Targeting() {
+  return (
+    <section aria-labelledby="targeting-h" className="wrap pb-16 sm:pb-24">
+      <div className="focus-on-dark grid gap-10 rounded-[2rem] bg-ink p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-14 lg:p-14">
+        <div>
+          <p className="eyebrow text-white/60">Precision targeting</p>
+          <h2 id="targeting-h" className="mt-3 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">
+            Right buyer. Right place. <span className="text-red">Right moment.</span>
+          </h2>
+          <p className="mt-5 max-w-md text-white/80">
+            Geotargeting and geofencing put ads where your buyers live, work and shop. Audience, intent and context signals make
+            sure they&rsquo;re the ones who see them.
+          </p>
+          <Link href={TARGETING.path} className="mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-red px-6 font-display font-semibold text-white hover:bg-red-strong">
+            How we target <span aria-hidden>→</span>
+          </Link>
+        </div>
+        <ul className="grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2">
+          {TARGETING.capabilities.slice(0, 6).map((c) => (
+            <li key={c.name} className="bg-ink p-5">
+              <h3 className="font-display text-lg font-bold">{c.name}</h3>
+              <p className="mt-1.5 text-sm text-white/70">{c.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

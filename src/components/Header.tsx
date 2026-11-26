@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { SearchEntry } from "@/lib/search";
-import { SERVICES, serviceHref } from "@/lib/agency";
+import { SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { NAV_GROUPS, PILLARS, isActive, type NavGroup } from "@/lib/site";
 import { AccountMenu, MobileAccount } from "./auth/AccountMenu";
 import { HeaderSearch } from "./HeaderSearch";
@@ -15,6 +15,7 @@ const SERVICES_GROUP: NavGroup = {
   label: "Services",
   links: [
     ...SERVICES.map((sv) => ({ href: serviceHref(sv.slug), label: sv.name, blurb: sv.short })),
+    { href: TARGETING.path, label: "Precision & geotargeting", blurb: "Geotargeting, geofencing, audience, intent and contextual targeting." },
     { href: "/services", label: "All services", blurb: "How the channels work together in one plan." },
   ],
 };

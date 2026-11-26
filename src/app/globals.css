@@ -244,6 +244,57 @@ h4 {
   }
 }
 
+/* Agency hero: each headline line rises into view in turn, then the red
+   underline sweeps under the last word. Static under reduced motion. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes hero-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.hero-line > span {
+  display: inline-block;
+}
+.hero-sweep {
+  position: relative;
+}
+.hero-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.35em;
+  bottom: 0.02em;
+  height: 0.08em;
+  background: currentColor;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span {
+    animation: hero-rise 900ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-sweep::after {
+    animation: hero-sweep 700ms cubic-bezier(0.6, 0, 0.2, 1) 1150ms both;
+  }
+}
+
 /* Square bullets in the accent colour, for long-form pages. */
 @utility list-square {
   list-style-type: square;

@@ -9,8 +9,14 @@ export type Service = {
   name: string;
   /** One line for menus and cards. */
   short: string;
+  /** Browser-tab and Google title: the phrase people search for. */
+  seoTitle: string;
+  /** Meta description (aim for 120–160 characters). */
+  seoDescription: string;
   /** Page H1. */
   headline: string;
+  /** Answer-first definition ("What is …?"), 40–70 words, for search snippets and AI answers. */
+  definition: { q: string; a: string };
   intro: string;
   buy: { title: string; points: string[] };
   target: { title: string; points: string[] };
@@ -27,6 +33,12 @@ export const SERVICES: Service[] = [
     slug: "programmatic",
     name: "Programmatic",
     short: "Display, video, native and audio bought in real time, on the supply that performs.",
+    seoTitle: "Programmatic advertising agency",
+    seoDescription: "Programmatic media buying across display, video, native and audio: PMPs, curated deals, audience and geotargeting, with viewability and brand safety built in.",
+    definition: {
+      q: "What is programmatic advertising?",
+      a: "Programmatic advertising is the automated buying of digital ad space through software, usually in real-time auctions. Advertisers set audiences, budgets and rules in a demand-side platform (DSP), which bids on individual impressions across websites, apps, video, audio and connected TV, so each ad is bought for a specific person, place and context.",
+    },
     headline: "Programmatic media, bought on evidence.",
     intro:
       "We plan and run programmatic campaigns across display, video, native and audio, choosing supply on quality and outcome, not just price. Every impression is checked for viewability, brand safety and invalid traffic before it counts.",
@@ -46,7 +58,8 @@ export const SERVICES: Service[] = [
         "Contextual and semantic targeting that works without cookies",
         "Modelled and lookalike audiences built from people who already convert",
         "Account-based targeting for B2B: reach the buying committee at named companies",
-        "Geo, device, time-of-day and frequency controls",
+        "Geotargeting from country down to postcode, and geofencing around stores, venues or competitor locations",
+        "Device, time-of-day and frequency controls",
       ],
     },
     measure: {
@@ -71,12 +84,30 @@ export const SERVICES: Service[] = [
         q: "How do you keep ads brand-safe?",
         a: "Pre-bid brand safety and invalid-traffic filtering, inclusion lists for sensitive categories, and post-campaign verification. Viewability and IVT are reported alongside cost.",
       },
+      {
+        q: "What is a private marketplace (PMP) in programmatic?",
+        a: "A private marketplace is an invitation-only auction where a publisher offers selected inventory to chosen buyers, usually at a floor price. It gives more control over where ads appear and access to premium placements that are not sold on the open exchange.",
+      },
+      {
+        q: "What is curated programmatic?",
+        a: "Curation packages inventory from many publishers into one deal, built around a specific audience, context or quality standard. Buyers get the scale of the open market with the control of a private deal, often with data applied on the supply side.",
+      },
+      {
+        q: "Is programmatic advertising effective for B2B?",
+        a: "Yes, when it is targeted by account and role. Account-based programmatic reaches people at named companies, and pairing it with LinkedIn and retargeting keeps the message in front of the whole buying committee.",
+      },
     ],
   },
   {
     slug: "social",
     name: "Paid social",
     short: "Meta, LinkedIn, TikTok, Snapchat, X and Pinterest, run as one performance plan.",
+    seoTitle: "Paid social media advertising agency",
+    seoDescription: "Paid social on Meta, TikTok, LinkedIn, Snapchat, X and Pinterest, with audience and geotargeting, creative testing and conversion tracking built in.",
+    definition: {
+      q: "What is paid social advertising?",
+      a: "Paid social is advertising placed in social media feeds, stories and videos on platforms such as Meta, TikTok, LinkedIn and Snapchat. It uses each platform's data on interests, behaviour, job roles and location, plus the advertiser's own customer data, to show ads to defined audiences and optimise toward clicks, leads or sales.",
+    },
     headline: "Paid social that earns the scroll-stop.",
     intro:
       "We run paid social across the platforms your buyers actually use, with creative built for each feed and audiences built from data rather than guesswork. Spend moves to whatever is working, week by week.",
@@ -95,6 +126,7 @@ export const SERVICES: Service[] = [
         "Customer lists and conversion-based lookalikes",
         "Interest, behaviour and life-event signals from each platform",
         "Job title, seniority, industry and company targeting for B2B",
+        "Geotargeting by country, city or a radius around a location, with creative localised by market",
         "Server-side conversion tracking (Conversions API) so the algorithms optimise on real results",
         "Structured creative testing: hooks, formats and messages tested against each other",
       ],
@@ -121,12 +153,26 @@ export const SERVICES: Service[] = [
         q: "Can you run social for B2B?",
         a: "Yes. LinkedIn targeting by role, seniority and company, combined with retargeting on other platforms, is a core part of our B2B work.",
       },
+      {
+        q: "Which social media platform is best for advertising?",
+        a: "It depends on the audience and the goal. LinkedIn suits B2B decision-makers, Meta offers the broadest reach and strongest conversion tools, TikTok and Snapchat reach younger audiences (Snapchat is especially strong in the GCC), and Pinterest catches people planning purchases.",
+      },
+      {
+        q: "How long does it take for paid social ads to work?",
+        a: "Platforms need a learning phase before delivery stabilises. On Meta that means about 50 optimisation events in a week for each ad set. Plan for a few weeks of testing before judging results, and longer for B2B sales cycles.",
+      },
     ],
   },
   {
     slug: "ctv",
     name: "Connected TV",
     short: "Streaming and smart-TV ads with TV impact and digital targeting.",
+    seoTitle: "Connected TV (CTV) advertising agency",
+    seoDescription: "Connected TV and OTT advertising on streaming apps and FAST channels, targeted by household, location and content, measured on reach, visits and sales.",
+    definition: {
+      q: "What is connected TV (CTV) advertising?",
+      a: "Connected TV (CTV) advertising shows video ads on internet-connected televisions, inside streaming apps, smart-TV platforms and free ad-supported channels. Unlike traditional TV, it can be bought programmatically, targeted by household audience, location and content, and measured against site visits and conversions.",
+    },
     headline: "Connected TV with the precision of digital.",
     intro:
       "Connected TV puts your ad on the biggest screen in the home, inside streaming apps and free ad-supported channels, and lets you choose the households that see it. We plan CTV to add reach that linear TV and social miss, then prove what it drove.",
@@ -169,12 +215,88 @@ export const SERVICES: Service[] = [
         q: "How do you know CTV worked?",
         a: "We match exposed households to later site visits and conversions, and compare them with similar households that weren't exposed where the setup allows.",
       },
+      {
+        q: "What is the difference between CTV and OTT?",
+        a: "OTT (over-the-top) is video streamed over the internet instead of cable or satellite, on any device. CTV refers to that content watched on a television screen, through a smart TV, streaming stick or games console.",
+      },
+      {
+        q: "Can people click on CTV ads?",
+        a: "Usually not, because TVs have no mouse or touch screen. CTV is measured through household-level site visits and conversions, and some formats add QR codes or interactive overlays so viewers can respond from their phone.",
+      },
+    ],
+  },
+  {
+    slug: "audio",
+    name: "Digital audio",
+    short: "Streaming music, podcasts and online radio: reach people when screens can't.",
+    seoTitle: "Audio and podcast advertising agency",
+    seoDescription: "Digital audio advertising on music streaming, podcasts and online radio, targeted by listener, location and moment, measured on completed listens and response.",
+    definition: {
+      q: "What is digital audio advertising?",
+      a: "Digital audio advertising places ads in music streaming, podcasts and online radio. Ads can be bought directly or programmatically and targeted by listener audience, location, device, time of day and content genre, often with a companion banner shown on screen while the ad plays.",
+    },
+    headline: "Audio ads for the moments screens miss.",
+    intro:
+      "People listen while driving, training and working, when they aren't looking at a screen. We buy streaming audio, podcast and digital radio inventory, programmatically and direct, targeted by audience, location and moment, and measured beyond impressions.",
+    buy: {
+      title: "What we buy",
+      points: [
+        "Ad-supported music streaming services",
+        "Podcast ads: host-read sponsorships and dynamically inserted spots",
+        "Online and digital radio streams",
+        "Companion display banners that run alongside the audio ad",
+      ],
+    },
+    target: {
+      title: "How we target",
+      points: [
+        "Listener demographics, interests and genres or moods",
+        "Geotargeting by country, city or a radius around stores and venues",
+        "Dayparts that match listening moments: commute, workout, workday",
+        "Device targeting across mobile, desktop, smart speakers and connected cars where available",
+        "Sequencing audio with display and social retargeting",
+      ],
+    },
+    measure: {
+      title: "How we measure",
+      intro: "Completed listens and unique reach first, then the response they drive.",
+      kpis: [
+        { label: "Listen-through rate", href: calc("listen-through-rate") },
+        { label: "Cost per completed listen", href: calc("cpcl") },
+        { label: "Audio reach", href: calc("audio-reach") },
+        { label: "Companion CTR", href: calc("companion-ctr") },
+        { label: "CPM", href: calc("cpm") },
+      ],
+    },
+    faqs: [
+      {
+        q: "Can podcast and streaming audio ads be geotargeted?",
+        a: "Yes. Dynamically inserted podcast ads and streaming audio can be targeted by country, city or radius, so the same episode can carry different ads in different places.",
+      },
+      {
+        q: "How is audio advertising measured?",
+        a: "Listen-through rate and cost per completed listen show delivery. Companion clicks, brand lift studies and site-visit attribution show what the ads changed.",
+      },
+      {
+        q: "Do audio ads work for performance goals as well as awareness?",
+        a: "Yes. Audio builds reach and recall, and with companion banners, promo codes, geotargeting and site-visit attribution it can be measured against visits, sign-ups and sales, not just listens.",
+      },
+      {
+        q: "How long should an audio ad be?",
+        a: "Most digital audio ads run 15 or 30 seconds. Podcast host-read ads are often longer. Shorter spots suit frequent, targeted messages; longer ones suit explanation and storytelling.",
+      },
     ],
   },
   {
     slug: "retail-media",
     name: "E-commerce & retail media",
     short: "Amazon, marketplaces and retailer networks, managed for profit, not just sales.",
+    seoTitle: "Retail media and Amazon advertising agency",
+    seoDescription: "Amazon, marketplace and retailer media network advertising managed for profit: sponsored products, brands and display, off-site retail media, ACoS and TACoS.",
+    definition: {
+      q: "What is retail media?",
+      a: "Retail media is advertising sold by retailers and marketplaces, such as Amazon, on their own sites and apps and increasingly across the wider web. Brands use it to appear in search results and on product pages at the moment of purchase, targeted with the retailer's own shopper data.",
+    },
     headline: "Retail media that sells at a profit.",
     intro:
       "Shoppers decide on marketplaces and retailer sites. We run search, display and video on Amazon, regional marketplaces and retailer media networks, and judge it on total sales and margin, not just attributed revenue.",
@@ -193,6 +315,7 @@ export const SERVICES: Service[] = [
         "Keyword and product targeting, including competitor pages",
         "Shopper audiences based on what people searched, viewed and bought",
         "New-to-brand versus repeat-customer strategies",
+        "Geotargeting by marketplace country and delivery region",
         "Bids and budgets shaped by stock, margin and seasonality",
       ],
     },
@@ -216,12 +339,26 @@ export const SERVICES: Service[] = [
         q: "Do you work with D2C brands that also sell on marketplaces?",
         a: "Yes. We plan marketplace and own-site spend together so they support each other rather than compete for the same shopper.",
       },
+      {
+        q: "What is off-site retail media?",
+        a: "Off-site retail media uses a retailer's shopper data to target ads outside its own store, across the open web, video, social and connected TV, and then measures the effect on sales back in that retailer.",
+      },
+      {
+        q: "Can you run Amazon ads in the GCC?",
+        a: "Yes. Amazon runs advertising on its UAE and Saudi Arabia marketplaces, and regional marketplaces and retailers also sell ad placements. We plan them together so brands appear wherever GCC shoppers search.",
+      },
     ],
   },
   {
     slug: "dooh",
     name: "Digital out-of-home",
     short: "Programmatic DOOH screens in malls, airports, roads and transit, triggered by data.",
+    seoTitle: "Digital out-of-home (DOOH) advertising agency",
+    seoDescription: "Programmatic DOOH on mall, airport, roadside and transit screens, targeted by location, time and audience data, with event triggers and footfall measurement.",
+    definition: {
+      q: "What is digital out-of-home (DOOH) advertising?",
+      a: "Digital out-of-home (DOOH) advertising runs on digital screens in public places such as malls, airports, roadsides and transit. Programmatic DOOH buys those screens automatically, so ads can be scheduled by time, location, audience data or live triggers like weather, and measured with location data.",
+    },
     headline: "Out-of-home, made addressable.",
     intro:
       "Digital out-of-home reaches people in the real world, in malls, airports, transit and on the roadside, at moments that matter. Bought programmatically, it can switch on by time, weather, location or live events and be measured beyond impressions.",
@@ -263,12 +400,26 @@ export const SERVICES: Service[] = [
         q: "Which markets do you buy DOOH in?",
         a: "Across our regions, including the GCC, where premium DOOH in malls, airports and on major roads is a strong channel.",
       },
+      {
+        q: "What is the difference between DOOH and programmatic DOOH?",
+        a: "DOOH is any digital screen in a public place. Programmatic DOOH is the way of buying it: automatically, through a DSP, with targeting by time, location, audience data and live triggers, instead of fixed manual bookings.",
+      },
+      {
+        q: "How quickly can a DOOH campaign go live?",
+        a: "Programmatic DOOH can usually launch faster than traditional out-of-home bookings, since screens are bought through a platform. The main dependency is creative approval by screen owners, which varies by market.",
+      },
     ],
   },
   {
     slug: "earned-media",
     name: "Earned media",
     short: "Creators, PR and community that build trust, amplified by paid where it works.",
+    seoTitle: "Earned media and influencer marketing agency",
+    seoDescription: "Earned media that pays its way: creator and influencer partnerships, digital PR and social listening, with paid amplification of the content that resonates.",
+    definition: {
+      q: "What is earned media?",
+      a: "Earned media is exposure a brand gains without paying for the placement itself: press coverage, creator and customer posts, reviews, shares and word of mouth. Agencies plan for it with creator partnerships, digital PR and social listening, then often amplify the best of it with paid media.",
+    },
     headline: "Earned media that pays its way.",
     intro:
       "The most trusted messages come from other people. We plan creator partnerships, digital PR and community activity, use social listening to find what people already care about, and put paid media behind the earned content that resonates.",
@@ -308,6 +459,14 @@ export const SERVICES: Service[] = [
       {
         q: "Do creator posts need to be labelled as ads?",
         a: "Yes. Paid partnerships must be disclosed under platform policies and many countries' advertising rules. We build disclosure into every brief.",
+      },
+      {
+        q: "What is the difference between paid, owned and earned media?",
+        a: "Paid media is advertising you buy. Owned media is the channels you control, like your website, app and social accounts. Earned media is exposure others give you: coverage, creator posts, reviews and shares. The strongest plans make all three work together.",
+      },
+      {
+        q: "Are micro-influencers better than big influencers?",
+        a: "Not always, but they often deliver higher engagement and more trusted recommendations for a lower cost. Large creators bring reach. We choose on audience fit and results, and usually mix sizes.",
       },
     ],
   },
@@ -359,3 +518,123 @@ export const REGIONS = [
 /** Budget ranges offered on the contact form (USD per month). */
 export const BUDGETS = ["Under $10k", "$10k–$50k", "$50k–$150k", "$150k+", "Not sure yet"] as const;
 export const LEAD_REGIONS = [...REGIONS.map((r) => r.name), "Other"] as const;
+
+/* ---------------- Precision targeting (/targeting) ---------------- */
+
+export const TARGETING = {
+  path: "/targeting",
+  name: "Precision targeting & geotargeting",
+  seoTitle: "Geotargeting and precision ad targeting",
+  seoDescription:
+    "Geotargeting, geofencing, audience, intent, contextual and account-based targeting across programmatic, social, CTV, audio and DOOH, privacy-safe and measured.",
+  headline: "Precise targeting, down to the postcode.",
+  intro:
+    "Reaching the right buyer starts with knowing who and where they are. We combine location, audience, behaviour and context signals so every impression lands with someone likely to act, in the place they can act, and nothing is wasted on people you can't serve.",
+  definition: {
+    q: "What is geotargeting in digital advertising?",
+    a: "Geotargeting shows ads only to people in a chosen location, such as a country, region, city, postcode or a radius around a point, using signals like IP address, consented GPS data or account settings. It cuts wasted spend and lets bids, budgets and messages differ by place.",
+  },
+  capabilities: [
+    { name: "Geotargeting", body: "Reach people by country, region, city, postcode or a radius around a point, and exclude places you don't serve. Bids and creative can change by location." },
+    { name: "Geofencing & hyperlocal", body: "Draw a virtual boundary around stores, events, airports or competitor locations and reach devices seen inside it, during a visit or afterwards." },
+    { name: "Audience & first-party data", body: "Your CRM and site data, matched in a privacy-safe way and expanded with lookalike and modelled audiences." },
+    { name: "Behaviour & intent", body: "Signals from what people search, read, watch and buy show who is in the market now, not just who fits a profile." },
+    { name: "Contextual targeting", body: "Ads placed next to relevant content using page, video and audio analysis. Works without cookies or personal data." },
+    { name: "Account-based (B2B)", body: "Target named companies and the job roles on their buying committee across programmatic, LinkedIn and more." },
+    { name: "Language & culture", body: "Campaigns in the audience's own language, such as Arabic in the GCC or Russian across the CIS, with creative adapted to local culture." },
+    { name: "Device, time & weather", body: "Choose device, operating system and connection type, schedule by daypart, and trigger ads on weather or live events." },
+    { name: "Retargeting & sequencing", body: "Follow up with people who visited, viewed or engaged, in a planned sequence across channels, with frequency caps." },
+  ],
+  /** Location options by channel. "Where available" because precision depends on market and platform. */
+  geoByChannel: [
+    { channel: "Programmatic", options: "Country, region, city, postcode, radius, geofence" },
+    { channel: "Paid social", options: "Country, region, city, radius around a point" },
+    { channel: "Connected TV", options: "Country, region, city; postcode where available" },
+    { channel: "Digital audio", options: "Country, city, radius" },
+    { channel: "Retail media", options: "Marketplace country, delivery region" },
+    { channel: "Digital out-of-home", options: "Individual screens by exact location" },
+  ],
+  faqs: [
+    {
+      q: "What is the difference between geotargeting and geofencing?",
+      a: "Geotargeting covers areas such as countries, regions, cities or postcodes. Geofencing draws a tight virtual boundary around a specific place, like a store, venue or event, and reaches devices inside it, often with follow-up ads after the visit.",
+    },
+    {
+      q: "How accurate is location targeting?",
+      a: "It depends on the signal. GPS from apps with location permission is accurate to metres; IP-based location is reliable at country level and usually at city level. We choose the signal and radius to suit the goal and don't promise precision the data can't support.",
+    },
+    {
+      q: "Is precise targeting privacy-compliant?",
+      a: "It can and must be. We use consented data, aggregated audiences and platform tools that support GDPR, the GCC's data protection laws and other local rules, and we don't target sensitive locations or sensitive personal categories.",
+    },
+    {
+      q: "Can targeting work without third-party cookies?",
+      a: "Yes. Contextual targeting, first-party data, platform audiences, location signals and clean-room matching all work without third-party cookies, and they are the core of how we target today.",
+    },
+    {
+      q: "What is contextual targeting?",
+      a: "Contextual targeting places ads next to content that matches the message, using analysis of the page, video or audio itself rather than data about the person. It respects privacy, works without cookies and reaches people when the topic is on their mind.",
+    },
+    {
+      q: "What is account-based targeting?",
+      a: "Account-based targeting, used in B2B, aims ads at a list of named companies and the job roles that influence the purchase inside them, across programmatic, LinkedIn and other channels, so spend goes only to real prospects.",
+    },
+    {
+      q: "Can you exclude locations from a campaign?",
+      a: "Yes. Areas you don't serve, competitor-heavy zones or sensitive places can be excluded, and budgets can be capped or raised by location so spend follows the places that convert.",
+    },
+  ],
+};
+
+/* ---------------- Homepage questions (answer engines and AI assistants read these) ---------------- */
+
+export const HOME_FAQS = [
+  {
+    q: "What does thedigitalwit do?",
+    a: "thedigitalwit is a media and advertising agency. We plan and buy digital media across programmatic, paid social, connected TV, digital audio, e-commerce and retail media, digital out-of-home and earned media, using AI, data and online audience behaviour to reach the people most likely to buy.",
+  },
+  {
+    q: "Which regions does thedigitalwit work in?",
+    a: "We run campaigns for international and regional brands across the Americas, Europe, the GCC (including Saudi Arabia and the UAE), Asia and the CIS, localised by language, platform mix and privacy rules.",
+  },
+  {
+    q: "What kinds of businesses do you work with?",
+    a: "B2B, B2C and D2C brands, and curated industries: specialist and regulated categories where audiences are narrow and ad policies strict.",
+  },
+  {
+    q: "How do you make ad targeting precise?",
+    a: "We combine geotargeting and geofencing, first-party and lookalike audiences, behaviour and intent signals, contextual targeting, and account-based targeting for B2B, then shift budget in-flight toward the audiences and places that convert.",
+  },
+  {
+    q: "How do you measure campaign results?",
+    a: "On business outcomes such as leads, sales, store visits and return on ad spend, with viewability, invalid traffic and incrementality checked along the way. Our free KPI calculators show exactly how each metric is worked out.",
+  },
+  {
+    q: "What is a media buying agency?",
+    a: "A media buying agency plans where a brand's advertising should run and buys that space: on websites and apps, social platforms, streaming TV, audio, retail sites and digital screens. It negotiates price and quality, targets the right audiences and optimises spend toward results.",
+  },
+  {
+    q: "What is the difference between media planning and media buying?",
+    a: "Media planning decides the strategy: which audiences, channels, budgets and timing will reach the goal. Media buying puts it into action by purchasing the ad space, targeting, optimising and reporting. We do both, so the plan and the buying stay connected.",
+  },
+  {
+    q: "How does AI improve media buying?",
+    a: "AI models spot which audiences, placements, times and creatives are likely to convert, adjust bids in real time, and forecast results before budget is committed. People still set the strategy, check brand safety and judge whether results are real.",
+  },
+  {
+    q: "Do you run campaigns in Saudi Arabia, the UAE and the wider GCC?",
+    a: "Yes. The GCC is one of our core regions. We run campaigns in Arabic and English across social, programmatic, connected TV, retail media and premium DOOH, within each country's data protection rules.",
+  },
+  {
+    q: "Can you run one campaign across several countries?",
+    a: "Yes. We plan multi-country campaigns centrally, then localise language, creative, platforms and targeting for each market, and report on a single set of numbers so markets can be compared fairly.",
+  },
+  {
+    q: "What budget do I need to work with you?",
+    a: "It depends on your markets, channels and goals. Share your monthly budget range on the contact form and we'll recommend a plan that fits, including where a smaller test makes sense before scaling.",
+  },
+  {
+    q: "How do I start working with thedigitalwit?",
+    a: "Send an enquiry on the contact page with your market, audience and goals, or email hello@thedigitalwit.com. We reply within two working days with next steps.",
+  },
+];

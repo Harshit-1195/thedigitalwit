@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
-import { SERVICES, serviceHref } from "@/lib/agency";
+import { SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { pageMetadata, servicesIndexJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata("/services", {
-  title: "Media buying services: programmatic, social, CTV, retail media, DOOH",
+  title: "Media buying services: programmatic, social, CTV, audio, DOOH",
   description:
-    "Programmatic, paid social, connected TV, e-commerce and retail media, digital out-of-home and earned media, planned and bought as one data-led plan.",
+    "Programmatic, paid social, connected TV, digital audio, retail media, DOOH and earned media, bought as one data-led plan with precise audience and geotargeting.",
 });
 
 export default function ServicesPage() {
@@ -18,7 +18,7 @@ export default function ServicesPage() {
       <section className="wrap pt-12 pb-10 sm:pt-16 lg:pt-20">
         <p className="eyebrow text-red">Services</p>
         <h1 className="mt-4 max-w-5xl text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.055em]">
-          Six channels, <span className="text-red">one plan.</span>
+          Seven channels, <span className="text-red">one plan.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">
           We buy across every major digital channel and judge them on the same numbers, so budget moves to whatever is reaching
@@ -44,6 +44,19 @@ export default function ServicesPage() {
           </li>
         ))}
       </ol>
+
+      <section className="wrap pb-16">
+        <Link href={TARGETING.path} className="glass group flex flex-col gap-3 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <span>
+            <span className="eyebrow block text-red">Across every channel</span>
+            <span className="mt-2 block font-display text-[clamp(1.6rem,3.5vw,2.5rem)] font-bold tracking-[-0.04em]">{TARGETING.name}</span>
+            <span className="mt-2 block max-w-2xl text-muted">Geotargeting, geofencing, audience, intent, contextual and account-based targeting.</span>
+          </span>
+          <span aria-hidden className="text-3xl text-red transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </Link>
+      </section>
 
       <ContactCta />
     </>

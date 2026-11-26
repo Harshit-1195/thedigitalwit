@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/agency/ContactCta";
+import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { getService, REGIONS, SERVICES, serviceHref } from "@/lib/agency";
+import { getService, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService((await params).slug);
-  return s ? pageMetadata(serviceHref(s.slug), { title: `${s.name} media buying agency`, description: `${s.intro.split(". ")[0]}.` }) : {};
+  return s ? pageMetadata(serviceHref(s.slug), { title: s.seoTitle, description: s.seoDescription }) : {};
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -46,6 +47,9 @@ export default async function ServicePage({ params }: Props) {
         <p className="eyebrow mt-8 text-red">{s.name}</p>
         <h1 className="mt-4 max-w-5xl text-[clamp(2.5rem,7vw,5.75rem)] leading-[0.92] font-extrabold tracking-[-0.055em]">{s.headline}</h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{s.intro}</p>
+        <div className="mt-10">
+          <Definition {...s.definition} />
+        </div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href={`/contact?service=${s.slug}`} className="inline-flex h-14 items-center justify-between gap-6 rounded-full bg-red px-6 font-display font-semibold text-white hover:bg-red-strong">
             Get a proposal for {s.name} <span aria-hidden>→</span>
@@ -94,27 +98,14 @@ export default async function ServicePage({ params }: Props) {
         </section>
       </div>
 
-      <section aria-labelledby="faq-h" className="wrap pb-16">
-        <h2 id="faq-h" className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold">
-          Questions
-        </h2>
-        <div className="mt-6 max-w-3xl border-t-2 border-ink">
-          {s.faqs.map((f) => (
-            <details key={f.q} className="group border-b border-line py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold">
-                {f.q}
-                <span aria-hidden className="text-2xl text-red transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
-            </details>
-          ))}
-        </div>
-        <p className="mt-8 text-sm text-muted">
-          Available across {REGIONS.map((r) => r.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.
-        </p>
-      </section>
+      <Faq faqs={s.faqs} />
+      <p className="wrap -mt-8 pb-16 text-sm text-muted">
+        Available across {REGIONS.map((r) => r.name).join(", ").replace(/, ([^,]*)$/, " and $1")}, with{" "}
+        <Link href={TARGETING.path} className="font-semibold text-ink underline underline-offset-4 hover:text-red">
+          precise audience and geotargeting
+        </Link>{" "}
+        on every campaign.
+      </p>
 
       <section aria-labelledby="more-h" className="wrap pb-16">
         <h2 id="more-h" className="eyebrow text-muted">
