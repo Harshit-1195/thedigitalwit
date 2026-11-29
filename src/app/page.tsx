@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
+import { CountUp } from "@/components/agency/CountUp";
 import { Faq } from "@/components/agency/Faq";
 import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
-import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, SCOPE_FACTS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
+import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, MORE_METRICS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
 import { COUNTS } from "@/lib/calculators/data";
 import { agencyJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -94,20 +95,41 @@ function Hero() {
 /* -------------------------------------------------------------------- */
 
 function Proof() {
-  // Real track-record numbers first (added in agency.ts), then facts that are true from the site itself.
-  const metrics = [...TRACK_RECORD, ...SCOPE_FACTS, { value: String(COUNTS.total), label: "KPI formulas we publish free for any marketer" }].slice(0, 4);
   return (
-    <section aria-label="Track record" className="border-b-2 border-ink">
-      <dl className="wrap grid grid-cols-2 gap-px lg:grid-cols-4">
-        {metrics.map((m, i) => (
-          <Reveal key={m.label} delay={i * 80} className="flex flex-col-reverse justify-end py-8 pr-4 sm:py-10">
-            <dt className="mt-3 max-w-[16rem] text-sm text-muted sm:text-base">{m.label}</dt>
-            <dd className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none font-extrabold tracking-[-0.05em] text-red tabular-nums">{m.value}</dd>
-          </Reveal>
-        ))}
-      </dl>
+    <section aria-labelledby="proof-h" className="focus-on-dark bg-ink text-white">
+      <div className="wrap py-14 sm:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="proof-h" className="max-w-2xl text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">
+            The numbers behind <span className="text-red">the media.</span>
+          </h2>
+          <p className="max-w-sm text-white/70">What a CMO asks first: how much we manage, what it returns and who trusts us with it.</p>
+        </div>
+        <dl className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
+          {TRACK_RECORD.map((m, i) => (
+            <Reveal key={m.label} delay={i * 90} className="flex flex-col-reverse justify-end bg-ink p-6 sm:p-8">
+              <dt className="mt-4">
+                <span className="block font-display text-lg leading-tight font-bold">{m.label}</span>
+                {m.detail && <span className="mt-2 block text-sm text-white/60">{m.detail}</span>}
+              </dt>
+              <dd>
+                <CountUp value={m.value} className="block font-display text-[clamp(3.25rem,7vw,5.5rem)] leading-none font-extrabold tracking-[-0.06em] text-red tabular-nums" />
+              </dd>
+            </Reveal>
+          ))}
+        </dl>
+        {MORE_METRICS.length > 0 && (
+          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-6">
+            {MORE_METRICS.map((m) => (
+              <div key={m.label} className="flex flex-col-reverse">
+                <dt className="text-sm text-white/60">{m.label}</dt>
+                <dd className="font-display text-3xl font-extrabold tracking-[-0.04em]">{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
       {CLIENT_BRANDS.length > 0 && (
-        <div className="border-t border-ink/10 bg-white/50">
+        <div className="bg-white text-ink">
           <div className="wrap py-8">
             <p className="eyebrow text-muted">Brands we&rsquo;ve worked with</p>
             <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">

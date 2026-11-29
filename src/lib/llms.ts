@@ -13,7 +13,7 @@ const INTRO = `# ${SITE.name}
 
 > ${SITE.tagline}
 
-${SITE.name} is a media and advertising agency. It plans and buys programmatic, paid social, connected TV (CTV), digital audio and podcast, e-commerce and retail media, digital out-of-home (DOOH) and earned media for B2B, B2C and D2C brands and curated industries across the Americas, Europe, the GCC, Asia and the CIS. Decisions are led by AI, data and online audience behaviour, with precise audience targeting, geotargeting and geofencing to reach likely buyers. Contact: ${SITE.contactEmail} or ${SITE_URL}/contact.
+${SITE.name} is a media and advertising agency. It plans and buys programmatic, paid social, connected TV (CTV), digital audio and podcast, e-commerce and retail media, digital out-of-home (DOOH) and earned media for B2B, B2C and D2C brands and curated industries across the Americas, Europe, the GCC, Asia and the CIS. It manages more than $250 million of media investment a year for 100+ brands, with a 6x average return on ad spend and 20+ years of media buying experience. Decisions are led by AI, data and online audience behaviour, with precise audience targeting, geotargeting and geofencing to reach likely buyers. Contact: ${SITE.contactEmail} or ${SITE_URL}/contact.
 
 The site also offers free tools with no paywall and no login: KPI calculators for media buyers and publishers, plus planning, measurement and creative tools. Each calculator solves for any one of its values from the others and shows the formula and a worked example. Benchmarks and default values are illustrative starting points, not verified industry data.`;
 

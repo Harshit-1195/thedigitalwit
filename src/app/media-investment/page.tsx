@@ -4,7 +4,7 @@ import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
-import { INVESTMENT } from "@/lib/agency";
+import { INVESTMENT, TRACK_RECORD } from "@/lib/agency";
 import { investmentJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(INVESTMENT.path, { title: INVESTMENT.seoTitle, description: INVESTMENT.seoDescription });
@@ -35,6 +35,14 @@ export default function MediaInvestmentPage() {
         <p className="eyebrow mt-8 text-red">{INVESTMENT.name}</p>
         <h1 className="mt-4 max-w-5xl text-[clamp(2.5rem,7vw,5.75rem)] leading-[0.92] font-extrabold tracking-[-0.055em]">{INVESTMENT.headline}</h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{INVESTMENT.intro}</p>
+        <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          {TRACK_RECORD.map((m) => (
+            <div key={m.label} className="flex flex-col-reverse">
+              <dt className="text-sm text-muted">{m.label}</dt>
+              <dd className="font-display text-4xl font-extrabold tracking-[-0.05em] text-red">{m.value}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="mt-10">
           <Definition {...INVESTMENT.definition} />
         </div>

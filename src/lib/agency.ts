@@ -610,6 +610,10 @@ export const HOME_FAQS = [
     a: "On business outcomes such as leads, sales, store visits and return on ad spend, with viewability, invalid traffic and incrementality checked along the way. Our free KPI calculators show exactly how each metric is worked out.",
   },
   {
+    q: "How much media budget does thedigitalwit manage?",
+    a: "thedigitalwit manages more than $250 million of media investment a year for 100+ brands, with an average return on ad spend of 6x and over 20 years of media buying experience across the Americas, Europe, the GCC, Asia and the CIS.",
+  },
+  {
     q: "What is a media buying agency?",
     a: "A media buying agency plans where a brand's advertising should run and buys that space: on websites and apps, social platforms, streaming TV, audio, retail sites and digital screens. It negotiates price and quality, targets the right audiences and optimises spend toward results.",
   },
@@ -650,19 +654,20 @@ export const CLIENT_BRANDS: ClientBrand[] = [
   // { name: "Example Brand", logo: "/clients/example.svg" },
 ];
 
-export type ProofMetric = { value: string; label: string };
+export type ProofMetric = { value: string; label: string; detail?: string };
+/** Headline figures confirmed by the agency (2026-11). Shown big on the homepage. */
 export const TRACK_RECORD: ProofMetric[] = [
-  // { value: "$25M+", label: "media investment managed" },
-  // { value: "12", label: "years buying media" },
-  // { value: "300+", label: "campaigns launched" },
-  // { value: "40+", label: "markets activated" },
+  { value: "$250M+", label: "media investment managed every year", detail: "Across programmatic, social, CTV, audio, retail media and DOOH." },
+  { value: "6x", label: "average return on ad spend", detail: "$6 in revenue for every $1 of media we buy." },
+  { value: "100+", label: "brands served", detail: "B2B, B2C, D2C and curated industries, from challengers to international names." },
+  { value: "20+", label: "years buying media", detail: "From display and search to CTV, retail media and AI-led buying." },
 ];
 
-/** True from the site itself, so always safe to show. */
-export const SCOPE_FACTS: ProofMetric[] = [
-  { value: String(SERVICES.length), label: "media channels planned and bought as one plan" },
-  { value: String(REGIONS.length), label: "regions: Americas, Europe, GCC, Asia and CIS" },
-  { value: String(SECTORS.length), label: "business models: B2B, B2C, D2C and curated industries" },
+/** Supporting figures, shown in a row under the headline numbers. Add only real numbers. */
+export const MORE_METRICS: ProofMetric[] = [
+  // { value: "92%", label: "client retention" },
+  // { value: "35+", label: "markets activated" },
+  // { value: "-32%", label: "average cost per acquisition" },
 ];
 
 /* ---------------- Media investment (/media-investment) ---------------- */
