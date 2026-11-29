@@ -659,6 +659,7 @@ export const CLIENT_BRANDS: ClientBrand[] = [
   { name: "Incredible India", logo: "/clients/incredible-india.svg" },
   { name: "Revolut", logo: "/clients/revolut.svg" },
   { name: "LexisNexis", logo: "/clients/lexisnexis.svg" },
+  { name: "Fortinet", logo: "/clients/fortinet.svg" },
   { name: "DWF Labs", logo: "/clients/dwf-labs.svg" },
   { name: "Café Coffee Day", logo: "/clients/cafe-coffee-day.png" },
   { name: "GMG", logo: "/clients/gmg.svg" },
@@ -674,6 +675,128 @@ export const TRACK_RECORD: ProofMetric[] = [
   { value: "100+", label: "brands served", detail: "B2B, B2C, D2C and curated industries, from challengers to international names." },
   { value: "20+", label: "years buying media", detail: "From display and search to CTV, retail media and AI-led buying." },
 ];
+
+/** Ad platforms we plan and buy on, grouped the way a media plan is. Logos in public/platforms/. */
+export type PlatformLogo = { name: string; logo: string; caption?: string; darken?: boolean };
+export const PLATFORMS: { group: string; items: PlatformLogo[] }[] = [
+  {
+    group: "Programmatic & DSPs",
+    items: [
+      { name: "Google Display & Video 360", logo: "/platforms/dv360.png", caption: "Display & Video 360" },
+      { name: "The Trade Desk", logo: "/platforms/the-trade-desk.svg" },
+      { name: "Amazon DSP", logo: "/platforms/amazon-ads.png", darken: true },
+      { name: "Magnite", logo: "/platforms/magnite.svg" },
+      { name: "PubMatic", logo: "/platforms/pubmatic.svg" },
+    ],
+  },
+  {
+    group: "Social & video",
+    items: [
+      { name: "Meta", logo: "/platforms/meta.svg" },
+      { name: "TikTok", logo: "/platforms/tiktok.svg" },
+      { name: "LinkedIn", logo: "/platforms/linkedin.svg" },
+      { name: "Snapchat", logo: "/platforms/snap.svg" },
+      { name: "YouTube", logo: "/platforms/youtube.svg" },
+    ],
+  },
+  {
+    group: "Search, retail & audio",
+    items: [
+      { name: "Google Ads", logo: "/platforms/google-ads.svg" },
+      { name: "Criteo", logo: "/platforms/criteo.svg" },
+      { name: "Spotify", logo: "/platforms/spotify.svg" },
+    ],
+  },
+  {
+    group: "DOOH, data & verification",
+    items: [
+      { name: "Vistar Media", logo: "/platforms/vistar-media.svg" },
+      { name: "adsquare", logo: "/platforms/adsquare.svg" },
+      { name: "LiveRamp", logo: "/platforms/liveramp.svg" },
+      { name: "DoubleVerify", logo: "/platforms/doubleverify.svg" },
+      { name: "Integral Ad Science", logo: "/platforms/ias.svg" },
+    ],
+  },
+];
+
+/** Premium media owners we buy, per channel. Keyed by service slug so each service page can show its own. */
+export type MediaOwner = { name: string; logo: string; darken?: boolean };
+const m = (name: string, file: string, darken?: boolean): MediaOwner => ({ name, logo: `/media/${file}`, darken });
+export const MEDIA_OWNERS: { slug: string; label: string; blurb: string; items: MediaOwner[] }[] = [
+  {
+    slug: "ctv",
+    label: "CTV & streaming",
+    blurb: "Premium streaming and broadcaster video across the US, UK, Europe and the GCC.",
+    items: [
+      m("Netflix", "netflix.svg"),
+      m("Disney+", "disney-plus.svg"),
+      m("Hulu", "hulu.svg"),
+      m("Prime Video", "prime-video.svg"),
+      m("HBO Max", "hbo-max.svg"),
+      m("Paramount+", "paramount-plus.svg"),
+      m("Peacock", "peacock.svg"),
+      m("Roku", "roku.svg"),
+      m("OSN+", "osn-plus.svg"),
+      m("Shahid", "shahid.svg"),
+      m("ITVX", "itvx.svg", true),
+      m("Channel 4", "channel-4.svg", true),
+      m("Sky", "sky.svg"),
+      m("RTL", "rtl.svg"),
+      m("TF1", "tf1.svg"),
+      m("Joyn", "joyn.svg"),
+    ],
+  },
+  {
+    slug: "dooh",
+    label: "Digital out-of-home",
+    blurb: "Landmark screens, roadside, transit and retail networks from the biggest media owners.",
+    items: [
+      m("JCDecaux", "jcdecaux.svg"),
+      m("Clear Channel Outdoor", "clear-channel.svg"),
+      m("Global", "global.png"),
+      m("Ocean Outdoor", "ocean-outdoor.svg"),
+      m("Outfront", "outfront.svg"),
+      m("Lamar", "lamar.png"),
+      m("Capitol Outdoor", "capitol-outdoor.png"),
+      m("Ströer", "stroer.svg"),
+      m("BackLite Media", "backlite-media.svg", true),
+    ],
+  },
+  {
+    slug: "audio",
+    label: "Digital audio",
+    blurb: "Music streaming, podcasts and digital radio, including Arabic-first audio in the GCC.",
+    items: [
+      { name: "Spotify", logo: "/platforms/spotify.svg" },
+      m("iHeartMedia", "iheart.svg"),
+      m("SiriusXM", "siriusxm.svg"),
+      m("Pandora", "pandora.svg"),
+      m("Anghami", "anghami.png"),
+      m("Deezer", "deezer.svg"),
+      m("SoundCloud", "soundcloud.svg"),
+    ],
+  },
+  {
+    slug: "retail-media",
+    label: "Retail media",
+    blurb: "Retailer networks with closed-loop sales data, from the US and Europe to the GCC, LatAm and India.",
+    items: [
+      { name: "Amazon Ads", logo: "/platforms/amazon-ads.png", darken: true },
+      m("Walmart Connect", "walmart-connect.svg", true),
+      m("Roundel (Target)", "roundel.svg"),
+      m("Instacart", "instacart.svg"),
+      m("Tesco", "tesco.svg"),
+      m("Carrefour", "carrefour.svg"),
+      m("noon", "noon.svg"),
+      m("Mercado Libre", "mercado-libre.svg"),
+      m("Flipkart", "flipkart.png"),
+    ],
+  },
+];
+
+export function mediaOwnersFor(slug: string) {
+  return MEDIA_OWNERS.find((g) => g.slug === slug);
+}
 
 /** Supporting figures, shown in a row under the headline numbers. Add only real numbers. */
 export const MORE_METRICS: ProofMetric[] = [

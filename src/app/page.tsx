@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { CountUp } from "@/components/agency/CountUp";
+import { MediaOwners } from "@/components/agency/MediaOwners";
 import { Faq } from "@/components/agency/Faq";
 import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
+import { LineArt } from "@/components/LineArt";
 import { Reveal } from "@/components/Reveal";
-import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, MORE_METRICS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
+import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, MEDIA_OWNERS, MORE_METRICS, PLATFORMS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
 import { COUNTS } from "@/lib/calculators/data";
 import { agencyJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -23,13 +25,18 @@ export default function HomePage() {
       <Hero />
       <Proof />
       <Channels />
+      <Platforms />
+      <PremiumMedia />
       <Targeting />
       <Approach />
       <Investment />
       <Sectors />
       <Regions />
       <Toolkit />
-      <Faq id="home-faq" title="Questions, answered" faqs={HOME_FAQS} />
+      <div className="relative">
+        <LineArt icon="pin" className="absolute top-40 right-[8%] hidden w-60 text-ink/45 lg:block" />
+        <Faq id="home-faq" title="Questions, answered" faqs={HOME_FAQS} />
+      </div>
       <ContactCta />
     </>
   );
@@ -47,6 +54,7 @@ function Hero() {
   const tape = [...SERVICES.map((s) => s.name), "Geotargeting", "Geofencing", "Audience data", "AI optimisation"];
   return (
     <ScrollProgress className="relative overflow-hidden border-b-2 border-ink">
+      <LineArt icon="tv" className="absolute top-28 right-[5%] hidden w-[clamp(14rem,20vw,19rem)] text-ink/45 xl:block" />
       <div className="wrap pt-10 pb-12 sm:pt-16 lg:pt-20 lg:pb-16">
         <p className="eyebrow text-red">Media &amp; advertising agency · Americas · Europe · GCC · Asia · CIS</p>
         <h1 className="display-xl mt-8 sm:mt-12">
@@ -174,6 +182,7 @@ function Investment() {
           <Link href={INVESTMENT.path} className="mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-red px-6 font-display font-semibold text-white hover:bg-red-strong">
             How we manage budgets <span aria-hidden>→</span>
           </Link>
+          <LineArt icon="chart" className="mt-12 hidden w-52 text-ink/45 lg:block" />
         </div>
         <ul className="grid gap-4 sm:grid-cols-2">
           {INVESTMENT.principles.slice(0, 4).map((p, i) => (
@@ -215,7 +224,66 @@ function Channels() {
             </Link>
           </Reveal>
         ))}
+        <li aria-hidden className="hidden items-center justify-around gap-6 px-6 lg:col-span-2 lg:flex">
+          <LineArt icon="billboard" className="w-40 text-ink/45" />
+          <LineArt icon="phone" className="w-32 text-ink/45" />
+          <LineArt icon="bag" className="w-36 text-ink/45" />
+        </li>
       </ul>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------- */
+
+function Platforms() {
+  return (
+    <section aria-labelledby="platforms-h" className="wrap pb-16 sm:pb-24">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow text-red">Where we buy</p>
+          <h2 id="platforms-h" className="mt-3 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold">
+            The platforms big budgets run on.
+          </h2>
+        </div>
+        <p className="max-w-sm text-muted">Hands-on buying across the leading DSPs, social, retail, DOOH, data and verification platforms.</p>
+      </div>
+      <div className="mt-8 border-t-2 border-ink">
+        {PLATFORMS.map((g) => (
+          <div key={g.group} className="grid gap-4 border-b border-line py-6 lg:grid-cols-[14rem_1fr] lg:items-center">
+            <h3 className="font-display text-sm font-semibold tracking-wide text-muted uppercase">{g.group}</h3>
+            <ul className="flex flex-wrap items-center gap-x-8 gap-y-5 sm:gap-x-12">
+              {g.items.map((p) => (
+                <li key={p.name} className="flex h-9 items-center gap-2 sm:h-10">
+                  <img
+                    src={p.logo}
+                    alt={p.caption ? "" : p.name}
+                    title={p.name}
+                    loading="lazy"
+                    className={`h-full w-auto max-w-[8.5rem] object-contain ${p.caption ? "max-h-7" : ""} ${p.darken ? "brightness-0" : ""}`}
+                  />
+                  {p.caption && <span className="font-display text-sm leading-tight font-semibold">{p.caption}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------- */
+
+function PremiumMedia() {
+  return (
+    <section aria-labelledby="media-owners-h" className="wrap relative pb-16 sm:pb-24">
+      <LineArt icon="headphones" className="absolute -top-6 right-6 hidden w-44 text-ink/45 lg:block" />
+      <p className="eyebrow text-red">Premium media</p>
+      <h2 id="media-owners-h" className="mt-3 max-w-4xl text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold">
+        Streaming, screens and audio your buyers actually watch.
+      </h2>
+      <MediaOwners groups={MEDIA_OWNERS} />
     </section>
   );
 }
@@ -287,7 +355,8 @@ function Approach() {
 
 function Sectors() {
   return (
-    <section aria-labelledby="sectors-h" className="wrap py-16 sm:py-24">
+    <section aria-labelledby="sectors-h" className="wrap relative py-16 sm:py-24">
+      <LineArt icon="megaphone" className="absolute top-10 right-6 hidden w-48 text-ink/45 lg:block" />
       <p className="eyebrow text-red">Who we work with</p>
       <h2 id="sectors-h" className="mt-3 max-w-4xl text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold">
         B2B, B2C, D2C and curated industries.

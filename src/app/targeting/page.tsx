@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
+import { LineArt } from "@/components/LineArt";
 import { Reveal } from "@/components/Reveal";
 import { TARGETING } from "@/lib/agency";
 import { pageMetadata, targetingJsonLd } from "@/lib/seo";
@@ -13,7 +14,8 @@ export default function TargetingPage() {
   return (
     <>
       <JsonLd data={targetingJsonLd()} />
-      <section className="wrap pt-10 pb-10 sm:pt-14 lg:pt-16">
+      <section className="wrap relative pt-10 pb-10 sm:pt-14 lg:pt-16">
+        <LineArt icon="pin" className="absolute top-52 right-[4%] hidden w-[clamp(13rem,18vw,17rem)] text-ink/45 xl:block" />
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
             <li>

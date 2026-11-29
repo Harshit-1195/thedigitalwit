@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LineArt } from "@/components/LineArt";
 import { Reveal } from "@/components/Reveal";
 import { SITE, whatsappHref } from "@/lib/site";
 
@@ -7,7 +8,8 @@ export function ContactCta({ title = "Let's find your buyers.", body }: { title?
   const wa = whatsappHref();
   return (
     <section className="wrap pb-20 sm:pb-28">
-      <Reveal className="focus-on-dark rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:p-16">
+      <Reveal className="focus-on-dark relative overflow-hidden rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:p-16">
+        <LineArt icon="megaphone" className="absolute top-1/2 right-[6%] hidden w-64 -translate-y-1/2 text-white/40 lg:block" />
         <p className="eyebrow text-white/60">Work with us</p>
         <h2 className="mt-4 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">{title}</h2>
         <p className="mt-5 max-w-2xl text-lg text-white/80">

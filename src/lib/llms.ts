@@ -1,5 +1,5 @@
 import { postHref, type BlogSummary } from "./blog";
-import { HOME_FAQS, INVESTMENT, REGIONS, SECTORS, SERVICES, serviceHref, TARGETING } from "./agency";
+import { HOME_FAQS, INVESTMENT, MEDIA_OWNERS, PLATFORMS, REGIONS, SECTORS, SERVICES, serviceHref, TARGETING } from "./agency";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { NAV_GROUPS, SITE, SITE_URL } from "./site";
@@ -84,6 +84,10 @@ function agencyDetail() {
     `Regions: ${REGIONS.map((r) => `${r.name} (${r.body})`).join(" ")}`,
     "",
     `Sectors: ${SECTORS.map((x) => `${x.name}: ${x.body}`).join(" ")}`,
+    "",
+    `Platforms we buy on: ${PLATFORMS.map((g) => `${g.group}: ${g.items.map((i) => i.name).join(", ")}.`).join(" ")}`,
+    "",
+    `Premium media we buy: ${MEDIA_OWNERS.map((g) => `${g.label}: ${g.items.map((i) => i.name).join(", ")}.`).join(" ")}`,
     "",
     "## Services in detail",
     "",

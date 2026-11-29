@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CLIENT_BRANDS, HOME_FAQS, INVESTMENT, MORE_METRICS, SERVICES, TARGETING, TRACK_RECORD } from "./agency";
+import { CLIENT_BRANDS, HOME_FAQS, MEDIA_OWNERS, PLATFORMS, INVESTMENT, MORE_METRICS, SERVICES, TARGETING, TRACK_RECORD } from "./agency";
 import { SIDES } from "./calculators/data";
 import { validateLead, type LeadInput } from "./leads";
 import { llmsFullTxt, llmsTxt } from "./llms";
@@ -34,6 +34,11 @@ describe("agency content", () => {
       expect(b.name.trim(), "brand name").not.toBe("");
       if (b.logo) expect(existsSync(join(process.cwd(), "public", b.logo)), b.logo).toBe(true);
     }
+    for (const g of MEDIA_OWNERS) {
+      expect(SERVICES.some((s) => s.slug === g.slug), g.slug).toBe(true);
+      for (const o of g.items) expect(existsSync(join(process.cwd(), "public", o.logo)), o.logo).toBe(true);
+    }
+    for (const p of PLATFORMS.flatMap((g) => g.items)) expect(existsSync(join(process.cwd(), "public", p.logo)), p.logo).toBe(true);
     for (const m of [...TRACK_RECORD, ...MORE_METRICS]) expect(m.value.trim() && m.label.trim(), JSON.stringify(m)).toBeTruthy();
   });
 

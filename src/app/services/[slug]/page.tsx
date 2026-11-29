@@ -4,8 +4,20 @@ import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { getService, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
+import { LogoRow } from "@/components/agency/LogoRow";
+import { LineArt, type LineArtIcon } from "@/components/LineArt";
+import { getService, mediaOwnersFor, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
+
+const ART: Record<string, LineArtIcon> = {
+  programmatic: "chart",
+  social: "phone",
+  ctv: "tv",
+  audio: "headphones",
+  "retail-media": "bag",
+  dooh: "billboard",
+  "earned-media": "megaphone",
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,10 +37,12 @@ export default async function ServicePage({ params }: Props) {
   if (!s) notFound();
   const others = SERVICES.filter((o) => o.slug !== s.slug);
 
+  const owners = mediaOwnersFor(s.slug);
   return (
     <>
       <JsonLd data={serviceJsonLd(s)} />
-      <section className="wrap pt-10 pb-10 sm:pt-14 lg:pt-16">
+      <section className="wrap relative pt-10 pb-10 sm:pt-14 lg:pt-16">
+        {ART[s.slug] && <LineArt icon={ART[s.slug]} className="absolute top-52 right-[4%] hidden w-[clamp(13rem,18vw,17rem)] text-ink/45 xl:block" />}
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
             <li>
@@ -97,6 +111,18 @@ export default async function ServicePage({ params }: Props) {
           )}
         </section>
       </div>
+
+      {owners && (
+        <section aria-labelledby="owners-h" className="wrap pb-16">
+          <h2 id="owners-h" className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold">
+            Where your ads can run
+          </h2>
+          <p className="mt-3 max-w-2xl text-muted">{owners.blurb}</p>
+          <div className="glass mt-6 rounded-3xl p-6 sm:p-8">
+            <LogoRow items={owners.items} />
+          </div>
+        </section>
+      )}
 
       <Faq faqs={s.faqs} />
       <p className="wrap -mt-8 pb-16 text-sm text-muted">

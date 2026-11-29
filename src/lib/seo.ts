@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
-import { HOME_FAQS, INVESTMENT, REGIONS, SERVICES, serviceHref, TARGETING, type Service } from "./agency";
+import { HOME_FAQS, INVESTMENT, PLATFORMS, REGIONS, SERVICES, serviceHref, TARGETING, type Service } from "./agency";
 import { ALL_PAGES, SITE, SITE_URL } from "./site";
 
 // Search and share metadata shared by every page, plus schema.org JSON-LD builders.
@@ -202,6 +202,7 @@ export function agencyJsonLd() {
           "Marketing data and AI",
           "Media investment management",
           "Marketing budget allocation",
+          ...PLATFORMS.flatMap((g) => g.items.map((i) => i.name)),
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",

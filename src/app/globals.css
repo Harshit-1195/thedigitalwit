@@ -349,3 +349,51 @@ html:has(.studio-root) {
 html.fs-lock {
   overflow: hidden;
 }
+
+/* Line-art media drawings (src/components/LineArt.tsx). JS sets --t, --draw and --wave from scroll. */
+.line-art {
+  --t: 0.5;
+  --draw: 1;
+  --wave: 0.5;
+  display: block;
+  transform: translate3d(0, calc((0.5 - var(--t)) * 28px), 0) rotate(calc((var(--t) - 0.5) * 3deg));
+  will-change: transform;
+}
+.line-art .la-d {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--draw));
+  transition: stroke-dashoffset 160ms linear;
+}
+.line-art.la-intro .la-d {
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+.line-art .la-pulse,
+.line-art .la-wave,
+.line-art .la-ripple {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.line-art .la-pulse {
+  opacity: calc(0.6 + var(--wave) * 0.4);
+  transform: scale(calc(0.96 + var(--wave) * 0.06));
+}
+.line-art .la-wave {
+  transform: scaleY(calc(0.7 + var(--wave) * 0.3));
+}
+.line-art .la-ripple {
+  transform-origin: center;
+  transform: scale(calc(0.92 + var(--wave) * 0.12));
+}
+.line-art .la-float {
+  transform: translateY(calc((0.5 - var(--t)) * 10px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .line-art,
+  .line-art * {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+.line-art .text-red {
+  opacity: 0.7;
+}
