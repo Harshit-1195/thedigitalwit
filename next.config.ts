@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Our own photos only (public/photos), served as AVIF/WebP at the right size for each screen.
+  images: {
+    localPatterns: [{ pathname: "/photos/**", search: "" }],
+    formats: ["image/avif", "image/webp"],
+  },
   // Conservative security headers for every response.
   // Old addresses: the creative preview tool, and tools merged into others.
   async redirects() {

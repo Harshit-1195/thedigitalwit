@@ -397,3 +397,17 @@ html.fs-lock {
 .line-art .text-red {
   opacity: 0.7;
 }
+
+/* Photos that drift inside their frame on scroll (src/components/ScrollPhoto.tsx). */
+.scroll-photo {
+  --t: 0.5;
+}
+.scroll-photo-inner {
+  transform: translate3d(0, calc((0.5 - var(--t)) * 9%), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-photo-inner {
+    transform: none;
+  }
+}

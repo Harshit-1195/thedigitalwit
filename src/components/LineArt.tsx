@@ -100,12 +100,12 @@ const ICONS: Record<LineArtIcon, React.ReactNode> = {
   ),
 };
 
-export function LineArt({ icon, className = "" }: { icon: LineArtIcon; className?: string }) {
+export function LineArt({ icon, className = "", still = false }: { icon: LineArtIcon; className?: string; still?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (still || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -133,7 +133,7 @@ export function LineArt({ icon, className = "" }: { icon: LineArtIcon; className
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [still]);
 
   return (
     <span ref={ref} aria-hidden className={`line-art pointer-events-none select-none ${className}`}>

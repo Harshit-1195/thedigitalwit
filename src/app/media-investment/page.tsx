@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { LineArt } from "@/components/LineArt";
+import { ScrollPhoto } from "@/components/ScrollPhoto";
 import { Reveal } from "@/components/Reveal";
 import { INVESTMENT, TRACK_RECORD } from "@/lib/agency";
 import { investmentJsonLd, pageMetadata } from "@/lib/seo";
@@ -18,7 +18,7 @@ export default function MediaInvestmentPage() {
     <>
       <JsonLd data={investmentJsonLd()} />
       <section className="wrap relative pt-10 pb-10 sm:pt-14 lg:pt-16">
-        <LineArt icon="chart" className="absolute top-52 right-[4%] hidden w-[clamp(13rem,18vw,17rem)] text-ink/45 xl:block" />
+        <ScrollPhoto src="/photos/investment-team.jpg" alt="A marketing team reviewing a performance dashboard together" icon="chart" preload sizes="22vw" className="absolute top-44 right-[4%] hidden aspect-[4/5] w-[clamp(15rem,20vw,19rem)] xl:block" />
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
             <li>
@@ -35,7 +35,7 @@ export default function MediaInvestmentPage() {
           </ol>
         </nav>
         <p className="eyebrow mt-8 text-red">{INVESTMENT.name}</p>
-        <h1 className="mt-4 max-w-5xl text-[clamp(2.5rem,7vw,5.75rem)] leading-[0.92] font-extrabold tracking-[-0.055em]">{INVESTMENT.headline}</h1>
+        <h1 className="mt-4 max-w-5xl text-[clamp(2.5rem,7vw,5.75rem)] xl:max-w-[min(64rem,calc(100%-22rem))] leading-[0.92] font-extrabold tracking-[-0.055em]">{INVESTMENT.headline}</h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{INVESTMENT.intro}</p>
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           {TRACK_RECORD.map((m) => (

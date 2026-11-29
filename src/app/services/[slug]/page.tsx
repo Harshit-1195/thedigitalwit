@@ -5,18 +5,19 @@ import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoRow } from "@/components/agency/LogoRow";
-import { LineArt, type LineArtIcon } from "@/components/LineArt";
+import type { LineArtIcon } from "@/components/LineArt";
+import { ScrollPhoto } from "@/components/ScrollPhoto";
 import { getService, mediaOwnersFor, platformsFor, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-const ART: Record<string, LineArtIcon> = {
-  programmatic: "chart",
-  social: "phone",
-  ctv: "tv",
-  audio: "headphones",
-  "retail-media": "bag",
-  dooh: "billboard",
-  "earned-media": "megaphone",
+const PHOTO: Record<string, { src: string; alt: string; icon: LineArtIcon }> = {
+  "programmatic": { src: "/photos/programmatic-data.jpg", alt: "Charts and campaign analytics on paper, phone and laptop", icon: "chart" },
+  "social": { src: "/photos/social-phone.jpg", alt: "A young woman scrolling her social feed on her phone", icon: "phone" },
+  "ctv": { src: "/photos/ctv-family.jpg", alt: "A family relaxing on the sofa watching streaming TV together", icon: "tv" },
+  "audio": { src: "/photos/audio-headphones.jpg", alt: "A smiling woman enjoying music on her headphones", icon: "headphones" },
+  "retail-media": { src: "/photos/retail-shopping.jpg", alt: "A woman shopping online on her laptop with a card in hand", icon: "bag" },
+  "dooh": { src: "/photos/dooh-billboard.jpg", alt: "A giant 3D digital billboard lighting up a city plaza at night", icon: "billboard" },
+  "earned-media": { src: "/photos/earned-creator.jpg", alt: "A smiling creator filming a video with a ring light", icon: "megaphone" },
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,7 +44,9 @@ export default async function ServicePage({ params }: Props) {
     <>
       <JsonLd data={serviceJsonLd(s)} />
       <section className="wrap relative pt-10 pb-10 sm:pt-14 lg:pt-16">
-        {ART[s.slug] && <LineArt icon={ART[s.slug]} className="absolute top-52 right-[4%] hidden w-[clamp(13rem,18vw,17rem)] text-ink/45 xl:block" />}
+        {PHOTO[s.slug] && (
+          <ScrollPhoto {...PHOTO[s.slug]} preload sizes="22vw" className="absolute top-44 right-[4%] hidden aspect-[4/5] w-[clamp(15rem,20vw,19rem)] xl:block" />
+        )}
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
             <li>
@@ -60,7 +63,7 @@ export default async function ServicePage({ params }: Props) {
           </ol>
         </nav>
         <p className="eyebrow mt-8 text-red">{s.name}</p>
-        <h1 className="mt-4 max-w-5xl text-[clamp(2.5rem,7vw,5.75rem)] leading-[0.92] font-extrabold tracking-[-0.055em]">{s.headline}</h1>
+        <h1 className="mt-4 max-w-5xl text-[clamp(2.5rem,7vw,5.75rem)] xl:max-w-[min(64rem,calc(100%-22rem))] leading-[0.92] font-extrabold tracking-[-0.055em]">{s.headline}</h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{s.intro}</p>
         <div className="mt-10">
           <Definition {...s.definition} />
