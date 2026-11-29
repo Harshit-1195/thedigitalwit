@@ -1,9 +1,11 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { HOME_FAQS, SERVICES, TARGETING } from "./agency";
+import { CLIENT_BRANDS, HOME_FAQS, INVESTMENT, SERVICES, TARGETING, TRACK_RECORD } from "./agency";
 import { SIDES } from "./calculators/data";
 import { validateLead, type LeadInput } from "./leads";
 import { llmsFullTxt, llmsTxt } from "./llms";
-import { agencyJsonLd, serviceJsonLd, targetingJsonLd } from "./seo";
+import { agencyJsonLd, investmentJsonLd, serviceJsonLd, targetingJsonLd } from "./seo";
 import { ALL_PAGES } from "./site";
 
 const ok: LeadInput = {
@@ -24,11 +26,20 @@ describe("agency content", () => {
     const ids = new Set(SIDES.buy.calculators.map((c) => c.id));
     for (const s of SERVICES)
       for (const k of s.measure.kpis) expect(ids.has(k.href.replace("/buy-side/calculators/", "")), `${s.slug}: ${k.href}`).toBe(true);
+    for (const k of INVESTMENT.kpis) expect(ids.has(k.href.replace("/buy-side/calculators/", "")), k.href).toBe(true);
+  });
+
+  it("only lists client logos that exist, and fills every proof entry", () => {
+    for (const b of CLIENT_BRANDS) {
+      expect(b.name.trim(), "brand name").not.toBe("");
+      if (b.logo) expect(existsSync(join(process.cwd(), "public", b.logo)), b.logo).toBe(true);
+    }
+    for (const m of TRACK_RECORD) expect(m.value.trim() && m.label.trim(), JSON.stringify(m)).toBeTruthy();
   });
 
   it("lists services, contact and the tools hub in the page index and llms.txt", () => {
     const hrefs = ALL_PAGES.map((p) => p.href);
-    for (const h of ["/services", "/contact", "/tools", "/targeting", ...SERVICES.map((s) => `/services/${s.slug}`)]) {
+    for (const h of ["/services", "/contact", "/tools", "/targeting", "/media-investment", ...SERVICES.map((s) => `/services/${s.slug}`)]) {
       expect(hrefs).toContain(h);
       expect(llmsTxt()).toContain(`${h})`);
     }
@@ -38,7 +49,7 @@ describe("agency content", () => {
 describe("search and answer-engine content", () => {
   const words = (t: string) => t.trim().split(/\s+/).length;
   // Each page's title gets " · thedigitalwit" (16 characters) added; Google shows roughly 60.
-  const pages = [...SERVICES.map((s) => ({ id: s.slug, ...s })), { id: "targeting", ...TARGETING }];
+  const pages = [...SERVICES.map((s) => ({ id: s.slug, ...s })), { id: "targeting", ...TARGETING }, { id: "investment", ...INVESTMENT }];
 
   it("keeps titles and descriptions within what Google shows", () => {
     for (const p of pages) {
@@ -62,6 +73,7 @@ describe("search and answer-engine content", () => {
     expect(qs(agencyJsonLd())).toEqual(HOME_FAQS.map((f) => f.q));
     for (const s of SERVICES) expect(qs(serviceJsonLd(s))).toEqual([s.definition.q, ...s.faqs.map((f) => f.q)]);
     expect(qs(targetingJsonLd())).toEqual([TARGETING.definition.q, ...TARGETING.faqs.map((f) => f.q)]);
+    expect(qs(investmentJsonLd())).toEqual([INVESTMENT.definition.q, ...INVESTMENT.faqs.map((f) => f.q)]);
   });
 
   it("gives AI assistants the full agency detail in llms-full.txt", () => {
@@ -69,6 +81,8 @@ describe("search and answer-engine content", () => {
     for (const s of SERVICES) expect(full).toContain(s.definition.a);
     for (const f of HOME_FAQS) expect(full).toContain(f.a);
     expect(full).toContain(TARGETING.definition.a);
+    expect(full).toContain(INVESTMENT.definition.a);
+    for (const f of INVESTMENT.faqs) expect(full).toContain(f.a);
   });
 });
 
@@ -92,5 +106,17 @@ describe("contact form validation", () => {
     const r = validateLead({ ...ok, name: " ", email: "nope", company: "", message: "hi", consent: false });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(Object.keys(r.errors).sort()).toEqual(["company", "consent", "email", "message", "name"]);
+  });
+});
+
+describe("Google Sheet copy", () => {
+  it("sends channel names, not codes, and includes the secret", async () => {
+    const { sheetPayload } = await import("./leads-sheet");
+    const p = sheetPayload(
+      { name: "Sam", email: "sam@example.com", company: "Co", website: "", region: "GCC", services: ["ctv", "audio"], budget: "", message: "Hello there team", source: "", receivedAt: "2026-11-28T07:00:00Z" },
+      "s3cret",
+    );
+    expect(p.services).toBe("Connected TV, Digital audio");
+    expect(p.secret).toBe("s3cret");
   });
 });

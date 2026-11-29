@@ -2,6 +2,8 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { headers } from "next/headers";
+import { after } from "next/server";
+import { sendLeadToSheet } from "@/lib/leads-sheet";
 import { validateLead, type LeadErrors, type LeadInput } from "@/lib/leads";
 import { isAuthConfigured, SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
@@ -39,5 +41,8 @@ export async function submitLead(input: LeadInput & { trap?: string; startedAt?:
     console.error("[contact] insert failed:", error.message);
     return { ok: false, error: "Something went wrong sending your enquiry. Please email us instead." };
   }
+  // Copy to the Google Sheet after replying, so the visitor never waits on Google.
+  const receivedAt = new Date().toISOString();
+  after(() => sendLeadToSheet({ ...v.lead, source, receivedAt }));
   return { ok: true };
 }

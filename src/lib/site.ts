@@ -1,4 +1,4 @@
-import { SERVICES, serviceHref, TARGETING } from "./agency";
+import { INVESTMENT, SERVICES, serviceHref, TARGETING } from "./agency";
 
 // Single source for navigation. Header, footer, home index and (Phase 4)
 // header search all read from here, so a page is added in one place.
@@ -113,6 +113,7 @@ export const ALL_PAGES: NavLink[] = [
   { href: "/services", label: "Services", blurb: "Programmatic, paid social, CTV, digital audio, retail media, DOOH and earned media." },
   ...SERVICES.map((s) => ({ href: serviceHref(s.slug), label: s.name, blurb: s.short })),
   { href: TARGETING.path, label: TARGETING.name, blurb: "Geotargeting, geofencing, audience, intent, contextual and account-based targeting." },
+  { href: INVESTMENT.path, label: INVESTMENT.name, blurb: "How media budgets are planned, paced and reported as an investment." },
   { href: "/contact", label: "Contact", blurb: "Request a proposal, book a meeting or message us on WhatsApp." },
   { href: "/tools", label: "Free tools", blurb: "KPI calculators, media mix model, planning and creative tools. Free, no login." },
   { href: PILLARS.buy.href, label: "Buy-Side calculators", blurb: PILLARS.buy.blurb },

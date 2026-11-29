@@ -1,6 +1,6 @@
 // Agency content: services, approach, sectors and regions. Edit wording here; every agency page,
 // the header, footer, sitemap, search and llms.txt read from these lists.
-// Keep claims factual: no client names, logos or results until they can be shown with permission.
+// Keep claims factual: client names, logos and results only when real and shown with permission (see PROOF below).
 
 export type KpiLink = { label: string; href: string };
 
@@ -638,3 +638,130 @@ export const HOME_FAQS = [
     a: "Send an enquiry on the contact page with your market, audience and goals, or email hello@thedigitalwit.com. We reply within two working days with next steps.",
   },
 ];
+
+/* ---------------- Proof: client brands and track record ---------------- */
+// Only real clients you have permission to name, and only real, checkable numbers.
+// Both lists render on the homepage as soon as they have entries; while empty, nothing shows.
+//   Logo: save the file in public/clients/ (SVG best, or a transparent PNG) and set logo: "/clients/name.svg".
+//   Without a logo the brand name is shown as text.
+
+export type ClientBrand = { name: string; logo?: string };
+export const CLIENT_BRANDS: ClientBrand[] = [
+  // { name: "Example Brand", logo: "/clients/example.svg" },
+];
+
+export type ProofMetric = { value: string; label: string };
+export const TRACK_RECORD: ProofMetric[] = [
+  // { value: "$25M+", label: "media investment managed" },
+  // { value: "12", label: "years buying media" },
+  // { value: "300+", label: "campaigns launched" },
+  // { value: "40+", label: "markets activated" },
+];
+
+/** True from the site itself, so always safe to show. */
+export const SCOPE_FACTS: ProofMetric[] = [
+  { value: String(SERVICES.length), label: "media channels planned and bought as one plan" },
+  { value: String(REGIONS.length), label: "regions: Americas, Europe, GCC, Asia and CIS" },
+  { value: String(SECTORS.length), label: "business models: B2B, B2C, D2C and curated industries" },
+];
+
+/* ---------------- Media investment (/media-investment) ---------------- */
+
+export const INVESTMENT = {
+  path: "/media-investment",
+  name: "Media investment",
+  seoTitle: "Media investment management & budget planning",
+  seoDescription:
+    "How we manage media budgets like an investment: targets set from your margins, working media first, test-and-scale, daily pacing and finance-ready reporting.",
+  headline: "Your media budget, managed like an investment.",
+  intro:
+    "Media is often the biggest line in a marketing budget. We treat it the way a finance team would: every dollar has a target return, spend moves toward what pays back, and you can see where each dollar went.",
+  definition: {
+    q: "What is media investment management?",
+    a: "Media investment management is planning, buying and governing advertising spend as an investment with an expected return. It sets targets from business economics such as margin, customer lifetime value and affordable acquisition cost, allocates budget across channels and markets, controls pacing and waste, and reports results in the terms finance teams use: cost, revenue, profit and payback.",
+  },
+  principles: [
+    {
+      title: "Start from the P&L",
+      body: "Targets come from your margins and customer value, not platform benchmarks. We work out break-even ROAS and the most you can pay for a customer before a single dollar is spent.",
+    },
+    {
+      title: "Working media first",
+      body: "As much of the budget as possible should reach real people. We keep tech, data and intermediary fees in check and use supply path optimisation to cut the layers between you and the publisher.",
+    },
+    {
+      title: "Test, then scale",
+      body: "A share of every budget funds controlled tests of new channels, audiences and creative. Winners get more money; losers are cut quickly, with the evidence written down.",
+    },
+    {
+      title: "Pacing and governance",
+      body: "Spend is checked daily against plan, with caps per channel and market, so budgets don't run out early or sit unspent at month end.",
+    },
+    {
+      title: "Quality before quantity",
+      body: "Viewability, invalid traffic and brand-safety checks decide which impressions count, so cheap reach that nobody sees doesn't flatter the numbers.",
+    },
+    {
+      title: "Results finance can sign off",
+      body: "Reports tie media cost to revenue, pipeline and profit, with incrementality tests where possible, so results hold up in a budget review.",
+    },
+  ],
+  funnel: [
+    { stage: "Awareness", goal: "Reach new buyers in the right markets", channels: "CTV, DOOH, online video, digital audio", kpis: "Reach, frequency, CPM, share of voice" },
+    { stage: "Consideration", goal: "Get the right people to engage and compare", channels: "Paid social, programmatic, native, earned media", kpis: "Engaged visits, CTR, cost per engagement" },
+    { stage: "Conversion", goal: "Turn intent into sales and leads", channels: "Retail media, paid social, programmatic retargeting", kpis: "CPA, CPL, ROAS" },
+    { stage: "Retention", goal: "Grow the value of customers you already have", channels: "First-party audiences on social, programmatic and retail media", kpis: "Repeat rate, LTV, cohort ROI" },
+  ],
+  bands: [
+    { budget: "Under $10k a month", plan: "One or two channels with the clearest route to results, one market, and a tight test to prove the economics." },
+    { budget: "$10k–$50k a month", plan: "Two or three channels working together, with an always-on core and a test budget for the next channel." },
+    { budget: "$50k–$150k a month", plan: "A full-funnel plan from awareness to conversion, with several markets or audiences and regular incrementality checks." },
+    { budget: "$150k+ a month", plan: "Multi-market, multi-channel investment with media mix modelling, market-level budgets and quarterly reallocation." },
+  ],
+  kpis: [
+    { label: "Break-even ROAS", href: calc("break-even-roas"), why: "The return you must hit just to cover costs." },
+    { label: "ROAS", href: calc("roas"), why: "Revenue for each dollar of media." },
+    { label: "ROI", href: calc("roi"), why: "Profit after media and costs." },
+    { label: "CPA", href: calc("cpa"), why: "What each sale or sign-up costs." },
+    { label: "CPL", href: calc("cpl"), why: "What each lead costs, for B2B." },
+    { label: "Customer LTV", href: calc("ltv"), why: "What a customer is worth over time." },
+    { label: "Cohort ROI", href: calc("cohort-roi"), why: "When each month's customers pay back." },
+    { label: "Frequency", href: calc("frequency"), why: "How often people see the ad, so reach isn't wasted." },
+  ] as (KpiLink & { why: string })[],
+  reporting: [
+    { when: "Daily", what: "Spend against plan, pacing and anything that needs a fix today." },
+    { when: "Weekly", what: "Performance by channel, audience and market, with the changes we made and why." },
+    { when: "Monthly", what: "Business results: cost, revenue or pipeline, CPA and ROAS against target, and next month's allocation." },
+    { when: "Quarterly", what: "Investment review: what to scale, what to cut, test results and the plan for the next quarter." },
+  ],
+  faqs: [
+    {
+      q: "How should I split my media budget across channels?",
+      a: "Start from your goal and your economics, not a fixed formula. Fund the channels closest to sales enough to prove the return, then add awareness channels that feed them. Most brands run an always-on core, a scaling budget for proven channels and a smaller test budget for new ones, and move money monthly based on results.",
+    },
+    {
+      q: "What is working media?",
+      a: "Working media is the part of the budget that buys ad space seen by real people. Non-working costs include ad tech, data, verification, intermediary fees and production. The higher the working share, the more of your money reaches buyers, so we track it and cut fees that don't add value.",
+    },
+    {
+      q: "What is a good ROAS?",
+      a: "It depends on your margin. Break-even ROAS is 1 divided by your gross margin, so a business with a 40% margin needs a ROAS of 2.5 just to cover product costs. A good target sits above that once other costs are included, and new-customer campaigns can justify a lower ROAS if lifetime value is high.",
+    },
+    {
+      q: "How much of the budget should go to testing?",
+      a: "Usually 10–20% for brands with a proven core, and more early on when little is known. Tests need a clear question, enough budget to reach a result and a decision rule set in advance, so a winning test turns straight into scaled spend.",
+    },
+    {
+      q: "How do you stop media budget being wasted?",
+      a: "With daily pacing against plan, frequency caps, viewability and invalid-traffic filters, brand-safety controls, exclusion lists, supply path optimisation and cutting placements, audiences and creatives that don't perform. Every change is logged so you can see what was cut and why.",
+    },
+    {
+      q: "How soon will I see results?",
+      a: "Delivery data arrives within days. Conversion-focused channels usually show a reliable read in two to six weeks, depending on budget and sales cycle. Awareness and B2B programmes take longer, so we agree leading indicators up front and judge them against those.",
+    },
+    {
+      q: "What do your media investment reports include?",
+      a: "Spend against plan, results by channel, market and audience, cost per result and return against target, quality checks such as viewability and invalid traffic, what changed and why, and a recommended allocation for the next period.",
+    },
+  ],
+};

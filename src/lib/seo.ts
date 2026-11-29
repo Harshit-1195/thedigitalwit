@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
-import { HOME_FAQS, REGIONS, SERVICES, serviceHref, TARGETING, type Service } from "./agency";
+import { HOME_FAQS, INVESTMENT, REGIONS, SERVICES, serviceHref, TARGETING, type Service } from "./agency";
 import { ALL_PAGES, SITE, SITE_URL } from "./site";
 
 // Search and share metadata shared by every page, plus schema.org JSON-LD builders.
@@ -200,6 +200,8 @@ export function agencyJsonLd() {
           "Contextual targeting",
           "Account-based marketing",
           "Marketing data and AI",
+          "Media investment management",
+          "Marketing budget allocation",
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -207,6 +209,7 @@ export function agencyJsonLd() {
           itemListElement: [
             ...SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.seoTitle, url: abs(serviceHref(s.slug)) } })),
             { "@type": "Offer", itemOffered: { "@type": "Service", name: TARGETING.name, url: abs(TARGETING.path) } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: INVESTMENT.seoTitle, url: abs(INVESTMENT.path) } },
           ],
         },
       },
@@ -271,6 +274,29 @@ export function targetingJsonLd() {
         { name: "Home", path: "/" },
         { name: "Services", path: "/services" },
         { name: TARGETING.name, path: TARGETING.path },
+      ]),
+    ],
+  };
+}
+
+export function investmentJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: INVESTMENT.seoTitle,
+        serviceType: "Media investment management",
+        description: `${INVESTMENT.definition.a} ${INVESTMENT.intro}`,
+        url: abs(INVESTMENT.path),
+        provider: { "@id": PUBLISHER["@id"] },
+        areaServed: AREAS,
+      },
+      faqPage(INVESTMENT.path, [INVESTMENT.definition, ...INVESTMENT.faqs]),
+      breadcrumbs([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: INVESTMENT.name, path: INVESTMENT.path },
       ]),
     ],
   };

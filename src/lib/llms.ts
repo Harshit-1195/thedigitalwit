@@ -1,5 +1,5 @@
 import { postHref, type BlogSummary } from "./blog";
-import { HOME_FAQS, REGIONS, SECTORS, SERVICES, serviceHref, TARGETING } from "./agency";
+import { HOME_FAQS, INVESTMENT, REGIONS, SECTORS, SERVICES, serviceHref, TARGETING } from "./agency";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { NAV_GROUPS, SITE, SITE_URL } from "./site";
@@ -51,6 +51,7 @@ function servicesSection() {
     `- [All services](${url("/services")})`,
     ...SERVICES.map((sv) => `- [${sv.seoTitle}](${url(serviceHref(sv.slug))}): ${sv.short}`),
     `- [${TARGETING.name}](${url(TARGETING.path)}): ${TARGETING.capabilities.map((c) => c.name).join(", ")}.`,
+    `- [${INVESTMENT.seoTitle}](${url(INVESTMENT.path)}): ${INVESTMENT.principles.map((p) => p.title).join(", ")}.`,
     `- [Contact](${url("/contact")}): request a proposal.`,
   ].join("\n");
 }
@@ -96,6 +97,20 @@ function agencyDetail() {
     ...TARGETING.capabilities.map((c) => `- ${c.name}: ${c.body}`),
     "",
     qa(TARGETING.faqs),
+    "",
+    `### ${INVESTMENT.seoTitle}`,
+    "",
+    `Page: ${url(INVESTMENT.path)}`,
+    "",
+    `**${INVESTMENT.definition.q}**\n${INVESTMENT.definition.a}`,
+    "",
+    ...INVESTMENT.principles.map((p) => `- ${p.title}: ${p.body}`),
+    "",
+    `Budget by funnel stage: ${INVESTMENT.funnel.map((f) => `${f.stage} (${f.goal}; ${f.channels}; judged on ${f.kpis})`).join(" ")}`,
+    "",
+    `What different budgets can do: ${INVESTMENT.bands.map((b) => `${b.budget}: ${b.plan}`).join(" ")}`,
+    "",
+    qa(INVESTMENT.faqs),
   ].join("\n");
 }
 

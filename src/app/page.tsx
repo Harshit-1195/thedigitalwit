@@ -5,7 +5,7 @@ import { Faq } from "@/components/agency/Faq";
 import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
-import { APPROACH, HOME_FAQS, REGIONS, SECTORS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
+import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, SCOPE_FACTS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
 import { COUNTS } from "@/lib/calculators/data";
 import { agencyJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -20,9 +20,11 @@ export default function HomePage() {
     <>
       <JsonLd data={agencyJsonLd()} />
       <Hero />
+      <Proof />
       <Channels />
       <Targeting />
       <Approach />
+      <Investment />
       <Sectors />
       <Regions />
       <Toolkit />
@@ -86,6 +88,81 @@ function Hero() {
         </p>
       </div>
     </ScrollProgress>
+  );
+}
+
+/* -------------------------------------------------------------------- */
+
+function Proof() {
+  // Real track-record numbers first (added in agency.ts), then facts that are true from the site itself.
+  const metrics = [...TRACK_RECORD, ...SCOPE_FACTS, { value: String(COUNTS.total), label: "KPI formulas we publish free for any marketer" }].slice(0, 4);
+  return (
+    <section aria-label="Track record" className="border-b-2 border-ink">
+      <dl className="wrap grid grid-cols-2 gap-px lg:grid-cols-4">
+        {metrics.map((m, i) => (
+          <Reveal key={m.label} delay={i * 80} className="flex flex-col-reverse justify-end py-8 pr-4 sm:py-10">
+            <dt className="mt-3 max-w-[16rem] text-sm text-muted sm:text-base">{m.label}</dt>
+            <dd className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none font-extrabold tracking-[-0.05em] text-red tabular-nums">{m.value}</dd>
+          </Reveal>
+        ))}
+      </dl>
+      {CLIENT_BRANDS.length > 0 && (
+        <div className="border-t border-ink/10 bg-white/50">
+          <div className="wrap py-8">
+            <p className="eyebrow text-muted">Brands we&rsquo;ve worked with</p>
+            <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+              {CLIENT_BRANDS.map((b) => (
+                <li key={b.name} className="flex h-12 items-center justify-center">
+                  {b.logo ? (
+                    <img src={b.logo} alt={b.name} loading="lazy" className="max-h-10 w-auto max-w-[9rem] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
+                  ) : (
+                    <span className="font-display text-lg font-bold tracking-tight text-muted">{b.name}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------- */
+
+function Investment() {
+  return (
+    <section aria-labelledby="investment-h" className="wrap py-16 sm:py-24">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div>
+          <p className="eyebrow text-red">The business side</p>
+          <h2 id="investment-h" className="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold">
+            Media spend, run like an investment.
+          </h2>
+          <p className="mt-4 max-w-md text-muted">{INVESTMENT.intro}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {INVESTMENT.kpis.slice(0, 6).map((k) => (
+              <li key={k.href}>
+                <Link href={k.href} className="glass inline-flex h-9 items-center rounded-full px-4 font-display text-sm font-semibold hover:text-red">
+                  {k.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href={INVESTMENT.path} className="mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-red px-6 font-display font-semibold text-white hover:bg-red-strong">
+            How we manage budgets <span aria-hidden>→</span>
+          </Link>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {INVESTMENT.principles.slice(0, 4).map((p, i) => (
+            <Reveal as="li" key={p.title} delay={i * 70} className="glass rounded-3xl p-6">
+              <h3 className="font-display text-xl font-bold tracking-[-0.03em]">{p.title}</h3>
+              <p className="mt-2 text-muted">{p.body}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
