@@ -130,15 +130,15 @@ function Proof() {
       </div>
       {CLIENT_BRANDS.length > 0 && (
         <div className="bg-white text-ink">
-          <div className="wrap py-8">
-            <p className="eyebrow text-muted">Brands we&rsquo;ve worked with</p>
-            <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="wrap py-10 sm:py-12">
+            <p className="eyebrow text-center text-muted">Trusted by brands across finance, FMCG, travel, real estate and tech</p>
+            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-8 sm:gap-x-14">
               {CLIENT_BRANDS.map((b) => (
-                <li key={b.name} className="flex h-12 items-center justify-center">
+                <li key={b.name} className="flex h-11 w-24 items-center justify-center sm:h-12 sm:w-32">
                   {b.logo ? (
-                    <img src={b.logo} alt={b.name} loading="lazy" className="max-h-10 w-auto max-w-[9rem] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
+                    <img src={b.logo} alt={b.name} title={b.name} loading="lazy" className="max-h-full max-w-full object-contain" />
                   ) : (
-                    <span className="font-display text-lg font-bold tracking-tight text-muted">{b.name}</span>
+                    <span className="font-display text-lg font-bold tracking-tight">{b.name}</span>
                   )}
                 </li>
               ))}

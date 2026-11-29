@@ -651,7 +651,19 @@ export const HOME_FAQS = [
 
 export type ClientBrand = { name: string; logo?: string };
 export const CLIENT_BRANDS: ClientBrand[] = [
-  // { name: "Example Brand", logo: "/clients/example.svg" },
+  { name: "Binance", logo: "/clients/binance.svg" },
+  { name: "Pernod Ricard", logo: "/clients/pernod-ricard.svg" },
+  { name: "Klarna", logo: "/clients/klarna.svg" },
+  { name: "Arla Foods", logo: "/clients/arla.svg" },
+  { name: "Interactive Brokers", logo: "/clients/interactive-brokers.svg" },
+  { name: "Incredible India", logo: "/clients/incredible-india.svg" },
+  { name: "Revolut", logo: "/clients/revolut.svg" },
+  { name: "LexisNexis", logo: "/clients/lexisnexis.svg" },
+  { name: "DWF Labs", logo: "/clients/dwf-labs.svg" },
+  { name: "Café Coffee Day", logo: "/clients/cafe-coffee-day.png" },
+  { name: "GMG", logo: "/clients/gmg.svg" },
+  { name: "Sobha Realty", logo: "/clients/sobha.svg" },
+  { name: "Samana Developers", logo: "/clients/samana.png" },
 ];
 
 export type ProofMetric = { value: string; label: string; detail?: string };
