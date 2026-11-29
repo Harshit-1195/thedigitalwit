@@ -792,7 +792,53 @@ export const MEDIA_OWNERS: { slug: string; label: string; blurb: string; items: 
       m("Flipkart", "flipkart.png"),
     ],
   },
+  {
+    slug: "earned-media",
+    label: "News & publishers",
+    blurb: "Global business and tech newsrooms, plus the GCC's leading English-language titles.",
+    items: [
+      m("Forbes", "forbes.svg"),
+      m("Bloomberg", "bloomberg.svg"),
+      m("Reuters", "reuters.svg"),
+      m("CNN", "cnn.svg"),
+      m("CNBC", "cnbc.svg"),
+      m("Financial Times", "ft.svg"),
+      m("The Guardian", "guardian.svg"),
+      m("Business Insider", "business-insider.svg"),
+      m("TechCrunch", "techcrunch.svg"),
+      m("Gulf News", "gulf-news.svg"),
+      m("Khaleej Times", "khaleej-times.svg"),
+      m("Arab News", "arab-news.png"),
+      m("The National", "the-national.webp"),
+    ],
+  },
 ];
+
+/** Extra platform logos used only on service pages. */
+const EXTRA_PLATFORMS: PlatformLogo[] = [
+  { name: "Instagram", logo: "/platforms/instagram.svg" },
+  { name: "Pinterest", logo: "/platforms/pinterest.svg" },
+  { name: "Reddit", logo: "/platforms/reddit.svg" },
+  { name: "X", logo: "/platforms/x.svg" },
+  { name: "Taboola", logo: "/platforms/taboola.svg" },
+  { name: "Outbrain", logo: "/platforms/outbrain.svg" },
+];
+
+/** Which buying platforms each service page shows, by name (from PLATFORMS or EXTRA_PLATFORMS). */
+export const SERVICE_PLATFORMS: Record<string, string[]> = {
+  programmatic: ["Google Display & Video 360", "The Trade Desk", "Amazon DSP", "Magnite", "PubMatic", "Taboola", "Outbrain", "LiveRamp", "DoubleVerify", "Integral Ad Science"],
+  social: ["Meta", "Instagram", "TikTok", "LinkedIn", "Snapchat", "YouTube", "Pinterest", "Reddit", "X"],
+  ctv: ["The Trade Desk", "Google Display & Video 360", "Amazon DSP", "Magnite", "LiveRamp", "DoubleVerify", "Integral Ad Science"],
+  audio: ["Spotify", "The Trade Desk", "Google Display & Video 360", "Amazon DSP", "Magnite", "PubMatic"],
+  "retail-media": ["Amazon DSP", "Criteo", "Google Ads", "LiveRamp", "The Trade Desk"],
+  dooh: ["Vistar Media", "adsquare", "The Trade Desk", "Google Display & Video 360", "LiveRamp", "Magnite"],
+  "earned-media": ["Taboola", "Outbrain", "Instagram", "TikTok", "YouTube", "LinkedIn", "X", "Reddit", "Meta"],
+};
+
+export function platformsFor(slug: string): PlatformLogo[] {
+  const all = [...PLATFORMS.flatMap((g) => g.items), ...EXTRA_PLATFORMS];
+  return (SERVICE_PLATFORMS[slug] ?? []).map((n) => all.find((p) => p.name === n)).filter((p): p is PlatformLogo => !!p);
+}
 
 export function mediaOwnersFor(slug: string) {
   return MEDIA_OWNERS.find((g) => g.slug === slug);

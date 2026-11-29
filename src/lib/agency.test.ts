@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CLIENT_BRANDS, HOME_FAQS, MEDIA_OWNERS, PLATFORMS, INVESTMENT, MORE_METRICS, SERVICES, TARGETING, TRACK_RECORD } from "./agency";
+import { CLIENT_BRANDS, HOME_FAQS, MEDIA_OWNERS, PLATFORMS, SERVICE_PLATFORMS, platformsFor, INVESTMENT, MORE_METRICS, SERVICES, TARGETING, TRACK_RECORD } from "./agency";
 import { SIDES } from "./calculators/data";
 import { validateLead, type LeadInput } from "./leads";
 import { llmsFullTxt, llmsTxt } from "./llms";
@@ -33,6 +33,11 @@ describe("agency content", () => {
     for (const b of CLIENT_BRANDS) {
       expect(b.name.trim(), "brand name").not.toBe("");
       if (b.logo) expect(existsSync(join(process.cwd(), "public", b.logo)), b.logo).toBe(true);
+    }
+    for (const s of SERVICES) {
+      expect(platformsFor(s.slug).length, `${s.slug} platforms`).toBe((SERVICE_PLATFORMS[s.slug] ?? []).length);
+      expect(platformsFor(s.slug).length, `${s.slug} has logos`).toBeGreaterThan(0);
+      for (const p of platformsFor(s.slug)) expect(existsSync(join(process.cwd(), "public", p.logo)), p.logo).toBe(true);
     }
     for (const g of MEDIA_OWNERS) {
       expect(SERVICES.some((s) => s.slug === g.slug), g.slug).toBe(true);

@@ -6,7 +6,7 @@ import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoRow } from "@/components/agency/LogoRow";
 import { LineArt, type LineArtIcon } from "@/components/LineArt";
-import { getService, mediaOwnersFor, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
+import { getService, mediaOwnersFor, platformsFor, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const ART: Record<string, LineArtIcon> = {
@@ -38,6 +38,7 @@ export default async function ServicePage({ params }: Props) {
   const others = SERVICES.filter((o) => o.slug !== s.slug);
 
   const owners = mediaOwnersFor(s.slug);
+  const platforms = platformsFor(s.slug);
   return (
     <>
       <JsonLd data={serviceJsonLd(s)} />
@@ -112,14 +113,25 @@ export default async function ServicePage({ params }: Props) {
         </section>
       </div>
 
-      {owners && (
+      {(platforms.length > 0 || owners) && (
         <section aria-labelledby="owners-h" className="wrap pb-16">
           <h2 id="owners-h" className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold">
-            Where your ads can run
+            {s.slug === "earned-media" ? "Where your story can run" : owners ? "Where your ads can run" : "Platforms we buy on"}
           </h2>
-          <p className="mt-3 max-w-2xl text-muted">{owners.blurb}</p>
-          <div className="glass mt-6 rounded-3xl p-6 sm:p-8">
-            <LogoRow items={owners.items} />
+          {owners && <p className="mt-3 max-w-2xl text-muted">{owners.blurb}</p>}
+          <div className="glass mt-6 divide-y divide-line rounded-3xl">
+            {owners && (
+              <div className="p-6 sm:p-8">
+                <p className="eyebrow mb-5 text-muted">{s.slug === "earned-media" ? "Newsrooms and publishers" : "Premium media"}</p>
+                <LogoRow items={owners.items} />
+              </div>
+            )}
+            {platforms.length > 0 && (
+              <div className="p-6 sm:p-8">
+                <p className="eyebrow mb-5 text-muted">{s.slug === "social" ? "Platforms" : s.slug === "earned-media" ? "Content distribution and social platforms" : "Buying, data and verification platforms"}</p>
+                <LogoRow items={platforms} />
+              </div>
+            )}
           </div>
         </section>
       )}
