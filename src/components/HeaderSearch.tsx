@@ -132,7 +132,7 @@ export function HeaderSearch({ index, autoFocusShortcut = false }: { index: Sear
           id={listId}
           role="listbox"
           aria-label="Search results"
-          className="absolute top-full right-0 z-50 mt-2 max-h-[min(70vh,32rem)] w-full overflow-y-auto glass-strong overflow-hidden rounded-2xl lg:w-[28rem]"
+          className="absolute top-full right-0 z-50 mt-2 max-h-[min(70vh,32rem)] w-full overflow-y-auto glass-strong bg-white! overflow-hidden rounded-2xl lg:w-[28rem]"
         >
           {groups.length === 0 ? (
             <p className="px-4 py-3 text-sm text-muted">No calculators or pages match “{query.trim()}”.</p>

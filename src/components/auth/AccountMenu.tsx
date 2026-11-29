@@ -72,7 +72,7 @@ export function AccountMenu({ className = "" }: { className?: string }) {
         <span className="max-w-32 truncate">Account</span>
       </button>
       {open && (
-        <div id={menuId} className="absolute top-full right-0 z-50 mt-2 w-64 glass-strong overflow-hidden rounded-2xl">
+        <div id={menuId} className="absolute top-full right-0 z-50 mt-2 w-64 glass-strong bg-white! overflow-hidden rounded-2xl">
           <p className="truncate border-b border-line px-4 py-3 text-sm text-muted" title={email}>
             {email}
           </p>

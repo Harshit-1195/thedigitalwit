@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { submitLead } from "@/app/contact/actions";
 import { BUDGETS, LEAD_REGIONS, SERVICES } from "@/lib/agency";
+import { COUNTRIES, countryFromLocale, DEFAULT_COUNTRY, dialCode, flag, isCountry } from "@/lib/countries";
 import { validateLead, type LeadErrors, type LeadInput } from "@/lib/leads";
 import { SITE } from "@/lib/site";
 
@@ -11,19 +12,33 @@ const field = "w-full rounded-xl border border-line bg-white/85 px-4 py-3 outlin
 const labelCls = "mb-1.5 block font-display text-sm font-semibold";
 
 export function ContactForm() {
-  const [v, setV] = useState<LeadInput>({ name: "", email: "", company: "", website: "", region: "", services: [], budget: "", message: "", consent: false });
+  const [v, setV] = useState<LeadInput>({ name: "", email: "", phoneCountry: DEFAULT_COUNTRY, phone: "", company: "", website: "", region: "", services: [], budget: "", message: "", consent: false });
   const [errors, setErrors] = useState<LeadErrors>({});
   const [failure, setFailure] = useState("");
   const [sent, setSent] = useState(false);
   const [pending, startTransition] = useTransition();
   const startedAt = useRef(0);
   const trap = useRef<HTMLInputElement>(null);
+  const countryPicked = useRef(false);
 
   // Preselect a service when arriving from a service page (/contact?service=ctv).
   useEffect(() => {
     startedAt.current = Date.now();
     const s = new URLSearchParams(window.location.search).get("service");
     if (s && SERVICES.some((x) => x.slug === s)) setV((p) => ({ ...p, services: [s] }));
+
+    // Phone country: guess from the browser language now, then use the visitor's location (Vercel edge header)
+    // unless they've already picked one themselves.
+    const guess = countryFromLocale(navigator.language);
+    if (guess) setV((p) => ({ ...p, phoneCountry: guess }));
+    const ctrl = new AbortController();
+    fetch("/api/geo", { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { country?: string } | null) => {
+        if (d?.country && isCountry(d.country) && !countryPicked.current) setV((p) => ({ ...p, phoneCountry: d.country! }));
+      })
+      .catch(() => {});
+    return () => ctrl.abort();
   }, []);
 
   const set = <K extends keyof LeadInput>(k: K, val: LeadInput[K]) => {
@@ -88,6 +103,51 @@ export function ContactForm() {
           </label>
           <input {...aria("email")} type="email" autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} className={field} />
           {err("email")}
+        </div>
+        <div>
+          <label htmlFor="lead-phone" className={labelCls}>
+            Phone *
+          </label>
+          <div className="flex rounded-xl border border-line bg-white/85 focus-within:border-red">
+            <div className="relative flex shrink-0 items-center gap-1.5 border-r border-line pr-2 pl-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-red">
+              <span aria-hidden className="text-lg leading-none">
+                {flag(v.phoneCountry)}
+              </span>
+              <span aria-hidden className="text-sm font-semibold tabular-nums">
+                +{dialCode(v.phoneCountry)}
+              </span>
+              <svg aria-hidden width="10" height="10" viewBox="0 0 10 10" className="text-muted">
+                <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+              <select
+                aria-label="Country code"
+                autoComplete="tel-country-code"
+                value={v.phoneCountry}
+                onChange={(e) => {
+                  countryPicked.current = true;
+                  set("phoneCountry", e.target.value);
+                }}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.iso} value={c.iso}>
+                    {c.name} (+{c.dial})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <input
+              {...aria("phone")}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              placeholder="Mobile number"
+              value={v.phone}
+              onChange={(e) => set("phone", e.target.value)}
+              className="min-w-0 flex-1 rounded-r-xl bg-transparent px-3 py-3 outline-none"
+            />
+          </div>
+          {err("phone")}
         </div>
         <div>
           <label htmlFor="lead-company" className={labelCls}>

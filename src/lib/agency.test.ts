@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CLIENT_BRANDS, HOME_FAQS, MEDIA_OWNERS, PLATFORMS, SERVICE_PLATFORMS, platformsFor, INVESTMENT, MORE_METRICS, SERVICES, TARGETING, TRACK_RECORD } from "./agency";
 import { SIDES } from "./calculators/data";
+import { COUNTRIES, countryFromLocale, formatPhone } from "./countries";
 import { validateLead, type LeadInput } from "./leads";
 import { llmsFullTxt, llmsTxt } from "./llms";
 import { agencyJsonLd, investmentJsonLd, serviceJsonLd, targetingJsonLd } from "./seo";
@@ -11,6 +12,8 @@ import { ALL_PAGES } from "./site";
 const ok: LeadInput = {
   name: "Sam Buyer",
   email: "Sam@Example.com ",
+  phoneCountry: "AE",
+  phone: "050 123 4567",
   company: "Example Co",
   website: "",
   region: "GCC",
@@ -123,10 +126,46 @@ describe("Google Sheet copy", () => {
   it("sends channel names, not codes, and includes the secret", async () => {
     const { sheetPayload } = await import("./leads-sheet");
     const p = sheetPayload(
-      { name: "Sam", email: "sam@example.com", company: "Co", website: "", region: "GCC", services: ["ctv", "audio"], budget: "", message: "Hello there team", source: "", receivedAt: "2026-11-28T07:00:00Z" },
+      { name: "Sam", email: "sam@example.com", phone: "+971 501234567", company: "Co", website: "", region: "GCC", services: ["ctv", "audio"], budget: "", message: "Hello there team", source: "", receivedAt: "2026-11-28T07:00:00Z" },
       "s3cret",
     );
     expect(p.services).toBe("Connected TV, Digital audio");
     expect(p.secret).toBe("s3cret");
+  });
+});
+
+describe("phone numbers", () => {
+  it("formats numbers with the country code and drops the trunk 0", () => {
+    expect(formatPhone("AE", "050 123 4567")).toBe("+971 501234567");
+    expect(formatPhone("GB", "07700 900123")).toBe("+44 7700900123");
+    expect(formatPhone("US", "(415) 555-0132")).toBe("+1 4155550132");
+    expect(formatPhone("IN", "+91 98765 43210")).toBe("+91 9876543210");
+    expect(formatPhone("SA", "00966 55 123 4567")).toBe("+966 551234567");
+    expect(formatPhone("IT", "06 1234 5678")).toBe("+39 0612345678");
+  });
+
+  it("rejects numbers that are too short or too long, and unknown countries", () => {
+    expect(formatPhone("AE", "123")).toBe("");
+    expect(formatPhone("AE", "1234567890123456")).toBe("");
+    expect(formatPhone("ZZ", "501234567")).toBe("");
+  });
+
+  it("requires a phone on the form and stores it in one string", () => {
+    const r = validateLead(ok);
+    expect(r.ok && r.lead.phone).toBe("+971 501234567");
+    const bad = validateLead({ ...ok, phone: "12" });
+    expect(!bad.ok && bad.errors.phone).toBeTruthy();
+  });
+
+  it("knows every country once, with a name and a dialling code", () => {
+    expect(new Set(COUNTRIES.map((c) => c.iso)).size).toBe(COUNTRIES.length);
+    expect(COUNTRIES.length).toBeGreaterThan(200);
+    for (const c of COUNTRIES) {
+      expect(c.dial, c.iso).toMatch(/^\d{1,4}$/);
+      expect(c.name.length, c.iso).toBeGreaterThan(2);
+    }
+    expect(COUNTRIES.find((c) => c.iso === "AE")?.name).toBe("United Arab Emirates");
+    expect(countryFromLocale("en-GB")).toBe("GB");
+    expect(countryFromLocale("en")).toBeUndefined();
   });
 });

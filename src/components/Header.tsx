@@ -171,6 +171,7 @@ function NavDropdown({ group, pathname }: { group: NavGroup; pathname: string })
   const ref = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const groupActive = group.links.some((l) => isActive(pathname, l.href));
+  const wide = group.links.length > 5;
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -214,10 +215,14 @@ function NavDropdown({ group, pathname }: { group: NavGroup; pathname: string })
         </svg>
       </button>
       {open && (
-        <div id={menuId} className="absolute top-full left-0 mt-2 w-80 glass-strong overflow-hidden rounded-2xl">
-          <ul>
+        // Long menus go two columns wide, and any menu scrolls if it is still taller than the window.
+        <div
+          id={menuId}
+          className={`glass-strong absolute top-full left-0 mt-2 max-h-[calc(100dvh-10rem)] overflow-y-auto bg-white! overscroll-contain rounded-2xl ${wide ? "w-[min(40rem,calc(100vw-2rem))]" : "w-80"}`}
+        >
+          <ul className={wide ? "grid grid-cols-2" : undefined}>
             {group.links.map((l) => (
-              <li key={l.href} className="border-b border-line last:border-b-0">
+              <li key={l.href} className={wide ? "border-b border-line [&:nth-child(odd)]:border-r" : "border-b border-line last:border-b-0"}>
                 <Link
                   href={l.href}
                   aria-current={isActive(pathname, l.href) ? "page" : undefined}

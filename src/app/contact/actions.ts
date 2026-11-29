@@ -36,7 +36,12 @@ export async function submitLead(input: LeadInput & { trap?: string; startedAt?:
   const db = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
   const source = typeof input.source === "string" ? input.source.slice(0, 300) : "";
   // No .select() afterwards: visitors may add enquiries but never read them back.
-  const { error } = await db.from("agency_leads").insert({ ...v.lead, source });
+  let { error } = await db.from("agency_leads").insert({ ...v.lead, source });
+  // Until migration 0004 adds the phone column, keep the enquiry and put the number in the message instead.
+  if (error && /phone/i.test(error.message)) {
+    const { phone, ...rest } = v.lead;
+    ({ error } = await db.from("agency_leads").insert({ ...rest, message: `${rest.message}\n\nPhone: ${phone}`.slice(0, 5000), source }));
+  }
   if (error) {
     console.error("[contact] insert failed:", error.message);
     return { ok: false, error: "Something went wrong sending your enquiry. Please email us instead." };

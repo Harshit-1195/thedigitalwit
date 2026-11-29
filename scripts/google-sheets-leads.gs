@@ -30,6 +30,7 @@ function doPost(e) {
       "",
       text(d.name),
       text(d.email),
+      text(d.phone),
       text(d.company),
       text(d.website),
       text(d.region),

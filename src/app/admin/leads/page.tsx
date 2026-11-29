@@ -11,6 +11,7 @@ type Lead = {
   id: string;
   name: string;
   email: string;
+  phone?: string;
   company: string;
   website: string;
   region: string;
@@ -63,6 +64,18 @@ export default async function LeadsPage() {
               <a href={`mailto:${l.email}?subject=${encodeURIComponent("Your enquiry to thedigitalwit")}`} className="font-semibold text-accent-strong underline underline-offset-4">
                 {l.email}
               </a>
+              {l.phone && (
+                <>
+                  {" · "}
+                  <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="font-semibold underline underline-offset-4">
+                    {l.phone}
+                  </a>
+                  {" · "}
+                  <a href={`https://wa.me/${l.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                    WhatsApp
+                  </a>
+                </>
+              )}
               {l.website && (
                 <>
                   {" · "}
