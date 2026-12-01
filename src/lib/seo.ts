@@ -195,7 +195,7 @@ export function agencyJsonLd() {
         email: SITE.contactEmail,
         parentOrganization: { "@id": PUBLISHER["@id"] },
         areaServed: AREAS,
-        image: [imageObject(PHOTOS.ctvFamily), imageObject(PHOTOS.dubai), imageObject(PHOTOS.riyadh)],
+        image: [imageObject(PHOTOS.ctvFamily), imageObject(PHOTOS.london), imageObject(PHOTOS.dubai), imageObject(PHOTOS.newYork)],
         slogan: "Media that finds the buyer.",
         knowsAbout: [
           ...SERVICES.map((s) => s.name),

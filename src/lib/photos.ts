@@ -17,7 +17,7 @@ const p = (file: string, width: number, height: number, alt: string, caption: st
 
 export const PHOTOS = {
   ctvFamily: p("connected-tv-advertising-family-watching-streaming-tv", 1600, 2400, "A family relaxing on the sofa watching streaming TV together", "Connected TV reaches households on the biggest screen at home."),
-  ctvApps: p("ctv-smart-tv-streaming-apps-living-room", 2000, 1334, "A smart TV showing streaming apps, with a phone in hand in a living room", "CTV ads run inside the streaming apps people choose to watch."),
+  ctvCouple: p("connected-tv-couple-watching-streaming-service", 2000, 1333, "A couple on the sofa watching a streaming service on a big smart TV", "CTV ads run inside the streaming apps people choose to watch."),
   doohBillboard: p("digital-out-of-home-3d-billboard-city-night", 1600, 1067, "A giant 3D digital billboard lighting up a city plaza at night", "Digital out-of-home: screens in the real world, bought programmatically."),
   socialPhone: p("paid-social-advertising-woman-scrolling-phone", 1600, 2400, "A young woman scrolling her social feed on her phone", "Paid social meets people in the feeds they check every day."),
   socialFriends: p("friends-laughing-social-media-smartphone", 2000, 1333, "Three friends laughing together over a smartphone at home", "Social works when ads feel like part of the conversation."),
@@ -34,23 +34,43 @@ export const PHOTOS = {
   timesSquare: p("geotargeting-times-square-crowd-billboards", 1600, 1067, "Crowds and digital billboards in Times Square", "Geotargeting puts ads where your buyers are."),
   mapPhone: p("geofencing-smartphone-map-location", 2000, 2657, "A hand holding a smartphone showing a city map", "Geofencing reaches devices inside the places that matter."),
   dubai: p("dubai-skyline-night-gcc-media-buying", 2000, 1334, "Dubai skyline and Sheikh Zayed Road lit up at night", "Dubai and the UAE: campaigns in Arabic and English."),
-  riyadh: p("riyadh-night-kingdom-centre-saudi-advertising", 2000, 1334, "Riyadh at night with Kingdom Centre and King Fahd National Library", "Saudi Arabia: one of the fastest-growing ad markets in the GCC."),
+  london: p("london-tower-bridge-night-media-buying", 1400, 1750, "Tower Bridge lit up over the River Thames in London at night", "London: campaigns across the UK and Europe."),
+  newYork: p("new-york-manhattan-skyline-night-advertising", 1400, 1051, "The Manhattan skyline in New York reflected in the water at night", "New York: reaching buyers across the Americas."),
+  mumbai: p("mumbai-bandra-worli-sea-link-night-advertising", 1400, 2489, "The Bandra–Worli Sea Link lit up at night in Mumbai", "Mumbai: mobile-first campaigns across India."),
+  tokyo: p("tokyo-shibuya-digital-billboards-night", 1400, 942, "Digital billboards and crowds at Shibuya Crossing in Tokyo at night", "Tokyo: premium digital and DOOH across Japan."),
+  shanghai: p("shanghai-pudong-skyline-night-advertising", 1400, 933, "The Pudong skyline and Oriental Pearl Tower across the river in Shanghai at night", "Shanghai: reaching Chinese consumers at home and abroad."),
+  singapore: p("singapore-marina-bay-skyline-night-advertising", 1400, 934, "Marina Bay Sands and the Singapore Flyer reflected in Marina Bay at night", "Singapore: a hub for campaigns across Southeast Asia."),
+  saoPaulo: p("sao-paulo-avenida-paulista-dusk-advertising", 1400, 927, "Avenida Paulista and the São Paulo skyline at dusk", "São Paulo: campaigns across Brazil and Latin America."),
+  moscow: p("moscow-city-skyline-night-advertising", 1400, 920, "The Moscow City business district skyscrapers lit up at night", "Moscow: local platforms and buying routes across the CIS."),
 } satisfies Record<string, Photo>;
 
 /** Per service page: a portrait photo beside the headline and a wide banner below it. */
 export const SERVICE_PHOTOS: Record<string, { hero: Photo; banner: Photo }> = {
   programmatic: { hero: PHOTOS.programmaticData, banner: PHOTOS.programmaticDesk },
   social: { hero: PHOTOS.socialPhone, banner: PHOTOS.socialFriends },
-  ctv: { hero: PHOTOS.ctvFamily, banner: PHOTOS.ctvApps },
+  ctv: { hero: PHOTOS.ctvFamily, banner: PHOTOS.ctvCouple },
   audio: { hero: PHOTOS.audioHeadphones, banner: PHOTOS.audioPodcast },
   "retail-media": { hero: PHOTOS.retailShopping, banner: PHOTOS.retailDelivery },
   dooh: { hero: PHOTOS.doohBillboard, banner: PHOTOS.timesSquare },
   "earned-media": { hero: PHOTOS.earnedCreator, banner: PHOTOS.earnedPress },
 };
 
+/** Cities we run campaigns in, shown on the homepage "Where we work" section. */
+export const CITIES: { photo: Photo; city: string; country: string }[] = [
+  { photo: PHOTOS.london, city: "London", country: "United Kingdom" },
+  { photo: PHOTOS.dubai, city: "Dubai", country: "United Arab Emirates" },
+  { photo: PHOTOS.newYork, city: "New York", country: "United States" },
+  { photo: PHOTOS.mumbai, city: "Mumbai", country: "India" },
+  { photo: PHOTOS.tokyo, city: "Tokyo", country: "Japan" },
+  { photo: PHOTOS.shanghai, city: "Shanghai", country: "China" },
+  { photo: PHOTOS.singapore, city: "Singapore", country: "Singapore" },
+  { photo: PHOTOS.saoPaulo, city: "São Paulo", country: "Brazil" },
+  { photo: PHOTOS.moscow, city: "Moscow", country: "Russia" },
+];
+
 /** The homepage gallery: one big picture per channel, each linking to its service page. */
 export const HOME_GALLERY: { photo: Photo; slug: string; label: string }[] = [
-  { photo: PHOTOS.ctvApps, slug: "ctv", label: "Connected TV" },
+  { photo: PHOTOS.ctvCouple, slug: "ctv", label: "Connected TV" },
   { photo: PHOTOS.audioPodcast, slug: "audio", label: "Podcasts & audio" },
   { photo: PHOTOS.socialFriends, slug: "social", label: "Paid social" },
   { photo: PHOTOS.earnedPress, slug: "earned-media", label: "Digital PR" },
@@ -64,7 +84,7 @@ export const INVESTMENT_PHOTOS = { hero: PHOTOS.investmentTeam, banner: PHOTOS.p
 export function photosForPath(path: string): Photo[] {
   if (path === "/")
     return [
-      ...new Set([PHOTOS.ctvFamily, PHOTOS.dubai, PHOTOS.riyadh, PHOTOS.doohBillboard, PHOTOS.socialPhone, PHOTOS.retailShopping, PHOTOS.audioHeadphones, PHOTOS.investmentTeam, PHOTOS.teamMeeting, PHOTOS.timesSquare, ...HOME_GALLERY.map((g) => g.photo)]),
+      ...new Set([PHOTOS.ctvFamily, PHOTOS.dubai, PHOTOS.doohBillboard, PHOTOS.socialPhone, PHOTOS.retailShopping, PHOTOS.audioHeadphones, PHOTOS.investmentTeam, PHOTOS.teamMeeting, PHOTOS.timesSquare, ...HOME_GALLERY.map((g) => g.photo), ...CITIES.map((c) => c.photo)]),
     ];
   if (path === "/targeting") return [TARGETING_PHOTOS.hero, TARGETING_PHOTOS.banner];
   if (path === "/media-investment") return [INVESTMENT_PHOTOS.hero, INVESTMENT_PHOTOS.banner];

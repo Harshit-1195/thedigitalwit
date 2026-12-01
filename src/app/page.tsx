@@ -7,7 +7,7 @@ import { Faq } from "@/components/agency/Faq";
 import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollPhoto } from "@/components/ScrollPhoto";
-import { HOME_GALLERY, PHOTOS } from "@/lib/photos";
+import { CITIES, HOME_GALLERY, PHOTOS } from "@/lib/photos";
 import { Reveal } from "@/components/Reveal";
 import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, MEDIA_OWNERS, MORE_METRICS, PLATFORMS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
 import { COUNTS } from "@/lib/calculators/data";
@@ -186,8 +186,8 @@ function Investment() {
           </Link>
           <ScrollPhoto {...PHOTOS.investmentTeam} icon="chart" className="mt-10 hidden aspect-[4/3] w-full max-w-lg lg:block" />
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {INVESTMENT.principles.slice(0, 4).map((p, i) => (
+        <ul className="grid content-start gap-4 sm:grid-cols-2">
+          {INVESTMENT.principles.map((p, i) => (
             <Reveal as="li" key={p.title} delay={i * 70} className="glass rounded-3xl p-6">
               <h3 className="font-display text-xl font-bold tracking-[-0.03em]">{p.title}</h3>
               <p className="mt-2 text-muted">{p.body}</p>
@@ -433,10 +433,19 @@ function Regions() {
             </li>
           ))}
         </ul>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          <ScrollPhoto {...PHOTOS.dubai} captioned sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
-          <ScrollPhoto {...PHOTOS.riyadh} captioned sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
-        </div>
+        <ul aria-label="Cities we run campaigns in" className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+          {CITIES.map((c, i) => (
+            <li key={c.city} className={i === CITIES.length - 1 ? "col-span-2 sm:col-span-1" : undefined}>
+              <figure className="relative">
+                <ScrollPhoto {...c.photo} sizes="(min-width: 640px) 30vw, 50vw" className={i === CITIES.length - 1 ? "aspect-[2/1] sm:aspect-[4/3]" : "aspect-[4/3]"} />
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-[1.75rem] bg-gradient-to-t from-ink/80 to-transparent px-4 pt-10 pb-3 sm:px-5 sm:pb-4">
+                  <span className="block font-display text-lg leading-tight font-bold sm:text-2xl">{c.city}</span>
+                  <span className="block text-xs text-white/80 sm:text-sm">{c.country}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
