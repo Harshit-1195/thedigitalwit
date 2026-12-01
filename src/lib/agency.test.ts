@@ -169,3 +169,30 @@ describe("phone numbers", () => {
     expect(countryFromLocale("en")).toBeUndefined();
   });
 });
+
+describe("photos and image SEO", () => {
+  it("every photo exists, has alt text, a caption and descriptive file name", async () => {
+    const { PHOTOS } = await import("./photos");
+    for (const [k, ph] of Object.entries(PHOTOS)) {
+      expect(existsSync(join(process.cwd(), "public", ph.src)), k).toBe(true);
+      expect(ph.alt.split(" ").length, `${k} alt`).toBeGreaterThanOrEqual(5);
+      expect(ph.caption.length, `${k} caption`).toBeGreaterThan(20);
+      expect(ph.src, `${k} file name`).toMatch(/^\/photos\/[a-z0-9]+(-[a-z0-9]+){2,}\.jpg$/);
+    }
+  });
+
+  it("gives every service page a hero, a banner, a share image and sitemap images", async () => {
+    const { SERVICE_PHOTOS, photosForPath } = await import("./photos");
+    const { pageMetadata } = await import("./seo");
+    for (const s of SERVICES) {
+      const ph = SERVICE_PHOTOS[s.slug];
+      expect(ph, s.slug).toBeTruthy();
+      expect(photosForPath(`/services/${s.slug}`).length, s.slug).toBe(2);
+      const og = pageMetadata(`/services/${s.slug}`, { title: s.seoTitle }, { photo: ph.banner }).openGraph as { images: { url: string }[] };
+      expect(og.images[0].url).toBe(ph.banner.src);
+      const ld = JSON.stringify(serviceJsonLd(s));
+      expect(ld).toContain(ph.banner.src);
+    }
+    expect(photosForPath("/").length).toBeGreaterThan(8);
+  });
+});

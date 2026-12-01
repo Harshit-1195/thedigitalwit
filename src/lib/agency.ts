@@ -726,7 +726,7 @@ export const MEDIA_OWNERS: { slug: string; label: string; blurb: string; items: 
   {
     slug: "ctv",
     label: "CTV & streaming",
-    blurb: "Premium streaming and broadcaster video across the US, UK, Europe and the GCC.",
+    blurb: "Premium streaming and broadcaster video across the US, UK, Europe, the GCC and India.",
     items: [
       m("Netflix", "netflix.svg"),
       m("Disney+", "disney-plus.svg"),
@@ -738,6 +738,8 @@ export const MEDIA_OWNERS: { slug: string; label: string; blurb: string; items: 
       m("Roku", "roku.svg"),
       m("OSN+", "osn-plus.svg"),
       m("Shahid", "shahid.svg"),
+      m("JioHotstar", "jiohotstar.png"),
+      m("ZEE5", "zee5.svg"),
       m("ITVX", "itvx.svg", true),
       m("Channel 4", "channel-4.svg", true),
       m("Sky", "sky.svg"),

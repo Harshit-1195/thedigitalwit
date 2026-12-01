@@ -4,11 +4,12 @@ import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollPhoto } from "@/components/ScrollPhoto";
+import { INVESTMENT_PHOTOS } from "@/lib/photos";
 import { Reveal } from "@/components/Reveal";
 import { INVESTMENT, TRACK_RECORD } from "@/lib/agency";
 import { investmentJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata(INVESTMENT.path, { title: INVESTMENT.seoTitle, description: INVESTMENT.seoDescription });
+export const metadata: Metadata = pageMetadata(INVESTMENT.path, { title: INVESTMENT.seoTitle, description: INVESTMENT.seoDescription }, { photo: INVESTMENT_PHOTOS.banner });
 
 const th = "border-b-2 border-ink px-5 py-3 font-display font-semibold";
 const td = "border-b border-line px-5 py-3 align-top";
@@ -18,7 +19,7 @@ export default function MediaInvestmentPage() {
     <>
       <JsonLd data={investmentJsonLd()} />
       <section className="wrap relative pt-10 pb-10 sm:pt-14 lg:pt-16">
-        <ScrollPhoto src="/photos/investment-team.jpg" alt="A marketing team reviewing a performance dashboard together" icon="chart" preload sizes="22vw" className="absolute top-44 right-[4%] hidden aspect-[4/5] w-[clamp(15rem,20vw,19rem)] xl:block" />
+        <ScrollPhoto {...INVESTMENT_PHOTOS.hero} icon="chart" preload sizes="24vw" className="absolute top-40 right-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))] hidden aspect-[4/5] w-[clamp(16rem,22vw,21rem)] xl:block" />
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
             <li>
@@ -48,6 +49,10 @@ export default function MediaInvestmentPage() {
         <div className="mt-10">
           <Definition {...INVESTMENT.definition} />
         </div>
+      </section>
+
+      <section aria-label="In real life" className="wrap pb-12">
+        <ScrollPhoto {...INVESTMENT_PHOTOS.banner} captioned sizes="(min-width: 1400px) 1320px, 100vw" className="aspect-[4/3] sm:aspect-[21/9]" />
       </section>
 
       <section aria-labelledby="principles-h" className="wrap border-t-2 border-ink pt-10 pb-16">

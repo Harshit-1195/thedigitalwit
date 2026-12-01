@@ -14,6 +14,8 @@ export function ScrollPhoto({
   className = "",
   sizes = "(min-width: 1024px) 30vw, 90vw",
   preload = false,
+  caption,
+  captioned = false,
 }: {
   src: string;
   alt: string;
@@ -21,6 +23,12 @@ export function ScrollPhoto({
   className?: string;
   sizes?: string;
   preload?: boolean;
+  /** Shown over the bottom of the photo, and read by search engines as the image's caption. */
+  caption?: string;
+  /** Show the caption over the photo (big photos only). */
+  captioned?: boolean;
+  width?: number;
+  height?: number;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -53,7 +61,12 @@ export function ScrollPhoto({
       <div className="scroll-photo-inner absolute inset-x-0 -top-[6%] h-[112%]">
         <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" />
       </div>
-      {icon && (
+      {captioned && caption && (
+        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/40 to-transparent px-5 pt-16 pb-4 text-sm font-medium text-white sm:px-6 sm:pb-5 sm:text-base">
+          {caption}
+        </figcaption>
+      )}
+      {icon && !(captioned && caption) && (
         <span aria-hidden className="absolute bottom-3 left-3 grid size-14 place-items-center rounded-full bg-white/90 p-2.5 text-ink/70 shadow-md backdrop-blur">
           <LineArt icon={icon} still className="w-full" />
         </span>

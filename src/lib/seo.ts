@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { INVESTMENT_PHOTOS, PHOTOS, SERVICE_PHOTOS, TARGETING_PHOTOS, type Photo } from "./photos";
 import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
@@ -17,8 +18,16 @@ type ArticleMeta = { published: string; modified?: string; tags: string[]; autho
  * Adds the canonical URL, Open Graph and Twitter card fields to a page's metadata.
  * A page-level `openGraph` replaces the layout's wholesale (image included), so it is rebuilt in full here.
  */
-export function pageMetadata(path: string, meta: Metadata, { noindex = false, article }: { noindex?: boolean; article?: ArticleMeta } = {}): Metadata {
-  const image = article?.image ?? OG_IMAGE;
+/** Lets Google show large image previews (Search, Images and Discover) for every indexable page. */
+const LARGE_PREVIEWS = { index: true, follow: true, "max-image-preview": "large", googleBot: { index: true, follow: true, "max-image-preview": "large" } } as const;
+
+export function pageMetadata(
+  path: string,
+  meta: Metadata,
+  { noindex = false, article, photo }: { noindex?: boolean; article?: ArticleMeta; photo?: Photo } = {},
+): Metadata {
+  const pageImage = photo ? { url: photo.src, width: photo.width, height: photo.height, alt: photo.alt } : OG_IMAGE;
+  const image = article?.image ?? pageImage;
   return {
     ...meta,
     alternates: { canonical: path },
@@ -33,16 +42,13 @@ export function pageMetadata(path: string, meta: Metadata, { noindex = false, ar
           authors: article.authors,
           tags: article.tags,
         }
-      : { ...BASE_OPEN_GRAPH, url: path, images: [OG_IMAGE] },
+      : { ...BASE_OPEN_GRAPH, url: path, images: [pageImage] },
     twitter: { card: "summary_large_image", images: [image.url] },
-    ...(noindex
-      ? { robots: { index: false, follow: true } }
-      : article
-        ? // Lets Google show a large image preview for articles (Discover and article results).
-          { robots: { index: true, follow: true, "max-image-preview": "large", googleBot: { index: true, follow: true, "max-image-preview": "large" } } }
-        : {}),
+    robots: noindex ? { index: false, follow: true } : LARGE_PREVIEWS,
   };
 }
+
+const imageObject = (ph: Photo) => ({ "@type": "ImageObject", url: `${SITE_URL}${ph.src}`, contentUrl: `${SITE_URL}${ph.src}`, width: ph.width, height: ph.height, caption: ph.caption, description: ph.alt });
 
 const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
@@ -189,6 +195,7 @@ export function agencyJsonLd() {
         email: SITE.contactEmail,
         parentOrganization: { "@id": PUBLISHER["@id"] },
         areaServed: AREAS,
+        image: [imageObject(PHOTOS.ctvFamily), imageObject(PHOTOS.dubai), imageObject(PHOTOS.riyadh)],
         slogan: "Media that finds the buyer.",
         knowsAbout: [
           ...SERVICES.map((s) => s.name),
@@ -246,6 +253,7 @@ export function serviceJsonLd(s: Service) {
         url: abs(path),
         provider: { "@id": PUBLISHER["@id"] },
         areaServed: AREAS,
+        ...(SERVICE_PHOTOS[s.slug] && { image: [imageObject(SERVICE_PHOTOS[s.slug].banner), imageObject(SERVICE_PHOTOS[s.slug].hero)] }),
       },
       faqPage(path, [s.definition, ...s.faqs]),
       breadcrumbs([
@@ -269,6 +277,7 @@ export function targetingJsonLd() {
         url: abs(TARGETING.path),
         provider: { "@id": PUBLISHER["@id"] },
         areaServed: AREAS,
+        image: [imageObject(TARGETING_PHOTOS.banner), imageObject(TARGETING_PHOTOS.hero)],
       },
       faqPage(TARGETING.path, [TARGETING.definition, ...TARGETING.faqs]),
       breadcrumbs([
@@ -292,6 +301,7 @@ export function investmentJsonLd() {
         url: abs(INVESTMENT.path),
         provider: { "@id": PUBLISHER["@id"] },
         areaServed: AREAS,
+        image: [imageObject(INVESTMENT_PHOTOS.banner), imageObject(INVESTMENT_PHOTOS.hero)],
       },
       faqPage(INVESTMENT.path, [INVESTMENT.definition, ...INVESTMENT.faqs]),
       breadcrumbs([

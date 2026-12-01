@@ -6,18 +6,20 @@ import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LogoRow } from "@/components/agency/LogoRow";
 import type { LineArtIcon } from "@/components/LineArt";
+import { SERVICE_PHOTOS } from "@/lib/photos";
 import { ScrollPhoto } from "@/components/ScrollPhoto";
 import { getService, mediaOwnersFor, platformsFor, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-const PHOTO: Record<string, { src: string; alt: string; icon: LineArtIcon }> = {
-  "programmatic": { src: "/photos/programmatic-data.jpg", alt: "Charts and campaign analytics on paper, phone and laptop", icon: "chart" },
-  "social": { src: "/photos/social-phone.jpg", alt: "A young woman scrolling her social feed on her phone", icon: "phone" },
-  "ctv": { src: "/photos/ctv-family.jpg", alt: "A family relaxing on the sofa watching streaming TV together", icon: "tv" },
-  "audio": { src: "/photos/audio-headphones.jpg", alt: "A smiling woman enjoying music on her headphones", icon: "headphones" },
-  "retail-media": { src: "/photos/retail-shopping.jpg", alt: "A woman shopping online on her laptop with a card in hand", icon: "bag" },
-  "dooh": { src: "/photos/dooh-billboard.jpg", alt: "A giant 3D digital billboard lighting up a city plaza at night", icon: "billboard" },
-  "earned-media": { src: "/photos/earned-creator.jpg", alt: "A smiling creator filming a video with a ring light", icon: "megaphone" },
+
+const ICON: Record<string, LineArtIcon> = {
+  programmatic: "chart",
+  social: "phone",
+  ctv: "tv",
+  audio: "headphones",
+  "retail-media": "bag",
+  dooh: "billboard",
+  "earned-media": "megaphone",
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,7 +32,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService((await params).slug);
-  return s ? pageMetadata(serviceHref(s.slug), { title: s.seoTitle, description: s.seoDescription }) : {};
+  return s ? pageMetadata(serviceHref(s.slug), { title: s.seoTitle, description: s.seoDescription }, { photo: SERVICE_PHOTOS[s.slug]?.banner }) : {};
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -39,13 +41,14 @@ export default async function ServicePage({ params }: Props) {
   const others = SERVICES.filter((o) => o.slug !== s.slug);
 
   const owners = mediaOwnersFor(s.slug);
+  const photos = SERVICE_PHOTOS[s.slug];
   const platforms = platformsFor(s.slug);
   return (
     <>
       <JsonLd data={serviceJsonLd(s)} />
       <section className="wrap relative pt-10 pb-10 sm:pt-14 lg:pt-16">
-        {PHOTO[s.slug] && (
-          <ScrollPhoto {...PHOTO[s.slug]} preload sizes="22vw" className="absolute top-44 right-[4%] hidden aspect-[4/5] w-[clamp(15rem,20vw,19rem)] xl:block" />
+        {photos && (
+          <ScrollPhoto {...photos.hero} icon={ICON[s.slug]} preload sizes="24vw" className="absolute top-40 right-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))] hidden aspect-[4/5] w-[clamp(16rem,22vw,21rem)] xl:block" />
         )}
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
@@ -74,6 +77,12 @@ export default async function ServicePage({ params }: Props) {
           </Link>
         </div>
       </section>
+
+      {photos && (
+        <section aria-label={`${s.name} in real life`} className="wrap pb-12">
+          <ScrollPhoto {...photos.banner} captioned sizes="(min-width: 1400px) 1320px, 100vw" className="aspect-[4/3] sm:aspect-[21/9]" />
+        </section>
+      )}
 
       <div className="wrap grid gap-5 border-t-2 border-ink pt-10 pb-16 lg:grid-cols-2">
         {[s.buy, s.target].map((block) => (

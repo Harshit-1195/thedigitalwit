@@ -7,6 +7,7 @@ import { Faq } from "@/components/agency/Faq";
 import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollPhoto } from "@/components/ScrollPhoto";
+import { HOME_GALLERY, PHOTOS } from "@/lib/photos";
 import { Reveal } from "@/components/Reveal";
 import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, MEDIA_OWNERS, MORE_METRICS, PLATFORMS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
 import { COUNTS } from "@/lib/calculators/data";
@@ -29,12 +30,13 @@ export default function HomePage() {
       <PremiumMedia />
       <Targeting />
       <Approach />
+      <Gallery />
       <Investment />
       <Sectors />
       <Regions />
       <Toolkit />
       <div className="relative">
-        <ScrollPhoto src="/photos/targeting-city.jpg" alt="Crowds and digital billboards in Times Square at dusk" icon="pin" className="absolute top-36 right-[5%] hidden aspect-[4/5] w-[clamp(16rem,22vw,20rem)] xl:block" />
+        <ScrollPhoto {...PHOTOS.timesSquare} icon="pin" className="absolute top-36 right-10 hidden aspect-[4/5] w-[clamp(18rem,26vw,25rem)] xl:block" />
         <Faq id="home-faq" title="Questions, answered" faqs={HOME_FAQS} />
       </div>
       <ContactCta />
@@ -54,7 +56,7 @@ function Hero() {
   const tape = [...SERVICES.map((s) => s.name), "Geotargeting", "Geofencing", "Audience data", "AI optimisation"];
   return (
     <ScrollProgress className="relative overflow-hidden border-b-2 border-ink">
-      <ScrollPhoto src="/photos/ctv-family.jpg" alt="A family relaxing on the sofa watching streaming TV together" icon="tv" preload sizes="22vw" className="absolute top-24 right-[4%] hidden aspect-[4/5] w-[clamp(15rem,21vw,20rem)] xl:block" />
+      <ScrollPhoto {...PHOTOS.ctvFamily} icon="tv" preload sizes="22vw" className="absolute top-20 right-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))] hidden aspect-[4/5] w-[clamp(16rem,calc(26vw-3rem),26rem)] xl:block" />
       <div className="wrap pt-10 pb-12 sm:pt-16 lg:pt-20 lg:pb-16">
         <p className="eyebrow text-red">Media &amp; advertising agency · Americas · Europe · GCC · Asia · CIS</p>
         <h1 className="display-xl mt-8 sm:mt-12">
@@ -182,7 +184,7 @@ function Investment() {
           <Link href={INVESTMENT.path} className="mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-red px-6 font-display font-semibold text-white hover:bg-red-strong">
             How we manage budgets <span aria-hidden>→</span>
           </Link>
-          <ScrollPhoto src="/photos/investment-team.jpg" alt="A marketing team reviewing a performance dashboard together" icon="chart" className="mt-10 hidden aspect-[16/10] w-full max-w-md lg:block" />
+          <ScrollPhoto {...PHOTOS.investmentTeam} icon="chart" className="mt-10 hidden aspect-[4/3] w-full max-w-lg lg:block" />
         </div>
         <ul className="grid gap-4 sm:grid-cols-2">
           {INVESTMENT.principles.slice(0, 4).map((p, i) => (
@@ -225,9 +227,9 @@ function Channels() {
           </Reveal>
         ))}
         <li aria-hidden className="hidden items-stretch gap-4 lg:col-span-2 lg:flex">
-          <ScrollPhoto src="/photos/dooh-billboard.jpg" alt="A giant 3D digital billboard lighting up a city plaza at night" icon="billboard" sizes="20vw" className="h-full min-h-64 flex-1" />
-          <ScrollPhoto src="/photos/social-phone.jpg" alt="A young woman scrolling her social feed on her phone" icon="phone" sizes="20vw" className="h-full min-h-64 flex-1" />
-          <ScrollPhoto src="/photos/retail-shopping.jpg" alt="A woman shopping online on her laptop with a card in hand" icon="bag" sizes="20vw" className="h-full min-h-64 flex-1" />
+          <ScrollPhoto {...PHOTOS.doohBillboard} icon="billboard" sizes="20vw" className="h-full min-h-64 flex-1" />
+          <ScrollPhoto {...PHOTOS.socialPhone} icon="phone" sizes="20vw" className="h-full min-h-64 flex-1" />
+          <ScrollPhoto {...PHOTOS.retailShopping} icon="bag" sizes="20vw" className="h-full min-h-64 flex-1" />
         </li>
       </ul>
     </section>
@@ -278,7 +280,7 @@ function Platforms() {
 function PremiumMedia() {
   return (
     <section aria-labelledby="media-owners-h" className="wrap relative pb-16 sm:pb-24">
-      <ScrollPhoto src="/photos/audio-headphones.jpg" alt="A smiling woman enjoying music on her headphones" icon="headphones" sizes="16rem" className="absolute -top-4 right-10 hidden aspect-square w-48 xl:block" />
+      <ScrollPhoto {...PHOTOS.audioHeadphones} icon="headphones" sizes="16rem" className="absolute -top-6 right-10 hidden aspect-square w-60 xl:block" />
       <p className="eyebrow text-red">Premium media</p>
       <h2 id="media-owners-h" className="mt-3 max-w-4xl text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold">
         Streaming, screens and audio your buyers actually watch.
@@ -353,10 +355,50 @@ function Approach() {
 
 /* -------------------------------------------------------------------- */
 
+function Gallery() {
+  const [lead, ...rest] = HOME_GALLERY;
+  const tile = "group relative block h-full overflow-hidden rounded-[1.75rem]";
+  return (
+    <section aria-labelledby="gallery-h" className="wrap py-16 sm:py-24">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow text-red">Media in real life</p>
+          <h2 id="gallery-h" className="mt-3 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold">
+            Where your buyers actually are.
+          </h2>
+        </div>
+        <p className="max-w-sm text-muted">On the sofa, in the studio, in the feed, in the news and at the front door. We plan for real moments, not just placements.</p>
+      </div>
+      <ul className="mt-10 grid auto-rows-[15rem] grid-cols-2 gap-4 sm:auto-rows-[18rem] lg:grid-cols-4">
+        <li className="col-span-2 row-span-2">
+          <Link href={serviceHref(lead.slug)} className={tile}>
+            <ScrollPhoto {...lead.photo} sizes="(min-width: 1024px) 50vw, 100vw" captioned className="h-full w-full" />
+            <span className="absolute top-5 left-5 rounded-full bg-white/90 px-4 py-1.5 font-display text-sm font-semibold backdrop-blur group-hover:bg-red group-hover:text-white">
+              {lead.label} →
+            </span>
+          </Link>
+        </li>
+        {rest.map((g) => (
+          <li key={g.slug}>
+            <Link href={serviceHref(g.slug)} className={tile}>
+              <ScrollPhoto {...g.photo} sizes="(min-width: 1024px) 25vw, 50vw" className="h-full w-full" />
+              <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3.5 py-1 font-display text-sm font-semibold backdrop-blur group-hover:bg-red group-hover:text-white">
+                {g.label} →
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------- */
+
 function Sectors() {
   return (
     <section aria-labelledby="sectors-h" className="wrap relative py-16 sm:py-24">
-      <ScrollPhoto src="/photos/sectors-meeting.jpg" alt="A team presenting campaign results in a meeting room" icon="megaphone" sizes="20rem" className="absolute top-12 right-10 hidden aspect-[16/10] w-72 xl:block" />
+      <ScrollPhoto {...PHOTOS.teamMeeting} icon="megaphone" sizes="20rem" className="absolute top-10 right-10 hidden aspect-[16/10] w-96 xl:block" />
       <p className="eyebrow text-red">Who we work with</p>
       <h2 id="sectors-h" className="mt-3 max-w-4xl text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold">
         B2B, B2C, D2C and curated industries.
@@ -391,6 +433,10 @@ function Regions() {
             </li>
           ))}
         </ul>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          <ScrollPhoto {...PHOTOS.dubai} captioned sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
+          <ScrollPhoto {...PHOTOS.riyadh} captioned sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
+        </div>
       </div>
     </section>
   );

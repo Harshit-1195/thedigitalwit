@@ -4,18 +4,19 @@ import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollPhoto } from "@/components/ScrollPhoto";
+import { TARGETING_PHOTOS } from "@/lib/photos";
 import { Reveal } from "@/components/Reveal";
 import { TARGETING } from "@/lib/agency";
 import { pageMetadata, targetingJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata(TARGETING.path, { title: TARGETING.seoTitle, description: TARGETING.seoDescription });
+export const metadata: Metadata = pageMetadata(TARGETING.path, { title: TARGETING.seoTitle, description: TARGETING.seoDescription }, { photo: TARGETING_PHOTOS.banner });
 
 export default function TargetingPage() {
   return (
     <>
       <JsonLd data={targetingJsonLd()} />
       <section className="wrap relative pt-10 pb-10 sm:pt-14 lg:pt-16">
-        <ScrollPhoto src="/photos/targeting-city.jpg" alt="Crowds and digital billboards in Times Square at dusk" icon="pin" preload sizes="22vw" className="absolute top-44 right-[4%] hidden aspect-[4/5] w-[clamp(15rem,20vw,19rem)] xl:block" />
+        <ScrollPhoto {...TARGETING_PHOTOS.hero} icon="pin" preload sizes="24vw" className="absolute top-40 right-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))] hidden aspect-[4/5] w-[clamp(16rem,22vw,21rem)] xl:block" />
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
             <li>
@@ -37,6 +38,10 @@ export default function TargetingPage() {
         <div className="mt-10">
           <Definition {...TARGETING.definition} />
         </div>
+      </section>
+
+      <section aria-label="In real life" className="wrap pb-12">
+        <ScrollPhoto {...TARGETING_PHOTOS.banner} captioned sizes="(min-width: 1400px) 1320px, 100vw" className="aspect-[4/3] sm:aspect-[21/9]" />
       </section>
 
       <section aria-labelledby="caps-h" className="wrap border-t-2 border-ink pt-10 pb-16">

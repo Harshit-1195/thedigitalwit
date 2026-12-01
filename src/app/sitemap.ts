@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { lastModified, postHref } from "@/lib/blog";
 import { getPublishedPosts } from "@/lib/blog-data";
 import { calculatorHref, SIDES, type Side } from "@/lib/calculators/data";
+import { photosForPath } from "@/lib/photos";
 import { ALL_PAGES, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -13,6 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}${path}`,
     changeFrequency: "monthly",
     priority: path === "/" ? 1 : path.includes("/calculators/") ? 0.6 : 0.8,
+    // Image sitemap: tells Google which photos belong to which page.
+    ...(photosForPath(path).length > 0 && { images: photosForPath(path).map((ph) => `${SITE_URL}${ph.src}`) }),
   }));
   // Posts marked noindex stay out: a sitemap should list only pages you want indexed.
   const posts = (await getPublishedPosts())
