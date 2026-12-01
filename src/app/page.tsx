@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { CountUp } from "@/components/agency/CountUp";
+import { LeadPopup } from "@/components/agency/LeadPopup";
 import { MediaOwners } from "@/components/agency/MediaOwners";
 import { Faq } from "@/components/agency/Faq";
 import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollPhoto } from "@/components/ScrollPhoto";
-import { CITIES, HOME_GALLERY, PHOTOS } from "@/lib/photos";
+import { CITIES, HOME_GALLERY, HOME_PHOTOS } from "@/lib/photos";
 import { Reveal } from "@/components/Reveal";
-import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, MEDIA_OWNERS, MORE_METRICS, PLATFORMS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD } from "@/lib/agency";
+import { APPROACH, CLIENT_BRANDS, HOME_FAQS, INVESTMENT, REGIONS, MEDIA_OWNERS, MORE_METRICS, PLATFORMS, SECTORS, SERVICES, serviceHref, TARGETING, TRACK_RECORD, HOME_POPUP } from "@/lib/agency";
 import { COUNTS } from "@/lib/calculators/data";
 import { agencyJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -36,10 +37,11 @@ export default function HomePage() {
       <Regions />
       <Toolkit />
       <div className="relative">
-        <ScrollPhoto {...PHOTOS.timesSquare} icon="pin" className="absolute top-36 right-10 hidden aspect-[4/5] w-[clamp(18rem,26vw,25rem)] xl:block" />
+        <ScrollPhoto {...HOME_PHOTOS.faq} icon="pin" className="absolute top-36 right-10 hidden aspect-[4/5] w-[clamp(18rem,26vw,25rem)] xl:block" />
         <Faq id="home-faq" title="Questions, answered" faqs={HOME_FAQS} />
       </div>
       <ContactCta />
+      <LeadPopup copy={HOME_POPUP} path="/" />
     </>
   );
 }
@@ -56,7 +58,7 @@ function Hero() {
   const tape = [...SERVICES.map((s) => s.name), "Geotargeting", "Geofencing", "Audience data", "AI optimisation"];
   return (
     <ScrollProgress className="relative overflow-hidden border-b-2 border-ink">
-      <ScrollPhoto {...PHOTOS.ctvFamily} icon="tv" preload sizes="22vw" className="absolute top-20 right-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))] hidden aspect-[4/5] w-[clamp(16rem,calc(26vw-3rem),26rem)] xl:block" />
+      <ScrollPhoto {...HOME_PHOTOS.hero} icon="tv" preload sizes="22vw" className="absolute top-20 right-[max(2.5rem,calc((100vw-88rem)/2+2.5rem))] hidden aspect-[4/5] w-[clamp(16rem,calc(26vw-3rem),26rem)] xl:block" />
       <div className="wrap pt-10 pb-12 sm:pt-16 lg:pt-20 lg:pb-16">
         <p className="eyebrow text-red">Media &amp; advertising agency · Americas · Europe · GCC · Asia · CIS</p>
         <h1 className="display-xl mt-8 sm:mt-12">
@@ -72,8 +74,8 @@ function Hero() {
         </h1>
         <div className="mt-10 grid gap-8 border-t-2 border-ink pt-8 lg:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-2xl text-lg leading-relaxed sm:text-xl">
-            We plan and buy media across programmatic, social, connected TV, audio, retail media, digital out-of-home and
-            earned media. AI, data and live audience behaviour decide where every dollar goes, and{" "}
+            We plan and buy media across programmatic, social, search and growth marketing, connected TV, audio, retail media,
+            digital out-of-home and earned media. AI, data and live audience behaviour decide where every dollar goes, and{" "}
             <strong className="font-semibold">precise audience and geotargeting put it in front of the people most likely to buy.</strong>
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -184,7 +186,7 @@ function Investment() {
           <Link href={INVESTMENT.path} className="mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-red px-6 font-display font-semibold text-white hover:bg-red-strong">
             How we manage budgets <span aria-hidden>→</span>
           </Link>
-          <ScrollPhoto {...PHOTOS.investmentTeam} icon="chart" className="mt-10 hidden aspect-[4/3] w-full max-w-lg lg:block" />
+          <ScrollPhoto {...HOME_PHOTOS.investment} icon="chart" className="mt-10 hidden aspect-[4/3] w-full max-w-lg lg:block" />
         </div>
         <ul className="grid content-start gap-4 sm:grid-cols-2">
           {INVESTMENT.principles.map((p, i) => (
@@ -226,10 +228,8 @@ function Channels() {
             </Link>
           </Reveal>
         ))}
-        <li aria-hidden className="hidden items-stretch gap-4 lg:col-span-2 lg:flex">
-          <ScrollPhoto {...PHOTOS.doohBillboard} icon="billboard" sizes="20vw" className="h-full min-h-64 flex-1" />
-          <ScrollPhoto {...PHOTOS.socialPhone} icon="phone" sizes="20vw" className="h-full min-h-64 flex-1" />
-          <ScrollPhoto {...PHOTOS.retailShopping} icon="bag" sizes="20vw" className="h-full min-h-64 flex-1" />
+        <li aria-hidden className="hidden lg:block">
+          <ScrollPhoto {...HOME_PHOTOS.channel} icon="billboard" sizes="30vw" className="h-full min-h-64" />
         </li>
       </ul>
     </section>
@@ -280,7 +280,7 @@ function Platforms() {
 function PremiumMedia() {
   return (
     <section aria-labelledby="media-owners-h" className="wrap relative pb-16 sm:pb-24">
-      <ScrollPhoto {...PHOTOS.audioHeadphones} icon="headphones" sizes="16rem" className="absolute -top-6 right-10 hidden aspect-square w-60 xl:block" />
+      <ScrollPhoto {...HOME_PHOTOS.premium} icon="headphones" sizes="16rem" className="absolute -top-6 right-10 hidden aspect-square w-60 xl:block" />
       <p className="eyebrow text-red">Premium media</p>
       <h2 id="media-owners-h" className="mt-3 max-w-4xl text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold">
         Streaming, screens and audio your buyers actually watch.
@@ -398,7 +398,7 @@ function Gallery() {
 function Sectors() {
   return (
     <section aria-labelledby="sectors-h" className="wrap relative py-16 sm:py-24">
-      <ScrollPhoto {...PHOTOS.teamMeeting} icon="megaphone" sizes="20rem" className="absolute top-10 right-10 hidden aspect-[16/10] w-96 xl:block" />
+      <ScrollPhoto {...HOME_PHOTOS.sectors} icon="megaphone" sizes="20rem" className="absolute top-10 right-10 hidden aspect-[16/10] w-96 xl:block" />
       <p className="eyebrow text-red">Who we work with</p>
       <h2 id="sectors-h" className="mt-3 max-w-4xl text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold">
         B2B, B2C, D2C and curated industries.

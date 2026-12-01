@@ -4,17 +4,19 @@ import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { Definition, Faq } from "@/components/agency/Faq";
 import { JsonLd } from "@/components/JsonLd";
+import { LeadPopup } from "@/components/agency/LeadPopup";
 import { LogoRow } from "@/components/agency/LogoRow";
 import type { LineArtIcon } from "@/components/LineArt";
 import { SERVICE_PHOTOS } from "@/lib/photos";
 import { ScrollPhoto } from "@/components/ScrollPhoto";
-import { getService, mediaOwnersFor, platformsFor, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
+import { getService, mediaOwnersFor, platformsFor, servicePopup, REGIONS, SERVICES, serviceHref, TARGETING } from "@/lib/agency";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 
 const ICON: Record<string, LineArtIcon> = {
   programmatic: "chart",
   social: "phone",
+  "growth-marketing": "chart",
   ctv: "tv",
   audio: "headphones",
   "retail-media": "bag",
@@ -140,7 +142,7 @@ export default async function ServicePage({ params }: Props) {
             )}
             {platforms.length > 0 && (
               <div className="p-6 sm:p-8">
-                <p className="eyebrow mb-5 text-muted">{s.slug === "social" ? "Platforms" : s.slug === "earned-media" ? "Content distribution and social platforms" : "Buying, data and verification platforms"}</p>
+                <p className="eyebrow mb-5 text-muted">{s.slug === "social" ? "Platforms" : s.slug === "earned-media" ? "Content distribution and social platforms" : s.slug === "growth-marketing" ? "Search, social, app and measurement platforms" : "Buying, data and verification platforms"}</p>
                 <LogoRow items={platforms} />
               </div>
             )}
@@ -173,6 +175,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <ContactCta title={`Ready to talk ${s.name}?`} />
+      {servicePopup(s.slug) && <LeadPopup copy={servicePopup(s.slug)!} service={s.slug} path={serviceHref(s.slug)} />}
     </>
   );
 }

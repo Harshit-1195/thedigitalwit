@@ -164,6 +164,81 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    slug: "growth-marketing",
+    name: "Growth marketing",
+    short: "Lead generation, demand gen and app installs on Google, Bing and social, bought on CPC and CPL.",
+    seoTitle: "Growth marketing and lead generation agency",
+    seoDescription:
+      "Lead generation and demand gen on Google Ads, Microsoft Ads, LinkedIn, Meta and TikTok, bought on CPC and CPL, plus app install campaigns run to CPI and retention.",
+    definition: {
+      q: "What is growth marketing?",
+      a: "Growth marketing is performance media run to measurable business outcomes such as qualified leads, sales and app installs. It combines search advertising on Google and Bing, demand generation on social and B2B platforms, and app install campaigns, bought on cost per click, cost per lead or cost per install, then optimised on what those leads and users go on to do.",
+    },
+    headline: "Leads, demand and installs you can count.",
+    intro:
+      "We run paid search, lead generation and app growth as one performance engine. Google and Bing capture people already searching, social and B2B platforms create new demand, and app campaigns drive installs that stick. Everything is bought on CPC, CPL or CPI and judged on pipeline, revenue and retention.",
+    buy: {
+      title: "What we run",
+      points: [
+        "Google Ads search, Performance Max, YouTube and Demand Gen campaigns",
+        "Microsoft Advertising (Bing) search and audience ads",
+        "Lead-gen campaigns on LinkedIn, Meta, TikTok and Reddit, with native lead forms and landing pages",
+        "App install and re-engagement campaigns on Google App campaigns, Apple Search Ads, Meta and TikTok",
+        "Bidding on CPC, CPL, CPA or CPI, matched to what your sales or product team values",
+      ],
+    },
+    target: {
+      title: "How we target",
+      points: [
+        "Keyword intent mapped from first search to purchase, with negative lists to cut waste",
+        "Customer lists, CRM audiences and lookalikes built from your best leads, not all leads",
+        "Account-based and job-title targeting for B2B demand generation",
+        "Offline conversions and CRM stages fed back to the platforms so bidding learns lead quality",
+        "Mobile measurement partners (AppsFlyer, Adjust) for privacy-safe app attribution",
+      ],
+    },
+    measure: {
+      title: "How we measure",
+      intro: "Cost per lead is only the start. We track leads through to pipeline and sales, and installs through to retained, paying users.",
+      kpis: [
+        { label: "CPC", href: calc("cpc") },
+        { label: "CPL", href: calc("cpl") },
+        { label: "Conversion rate", href: calc("cvr") },
+        { label: "CPA", href: calc("cpa") },
+        { label: "CPI", href: calc("cpi") },
+        { label: "Day-7 retention", href: calc("d7-retention") },
+        { label: "ROAS", href: calc("roas") },
+      ],
+    },
+    tool: { label: "GTM Generator", href: "/gtm-generator", blurb: "Build a go-to-market plan with channel mix and a 26-week roadmap." },
+    faqs: [
+      {
+        q: "What is the difference between lead generation and demand generation?",
+        a: "Lead generation captures people who are ready to act now, usually through search and lead forms. Demand generation builds interest among people who are not searching yet, so there are more buyers later. We plan both, because lead gen alone runs out of people to capture.",
+      },
+      {
+        q: "Should we advertise on Bing as well as Google?",
+        a: "Usually, yes. Microsoft Advertising reaches searchers on Bing, Edge and partner sites, often with lower CPCs and an older, higher-income and B2B-heavy audience. Campaigns can be imported from Google and tuned separately.",
+      },
+      {
+        q: "What is a good cost per lead?",
+        a: "It depends on what a lead is worth to you. Work back from your close rate and customer value: if one in ten leads becomes a $5,000 customer, a lead is worth up to $500 before profit. We set CPL targets from those numbers, not industry averages.",
+      },
+      {
+        q: "How do you make sure leads are good quality?",
+        a: "We qualify on the form, exclude low-intent searches and placements, and send CRM outcomes such as qualified, opportunity and won back to the ad platforms, so bidding optimises toward leads that turn into sales.",
+      },
+      {
+        q: "Do you run app install campaigns?",
+        a: "Yes. We run Google App campaigns, Apple Search Ads, Meta and TikTok app install and re-engagement campaigns, measured through an MMP such as AppsFlyer or Adjust, and judged on cost per install, retention and in-app revenue.",
+      },
+      {
+        q: "Should we pay per click, per lead or per install?",
+        a: "Most platforms charge per click or impression, while bidding can target a cost per lead, action or install. We choose the bid strategy that matches the goal and the data available, and move to value-based bidding as conversions build up.",
+      },
+    ],
+  },
+  {
     slug: "ctv",
     name: "Connected TV",
     short: "Streaming and smart-TV ads with TV impact and digital targeting.",
@@ -591,7 +666,7 @@ export const TARGETING = {
 export const HOME_FAQS = [
   {
     q: "What does thedigitalwit do?",
-    a: "thedigitalwit is a media and advertising agency. We plan and buy digital media across programmatic, paid social, connected TV, digital audio, e-commerce and retail media, digital out-of-home and earned media, using AI, data and online audience behaviour to reach the people most likely to buy.",
+    a: "thedigitalwit is a media and advertising agency. We plan and buy digital media across programmatic, paid social, growth marketing (Google and Bing search, lead generation and app installs), connected TV, digital audio, e-commerce and retail media, digital out-of-home and earned media, using AI, data and online audience behaviour to reach the people most likely to buy.",
   },
   {
     q: "Which regions does thedigitalwit work in?",
@@ -700,19 +775,22 @@ export const PLATFORMS: { group: string; items: PlatformLogo[] }[] = [
     ],
   },
   {
-    group: "Search, retail & audio",
+    group: "Search, apps, retail & audio",
     items: [
       { name: "Google Ads", logo: "/platforms/google-ads.svg" },
+      { name: "Microsoft Advertising", logo: "/platforms/microsoft-advertising.png", caption: "Microsoft Advertising" },
+      { name: "Apple Ads", logo: "/platforms/apple.svg", caption: "Apple Ads" },
       { name: "Criteo", logo: "/platforms/criteo.svg" },
       { name: "Spotify", logo: "/platforms/spotify.svg" },
     ],
   },
   {
-    group: "DOOH, data & verification",
+    group: "DOOH, data, measurement & verification",
     items: [
       { name: "Vistar Media", logo: "/platforms/vistar-media.svg" },
       { name: "adsquare", logo: "/platforms/adsquare.svg" },
       { name: "LiveRamp", logo: "/platforms/liveramp.svg" },
+      { name: "AppsFlyer", logo: "/platforms/appsflyer.svg" },
       { name: "DoubleVerify", logo: "/platforms/doubleverify.svg" },
       { name: "Integral Ad Science", logo: "/platforms/ias.svg" },
     ],
@@ -834,6 +912,7 @@ export const SERVICE_PLATFORMS: Record<string, string[]> = {
   audio: ["Spotify", "The Trade Desk", "Google Display & Video 360", "Amazon DSP", "Magnite", "PubMatic"],
   "retail-media": ["Amazon DSP", "Criteo", "Google Ads", "LiveRamp", "The Trade Desk"],
   dooh: ["Vistar Media", "adsquare", "The Trade Desk", "Google Display & Video 360", "LiveRamp", "Magnite"],
+  "growth-marketing": ["Google Ads", "Microsoft Advertising", "Meta", "LinkedIn", "TikTok", "Reddit", "Apple Ads", "AppsFlyer", "YouTube"],
   "earned-media": ["Taboola", "Outbrain", "Instagram", "TikTok", "YouTube", "LinkedIn", "X", "Reddit", "Meta"],
 };
 
@@ -953,3 +1032,32 @@ export const INVESTMENT = {
     },
   ],
 };
+
+/* ---------------- Lead pop-up (homepage and service pages) ---------------- */
+
+export type PopupCopy = { eyebrow: string; title: string; body: string; cta: string };
+
+export const HOME_POPUP: PopupCopy = {
+  eyebrow: "Free media plan",
+  title: "Get a media plan built for your market.",
+  body: "Tell us your goal. Within two working days we'll send a channel mix, targeting approach and the numbers to judge it by.",
+  cta: "Get my free plan",
+};
+
+const SERVICE_POPUP_BODY: Record<string, string> = {
+  programmatic: "We'll show where your programmatic budget goes today and how much more could reach real, viewable audiences.",
+  social: "Get a paid social plan across Meta, TikTok, LinkedIn and Snapchat, with audiences, creative angles and a target CPA.",
+  "growth-marketing": "Get a lead-gen plan for Google, Bing and social with target CPC and CPL, and the lead volume your budget can buy.",
+  ctv: "See which streaming apps and households your CTV budget can reach, with CPM and reach estimates for your market.",
+  audio: "Get an audio plan across Spotify, podcasts and streaming radio, with reach and frequency for your market.",
+  "retail-media": "Find out which retail networks fit your products, and the ROAS and TACoS worth aiming for.",
+  dooh: "Get a DOOH plan with screens near your buyers, triggers like time and weather, and how footfall will be measured.",
+  "earned-media": "Get a creator and digital PR plan with the outlets, creators and amplification budget that fit your goal.",
+};
+
+export function servicePopup(slug: string): PopupCopy | undefined {
+  const s = getService(slug);
+  const body = SERVICE_POPUP_BODY[slug];
+  if (!s || !body) return undefined;
+  return { eyebrow: `Free ${s.name} plan`, title: `Planning ${s.name}? Get a free plan.`, body, cta: "Get my free plan" };
+}

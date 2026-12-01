@@ -196,3 +196,30 @@ describe("photos and image SEO", () => {
     expect(photosForPath("/").length).toBeGreaterThan(8);
   });
 });
+
+describe("photo uniqueness", () => {
+  it("uses every photo exactly once across the site", async () => {
+    const { PHOTOS, HOME_PHOTOS, HOME_GALLERY, CITIES, SERVICE_PHOTOS, TARGETING_PHOTOS, INVESTMENT_PHOTOS } = await import("./photos");
+    const used = [
+      ...Object.values(HOME_PHOTOS),
+      ...HOME_GALLERY.map((g) => g.photo),
+      ...CITIES.map((c) => c.photo),
+      ...Object.values(SERVICE_PHOTOS).flatMap((x) => [x.hero, x.banner]),
+      TARGETING_PHOTOS.hero,
+      TARGETING_PHOTOS.banner,
+      INVESTMENT_PHOTOS.hero,
+      INVESTMENT_PHOTOS.banner,
+    ].map((p) => p.src);
+    const dupes = used.filter((s, i) => used.indexOf(s) !== i);
+    expect(dupes, "photos used more than once").toEqual([]);
+    const unused = Object.values(PHOTOS).map((p) => p.src).filter((s) => !used.includes(s));
+    expect(unused, "photos registered but not used").toEqual([]);
+  });
+});
+
+describe("lead pop-up copy", () => {
+  it("has page-specific copy for every service", async () => {
+    const { servicePopup } = await import("./agency");
+    for (const s of SERVICES) expect(servicePopup(s.slug)?.body, s.slug).toBeTruthy();
+  });
+});

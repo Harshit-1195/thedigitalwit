@@ -57,7 +57,12 @@ export function ContactForm() {
     }
     startTransition(async () => {
       const res = await submitLead({ ...v, trap: trap.current?.value, startedAt: startedAt.current, source: document.referrer });
-      if (res.ok) setSent(true);
+      if (res.ok) {
+        setSent(true);
+        try {
+          localStorage.setItem("tdw-lead-sent", "1");
+        } catch {}
+      }
       else {
         if (res.errors) setErrors(res.errors);
         setFailure(res.error ?? "Please check the highlighted fields.");
