@@ -36,7 +36,7 @@ export const PHOTOS = {
   dubai: p("dubai-skyline-burj-khalifa-media-buying", 1400, 1750, "Dubai's skyline and the Burj Khalifa on a clear day", "Dubai and the UAE: campaigns in Arabic and English."),
   london: p("london-skyline-river-thames-media-buying", 1400, 927, "The London skyline and the Shard along the River Thames on a sunny day", "London: campaigns across the UK and Europe."),
   newYork: p("new-york-manhattan-skyline-advertising-agency", 1400, 1878, "Aerial view of the Midtown Manhattan skyline in New York on a clear day", "New York: reaching buyers across the Americas."),
-  mumbai: p("mumbai-taj-mahal-palace-hotel-advertising", 1400, 933, "The Taj Mahal Palace hotel on the Mumbai waterfront by day", "Mumbai: mobile-first campaigns across India."),
+  mumbai: p("mumbai-bandra-worli-sea-link-advertising", 1400, 1000, "The Bandra–Worli Sea Link in Mumbai under a blue sky", "Mumbai: mobile-first campaigns across India."),
   tokyo: p("tokyo-skyline-tokyo-tower-advertising", 1400, 765, "The Tokyo skyline and Tokyo Tower across the bay under a blue sky", "Tokyo: premium digital and DOOH across Japan."),
   shanghai: p("shanghai-pudong-skyline-advertising", 1400, 933, "The Pudong skyline and Oriental Pearl Tower in Shanghai by day", "Shanghai: reaching Chinese consumers at home and abroad."),
   singapore: p("singapore-marina-bay-sands-advertising", 1400, 933, "Aerial view of Marina Bay Sands and the Singapore waterfront by day", "Singapore: a hub for campaigns across Southeast Asia."),
