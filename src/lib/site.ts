@@ -23,7 +23,7 @@ export const SITE_URL = (
 
 export const SITE = {
   name: "thedigitalwit",
-  tagline: "Media buying agency for programmatic, social, CTV, audio, retail media, DOOH and earned media, with precise audience and geotargeting led by AI and data.",
+  tagline: "Media buying agency for programmatic, social, growth marketing, CTV, audio, retail media, DOOH and earned media, with precise audience and geotargeting led by AI and data.",
   /** Shown on the contact page, privacy policy and terms. */
   contactEmail: "hello@thedigitalwit.com",
   /** "Book a meeting" link (Calendly, Google Calendar, etc). The button is hidden while this is empty. */
@@ -110,7 +110,7 @@ export const NAV_GROUPS: NavGroup[] = [
 // Every top-level page, for the footer and (Phase 4) search.
 export const ALL_PAGES: NavLink[] = [
   { href: "/", label: "Home", blurb: SITE.tagline },
-  { href: "/services", label: "Services", blurb: "Programmatic, paid social, CTV, digital audio, retail media, DOOH and earned media." },
+  { href: "/services", label: "Services", blurb: "Programmatic, paid social, growth marketing, CTV, digital audio, retail media, DOOH and earned media." },
   ...SERVICES.map((s) => ({ href: serviceHref(s.slug), label: s.name, blurb: s.short })),
   { href: TARGETING.path, label: TARGETING.name, blurb: "Geotargeting, geofencing, audience, intent, contextual and account-based targeting." },
   { href: INVESTMENT.path, label: INVESTMENT.name, blurb: "How media budgets are planned, paced and reported as an investment." },

@@ -7,14 +7,13 @@ import type { PopupCopy } from "@/lib/agency";
 import { COUNTRIES, countryFromLocale, DEFAULT_COUNTRY, dialCode, flag, isCountry } from "@/lib/countries";
 import { validateLead, type LeadErrors } from "@/lib/leads";
 
-// Page-specific enquiry pop-up, shown once per visit after 5 seconds on the homepage and service pages.
+// Page-specific enquiry pop-up, shown on every visit after 5 seconds on the homepage and service pages.
 // Desktop: a centred dialog. Phones: a small bar at the bottom that opens the form when tapped, so the
 // page itself is never covered (Google penalises intrusive interstitials on mobile).
-// Not shown again for 3 days after it is closed, or ever again after an enquiry is sent.
+// Closing it hides it for that page view only; it comes back on the next visit. Once someone has sent an
+// enquiry (here or on /contact) it is not shown to them again.
 
 const DELAY_MS = 5000;
-const SHOWN_KEY = "tdw-popup-shown";
-const SNOOZE_KEY = "tdw-popup-snooze-until";
 const SENT_KEY = "tdw-lead-sent";
 
 const store = {
@@ -60,10 +59,8 @@ export function LeadPopup({ copy, service, path }: { copy: PopupCopy; service?: 
   }, [stage]);
 
   useEffect(() => {
-    if (store.get("local", SENT_KEY) || store.get("session", SHOWN_KEY)) return;
-    if (Number(store.get("local", SNOOZE_KEY) ?? 0) > Date.now()) return;
+    if (store.get("local", SENT_KEY)) return;
     const t = window.setTimeout(() => {
-      store.set("session", SHOWN_KEY, "1");
       startedAt.current = Date.now();
       setStage(matchMedia("(min-width: 768px)").matches ? "open" : "bar");
       const guess = countryFromLocale(navigator.language);
@@ -87,7 +84,6 @@ export function LeadPopup({ copy, service, path }: { copy: PopupCopy; service?: 
   }, [stage]);
 
   function close() {
-    if (stage !== "sent") store.set("local", SNOOZE_KEY, String(Date.now() + 3 * 864e5));
     setStage("hidden");
   }
 

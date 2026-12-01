@@ -925,6 +925,18 @@ export function mediaOwnersFor(slug: string) {
   return MEDIA_OWNERS.find((g) => g.slug === slug);
 }
 
+/** Industry memberships and platform certifications, shown in the footer and on the homepage. */
+export type Credential = { name: string; logo: string; label: string; darken?: boolean };
+export const CREDENTIALS: Credential[] = [
+  { name: "IAB", logo: "/platforms/iab.svg", label: "IAB member" },
+  { name: "Google Ads", logo: "/platforms/google-ads.svg", label: "Google Ads certified" },
+  { name: "Meta", logo: "/platforms/meta.svg", label: "Meta certified" },
+  { name: "Amazon Ads", logo: "/platforms/amazon-ads.png", label: "Amazon Ads certified", darken: true },
+  { name: "LinkedIn", logo: "/platforms/linkedin.svg", label: "LinkedIn certified" },
+  { name: "TikTok", logo: "/platforms/tiktok.svg", label: "TikTok certified" },
+  { name: "The Trade Desk", logo: "/platforms/the-trade-desk.svg", label: "The Trade Desk certified" },
+];
+
 /** Supporting figures, shown in a row under the headline numbers. Add only real numbers. */
 export const MORE_METRICS: ProofMetric[] = [
   // { value: "92%", label: "client retention" },

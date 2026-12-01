@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactCta } from "@/components/agency/ContactCta";
 import { CountUp } from "@/components/agency/CountUp";
+import { Credentials } from "@/components/agency/Credentials";
 import { LeadPopup } from "@/components/agency/LeadPopup";
 import { MediaOwners } from "@/components/agency/MediaOwners";
 import { Faq } from "@/components/agency/Faq";
@@ -270,6 +271,10 @@ function Platforms() {
             </ul>
           </div>
         ))}
+      </div>
+      <div className="mt-8 rounded-3xl bg-ink/[0.04] p-6">
+        <p className="mb-4 font-display text-lg font-bold tracking-tight">Certified by the platforms we buy on</p>
+        <Credentials />
       </div>
     </section>
   );
