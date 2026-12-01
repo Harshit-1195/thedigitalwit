@@ -37,7 +37,7 @@ export function Footer() {
     <footer className="focus-on-dark mt-16 rounded-t-[2.5rem] bg-ink text-white">
       {/* Memberships and certifications */}
       <div className="wrap border-b border-white/10 py-10">
-        <p className="eyebrow mb-5 text-white/60">Certified &amp; accredited</p>
+        <p className="eyebrow mb-5 text-white/60">Partners &amp; standards</p>
         <Credentials />
       </div>
 

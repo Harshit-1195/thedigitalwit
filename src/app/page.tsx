@@ -273,7 +273,7 @@ function Platforms() {
         ))}
       </div>
       <div className="mt-8 rounded-3xl bg-ink/[0.04] p-6">
-        <p className="mb-4 font-display text-lg font-bold tracking-tight">Certified by the platforms we buy on</p>
+        <p className="mb-4 font-display text-lg font-bold tracking-tight">Official partner of the platforms we buy on</p>
         <Credentials />
       </div>
     </section>
