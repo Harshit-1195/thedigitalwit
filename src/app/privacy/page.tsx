@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/privacy", {
   description: "What data thedigitalwit collects, why, who processes it, how long it is kept, and your rights wherever you live.",
 });
 
-const UPDATED = "26 November 2026";
+const UPDATED = "2 December 2026";
 
 const SECTIONS = [
   { id: "summary", label: "The short version" },
@@ -101,10 +101,12 @@ export default function PrivacyPage() {
         </Sub>
         <Sub title="When you send an enquiry">
           <p>
-            If you use the form on our <Link href="/contact" className="underline underline-offset-4">contact page</Link>, we
-            store your name, work email, company, and anything else you choose to give: website, main market, channels of
-            interest, budget range and your message. We also record the page you came from. We use this only to reply to you
-            and discuss working together.
+            If you use the form on our <Link href="/contact" className="underline underline-offset-4">contact page</Link> or
+            the enquiry pop-up on our homepage and service pages, we store your name, work email, phone number, company, and
+            anything else you choose to give: website, main market, channels of interest, budget range and your message. We
+            also record the page you came from. A copy of each enquiry goes to our team&apos;s Google spreadsheet. We use this
+            only to reply to you and discuss working together. To pre-select your phone country code, the form reads the
+            country of your connection from our hosting provider; we don&apos;t store it.
           </p>
         </Sub>
         <Sub title="What stays on your device">
@@ -129,8 +131,9 @@ export default function PrivacyPage() {
           <li>
             <strong>Browser storage</strong> for conveniences: tool settings and drafts (for example DoohSight and Media Mix
             Model keys starting <code>doohsight-</code> or <code>mmm-</code>), the last email you used to sign in, an
-            unsaved item kept while you sign in, and whether you&apos;ve closed the privacy notice (keys starting{" "}
-            <code>tdw:</code>).
+            unsaved item kept while you sign in, whether you&apos;ve closed the privacy notice (keys starting{" "}
+            <code>tdw:</code>), and whether you&apos;ve already sent an enquiry, so the enquiry pop-up isn&apos;t shown to
+            you again (<code>tdw-lead-sent</code>).
           </li>
         </List>
         <p>
@@ -179,6 +182,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Supabase</strong>: sign-in, sign-in emails and the database for saved items, blog posts and enquiries.
+          </li>
+          <li>
+            <strong>Google (Google Workspace)</strong>: a copy of each enquiry in our team spreadsheet.
           </li>
           <li>
             <strong>Anthropic</strong>: reads &ldquo;Describe your case&rdquo; text. Under its commercial terms, Anthropic
@@ -233,6 +239,10 @@ export default function PrivacyPage() {
           free.
         </p>
         <Sub title="European Union and United Kingdom (GDPR, UK GDPR)">
+          <p>
+            Our <Link href="/gdpr" className="underline underline-offset-4">GDPR page</Link> sets out our lawful bases,
+            processors and how to make a request in detail.
+          </p>
           <p>
             You can also restrict or object to our processing, receive your data in a portable format, and withdraw consent
             where we rely on it. You may complain to your local data protection authority; in the UK that is the

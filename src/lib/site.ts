@@ -123,6 +123,8 @@ export const ALL_PAGES: NavLink[] = [
   { href: "/saved", label: "My saved items", blurb: "Your saved calculator scenarios, media plans and GTM plans." },
   { href: "/privacy", label: "Privacy policy", blurb: "What data thedigitalwit collects, why, and your rights." },
   { href: "/terms", label: "Terms of use", blurb: "The rules for using thedigitalwit and its tools." },
+  { href: "/gdpr", label: "GDPR and data protection", blurb: "How we meet the GDPR and UK GDPR, and how to use your rights." },
+  { href: "/disclaimer", label: "Disclaimer", blurb: "What our figures, tools, logos and images can and can't be relied on for." },
 ];
 
 export function isActive(pathname: string, href: string) {

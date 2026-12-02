@@ -106,6 +106,8 @@ export function Footer() {
             {[
               { href: "/privacy", label: "Privacy" },
               { href: "/terms", label: "Terms" },
+              { href: "/gdpr", label: "GDPR" },
+              { href: "/disclaimer", label: "Disclaimer" },
               { href: "/sitemap.xml", label: "Sitemap" },
               { href: "/login", label: "Log in" },
             ].map((l) => (
