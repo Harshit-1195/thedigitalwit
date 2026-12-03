@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { INVESTMENT_PHOTOS, PHOTOS, SERVICE_PHOTOS, TARGETING_PHOTOS, type Photo } from "./photos";
-import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
+import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary, categoryName } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { HOME_FAQS, INVESTMENT, PLATFORMS, REGIONS, SERVICES, serviceHref, TARGETING, type Service } from "./agency";
@@ -155,6 +155,7 @@ export function blogPostJsonLd(post: BlogPost) {
         author: post.author_name ? [author] : [{ "@id": PUBLISHER["@id"] }],
         publisher: { "@id": PUBLISHER["@id"] },
         keywords: post.tags.join(", "),
+        ...(categoryName(post.category) && { articleSection: categoryName(post.category) }),
         wordCount: wordCount(post.body),
         inLanguage: "en",
         isPartOf: { "@id": `${abs(BLOG_PATH)}#blog` },

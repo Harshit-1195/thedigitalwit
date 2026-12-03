@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { deletePost, savePost, type SaveIntent } from "@/app/admin/blog/actions";
 import { Markdown } from "@/components/blog/Markdown";
-import { BLOG_IMAGES_BUCKET, postHref, readingMinutes, slugify, wordCount, type BlogPost, type PostDraft } from "@/lib/blog";
+import { BLOG_CATEGORIES, BLOG_IMAGES_BUCKET, postHref, readingMinutes, slugify, wordCount, type BlogPost, type PostDraft } from "@/lib/blog";
 import { DESCRIPTION_MAX, seoChecks, seoScore, TITLE_MAX, type SeoCheck } from "@/lib/blog-seo";
 import { SITE_URL } from "@/lib/site";
 import { getBrowserSupabase } from "@/lib/supabase/client";
@@ -319,6 +319,35 @@ export function PostEditor({ initial, draft: start }: { initial: BlogPost | null
             <SerpPreview title={d.seo_title || d.title} slug={d.slug} description={d.description} />
           </Panel>
 
+          <Panel title="Category & date">
+            <Field id="category" label="Category">
+              <select id="category" value={d.category} onChange={(e) => set("category", e.target.value)} className={input}>
+                <option value="">No category</option>
+                {BLOG_CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field id="published_at" label="Publish date">
+              <input
+                id="published_at"
+                type="datetime-local"
+                value={toLocalInput(d.published_at)}
+                onChange={(e) => set("published_at", e.target.value ? new Date(e.target.value).toISOString() : null)}
+                className={input}
+              />
+            </Field>
+            <p className="text-xs text-muted">
+              {!d.published_at
+                ? "Leave empty to use the moment you publish."
+                : new Date(d.published_at) > new Date()
+                  ? "Future date: once you press Publish, the post stays hidden and goes live on this date by itself."
+                  : "Past date: the post shows this date (pre-dated) when you publish."}
+            </p>
+          </Panel>
+
           <Panel title="Search & sharing">
             <Field id="seo_title" label="SEO title (optional)" count={(d.seo_title ?? "").length} max={TITLE_MAX}>
               <input id="seo_title" value={d.seo_title ?? ""} onChange={(e) => set("seo_title", e.target.value || null)} placeholder={d.title || "Defaults to the post title"} maxLength={80} className={input} />
@@ -477,4 +506,13 @@ function MarkdownHelp() {
       </ul>
     </details>
   );
+}
+
+/** ISO timestamp -> the "YYYY-MM-DDTHH:mm" value a datetime-local input expects, in the editor's time zone. */
+function toLocalInput(iso: string | null) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }

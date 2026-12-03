@@ -12,6 +12,8 @@ const goodDraft: PostDraft = {
   description: "Why a cheap CPM can be an expensive impression, how to convert between CPM and vCPM, and when to buy on each.",
   body: `Intro paragraph.\n\n## The formulas\n\nSee the [CPM calculator](/buy-side/calculators/cpm).\n\n### Detail\n\n![Chart of CPM against vCPM](https://example.com/a.png)\n\n${"word ".repeat(320)}`,
   tags: ["Display", "Pricing"],
+  category: "measurement",
+  published_at: null,
   cover_image_url: "https://example.com/cover.png",
   cover_image_alt: "A display ad on a news page",
   author_name: "A. Writer",
@@ -28,6 +30,8 @@ const summary = (over: Partial<BlogSummary> = {}): BlogSummary => ({
   seo_title: null,
   description: "Desc",
   tags: ["Display"],
+  category: "measurement",
+  reading_minutes: 4,
   cover_image_url: null,
   cover_image_alt: "",
   author_name: "A. Writer",
@@ -121,5 +125,52 @@ describe("blog feeds and indexes", () => {
     expect(txt).not.toContain("/blog/hidden");
     expect(llmsTxt([])).not.toContain("## Blog");
     expect(buildSearchIndex(posts).filter((e) => e.group === "Blog")).toHaveLength(2);
+  });
+});
+
+describe("planned editorial posts", () => {
+  it("has 50 planned posts, 4 a month from January 2026, each with a cover photo", async () => {
+    const { existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const { PLAN, plannedDate } = await import("@/content/blog/plan");
+    expect(PLAN).toHaveLength(50);
+    expect(new Set(PLAN.map((p) => p.slug)).size).toBe(50);
+    expect(plannedDate(1)).toBe("2026-01-06T05:00:00.000Z");
+    expect(plannedDate(50)).toBe("2027-01-13T05:00:00.000Z");
+    for (const p of PLAN) expect(existsSync(join(process.cwd(), "public/blog-covers", `${p.slug}.jpg`)), p.slug).toBe(true);
+  });
+
+  it("every written post passes the editor's pre-publish checks (with an author set)", async () => {
+    const { plannedPosts } = await import("@/content/blog");
+    const { blockingErrors, seoChecks } = await import("./blog-seo");
+    for (const p of plannedPosts()) {
+      const d = { ...p, author_name: p.author_name || "Test Author", author_bio: p.author_bio || "Bio" };
+      expect(blockingErrors(d).map((e) => e.label), p.slug).toEqual([]);
+      const warns = seoChecks(d).filter((c) => c.level === "warn").map((c) => c.label);
+      expect(warns, p.slug).toEqual([]);
+      expect(p.body.includes("${"), p.slug).toBe(false);
+    }
+  });
+});
+
+describe("planned post links", () => {
+  it("all 50 posts are written and every internal link points to a real page", async () => {
+    const { plannedPosts } = await import("@/content/blog");
+    const { PLAN } = await import("@/content/blog/plan");
+    const { links } = await import("./blog-seo");
+    const { ALL_PAGES } = await import("./site");
+    const { SIDES, calculatorHref } = await import("./calculators/data");
+    const posts = plannedPosts();
+    expect(posts).toHaveLength(50);
+    const valid = new Set<string>([
+      ...ALL_PAGES.map((p) => p.href),
+      ...SIDES.buy.calculators.map((c) => calculatorHref("buy", c.id)),
+      ...SIDES.sell.calculators.map((c) => calculatorHref("sell", c.id)),
+      ...PLAN.map((p) => `/blog/${p.slug}`),
+    ]);
+    for (const p of posts)
+      for (const l of links(p.body).filter((x) => x.href.startsWith("/"))) {
+        expect(valid.has(l.href.split("#")[0]), `${p.slug} → ${l.href}`).toBe(true);
+      }
   });
 });

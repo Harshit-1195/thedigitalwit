@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorGate } from "@/components/blog/admin/EditorGate";
+import { PlannedPosts } from "@/components/blog/admin/PlannedPosts";
+import { plannedPosts, PLANNED_TOTAL } from "@/content/blog";
+import { BLOG_AUTHOR } from "@/content/blog/author";
 import { formatPostDate, postHref, type BlogSummary } from "@/lib/blog";
 import { getEditorSession } from "@/lib/blog-admin";
 
@@ -16,6 +19,9 @@ export default async function AdminBlogPage() {
     .order("updated_at", { ascending: false });
   const posts = (data ?? []) as Pick<BlogSummary, "id" | "slug" | "title" | "status" | "published_at" | "updated_at" | "noindex">[];
   const now = Date.now();
+  const planned = plannedPosts();
+  const plannedSlugs = new Set(planned.map((p) => p.slug));
+  const haveSlugs = new Set(posts.map((p) => p.slug));
 
   return (
     <>
@@ -33,6 +39,14 @@ export default async function AdminBlogPage() {
           </Link>
         </div>
       </div>
+
+      <PlannedPosts
+        ready={planned.length}
+        total={PLANNED_TOTAL}
+        notImported={planned.filter((p) => !haveSlugs.has(p.slug)).length}
+        drafts={posts.filter((p) => plannedSlugs.has(p.slug) && p.status === "draft").length}
+        authorSet={Boolean(BLOG_AUTHOR.name.trim())}
+      />
 
       {error && <p className="mt-6 rounded-2xl bg-red-soft px-4 py-3 text-sm">Couldn&rsquo;t load posts: {error.message}</p>}
 

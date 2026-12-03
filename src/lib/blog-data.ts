@@ -9,7 +9,7 @@ import { isAuthConfigured, SUPABASE_KEY, SUPABASE_URL } from "./supabase/config"
 // posts appear on time.
 
 const SUMMARY_COLUMNS =
-  "id,slug,title,seo_title,description,tags,cover_image_url,cover_image_alt,author_name,author_role,author_bio,author_url,status,noindex,published_at,modified_at,created_at,updated_at";
+  "id,slug,title,seo_title,description,tags,category,reading_minutes,cover_image_url,cover_image_alt,author_name,author_role,author_bio,author_url,status,noindex,published_at,modified_at,created_at,updated_at";
 
 /** PostgREST "table not in schema cache" and Postgres "undefined table". */
 const TABLE_MISSING = new Set(["PGRST205", "42P01"]);
@@ -26,12 +26,15 @@ function publicDb() {
 export async function getPublishedPosts(): Promise<BlogSummary[]> {
   const db = publicDb();
   if (!db) return [];
-  const { data, error } = await db.from("blog_posts").select(SUMMARY_COLUMNS).order("published_at", { ascending: false }).limit(500);
+  const list = (columns: string) => db.from("blog_posts").select(columns).order("published_at", { ascending: false }).limit(500);
+  let { data, error } = await list(SUMMARY_COLUMNS);
+  // Before migration 0005 runs there is no category or reading_minutes column: read without them.
+  if (error?.code === "42703") ({ data, error } = await list(SUMMARY_COLUMNS.replace(",category,reading_minutes", "")));
   if (error) {
     console.error("[blog] list failed:", error.message);
     return [];
   }
-  return data as BlogSummary[];
+  return ((data ?? []) as unknown as Partial<BlogSummary>[]).map((p) => ({ category: "", reading_minutes: 0, ...p }) as BlogSummary);
 }
 
 export async function getPublishedPost(slug: string): Promise<BlogPost | null> {

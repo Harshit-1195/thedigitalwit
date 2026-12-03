@@ -26,6 +26,8 @@ export default async function NewPostPage() {
     description: "",
     body: "",
     tags: [],
+    category: "",
+    published_at: null,
     cover_image_url: null,
     cover_image_alt: "",
     author_name: last?.author_name ?? "",

@@ -1,7 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { BLOG_TAG, SLUG_RE, type BlogPost, type PostDraft } from "@/lib/blog";
+import { BLOG_CATEGORIES, BLOG_TAG, readingMinutes, SLUG_RE, type BlogPost, type PostDraft } from "@/lib/blog";
 import { getEditorSession } from "@/lib/blog-admin";
 import { blockingErrors } from "@/lib/blog-seo";
 
@@ -13,6 +13,13 @@ const httpsOrNull = (v: string | null | undefined) => {
   return s.startsWith("https://") ? s : null;
 };
 
+/** An ISO date string, or null if missing or unparseable. */
+function validDate(v: string | null | undefined) {
+  if (!v) return null;
+  const t = Date.parse(v);
+  return Number.isNaN(t) ? null : new Date(t).toISOString();
+}
+
 /** Trims and bounds every field so the database checks never see surprising input. */
 function clean(d: PostDraft): PostDraft {
   return {
@@ -22,6 +29,8 @@ function clean(d: PostDraft): PostDraft {
     description: d.description.trim().slice(0, 300),
     body: d.body.slice(0, 200000),
     tags: [...new Set(d.tags.map((t) => t.trim()).filter(Boolean))].slice(0, 8).map((t) => t.slice(0, 40)),
+    category: BLOG_CATEGORIES.some((c) => c.slug === d.category) ? d.category : "",
+    published_at: validDate(d.published_at),
     cover_image_url: httpsOrNull(d.cover_image_url),
     cover_image_alt: d.cover_image_alt.trim().slice(0, 250),
     author_name: d.author_name.trim().slice(0, 80),
@@ -60,11 +69,13 @@ export async function savePost(id: string | null, draft: PostDraft, intent: Save
     if (errors.length) return { ok: false, error: `Fix before publishing: ${errors.map((e) => e.label).join(" ")}` };
   }
 
-  const row: Partial<BlogPost> = { ...fields };
+  const row: Partial<BlogPost> = { ...fields, reading_minutes: Math.min(120, readingMinutes(fields.body)) };
+  // The editor's publish date wins: a past date back-dates the post, a future date schedules it
+  // (row-level security keeps it hidden until then). Without one, keep the original date, or use now.
+  if (!fields.published_at) delete row.published_at;
   if (intent === "publish") {
     row.status = "published";
-    // Keep the original publish date when re-publishing.
-    row.published_at = existing?.published_at ?? now;
+    row.published_at = fields.published_at ?? existing?.published_at ?? now;
     if (markUpdated && existing?.status === "published") row.modified_at = now;
   } else if (intent === "unpublish") {
     row.status = "draft";

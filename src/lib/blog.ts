@@ -14,6 +14,10 @@ export type BlogPost = {
   /** Markdown. */
   body: string;
   tags: string[];
+  /** One of BLOG_CATEGORIES (slug), or "" if none. */
+  category: string;
+  /** Stored on save from the body, so lists can show it without loading every post. */
+  reading_minutes: number;
   cover_image_url: string | null;
   cover_image_alt: string;
   author_name: string;
@@ -41,6 +45,8 @@ export type PostDraft = Pick<
   | "description"
   | "body"
   | "tags"
+  | "category"
+  | "published_at"
   | "cover_image_url"
   | "cover_image_alt"
   | "author_name"
@@ -51,6 +57,22 @@ export type PostDraft = Pick<
 >;
 
 export const BLOG_PATH = "/blog";
+
+export const BLOG_CATEGORIES = [
+  { slug: "services", name: "Services guides", blurb: "How each media channel works, what it costs and how to buy it well." },
+  { slug: "targeting", name: "Targeting", blurb: "Geotargeting, audiences, contextual and account-based targeting." },
+  { slug: "measurement", name: "Measurement", blurb: "Metrics, attribution, incrementality and budgeting that finance teams trust." },
+  { slug: "case-studies", name: "Case studies", blurb: "How campaigns are planned, run and measured, step by step." },
+  { slug: "industry-news", name: "Industry news", blurb: "Trends, market updates and rule changes that affect media buying." },
+] as const;
+
+export function categoryName(slug: string) {
+  return BLOG_CATEGORIES.find((c) => c.slug === slug)?.name ?? "";
+}
+
+export function categoryHref(slug: string) {
+  return `${BLOG_PATH}/category/${slug}`;
+}
 /** Cache tag on every public blog read; editors' saves expire it. */
 export const BLOG_TAG = "blog";
 export const BLOG_IMAGES_BUCKET = "blog-images";

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { lastModified, postHref } from "@/lib/blog";
+import { BLOG_CATEGORIES, categoryHref, lastModified, postHref } from "@/lib/blog";
 import { getPublishedPosts } from "@/lib/blog-data";
 import { calculatorHref, SIDES, type Side } from "@/lib/calculators/data";
 import { photosForPath } from "@/lib/photos";
@@ -21,5 +21,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = (await getPublishedPosts())
     .filter((p) => !p.noindex)
     .map<MetadataRoute.Sitemap[number]>((p) => ({ url: `${SITE_URL}${postHref(p.slug)}`, lastModified: lastModified(p), changeFrequency: "monthly", priority: 0.7 }));
-  return [...fixed, ...posts];
+  // Category pages that have at least one indexable post.
+  const live = (await getPublishedPosts()).filter((p) => !p.noindex);
+  const categories = BLOG_CATEGORIES.filter((c) => live.some((p) => p.category === c.slug)).map<MetadataRoute.Sitemap[number]>((c) => ({
+    url: `${SITE_URL}${categoryHref(c.slug)}`,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
+  return [...fixed, ...posts, ...categories];
 }

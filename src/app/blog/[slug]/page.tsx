@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { Markdown } from "@/components/blog/Markdown";
 import { PostMeta } from "@/components/blog/PostMeta";
-import { BLOG_PATH, formatPostDate, postHref, readingMinutes } from "@/lib/blog";
+import { BLOG_PATH, categoryHref, categoryName, formatPostDate, postHref, readingMinutes } from "@/lib/blog";
 import { getPublishedPost, getPublishedPosts } from "@/lib/blog-data";
 import { blogPostJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -39,7 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = await getPublishedPost((await params).slug);
   if (!post || !post.published_at) notFound();
-  const more = (await getPublishedPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
+  const others = (await getPublishedPosts()).filter((p) => p.slug !== post.slug);
+  const more = [...others.filter((p) => p.category && p.category === post.category), ...others.filter((p) => !p.category || p.category !== post.category)].slice(0, 3);
 
   return (
     <>
@@ -59,11 +60,21 @@ export default async function PostPage({ params }: Props) {
                   Blog
                 </Link>
               </li>
+              {categoryName(post.category) && (
+                <>
+                  <li aria-hidden>/</li>
+                  <li>
+                    <Link href={categoryHref(post.category)} className="text-accent hover:underline hover:underline-offset-4">
+                      {categoryName(post.category)}
+                    </Link>
+                  </li>
+                </>
+              )}
             </ol>
           </nav>
           <h1 className="mt-5 max-w-5xl text-[clamp(2.25rem,6vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">{post.title}</h1>
           <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{post.description}</p>
-          <div className="mt-6 space-y-2">
+          <div className="mt-6 space-y-3">
             {post.author_name && (
               <p className="font-display font-semibold">
                 By{" "}
@@ -77,7 +88,7 @@ export default async function PostPage({ params }: Props) {
                 {post.author_role && <span className="font-normal text-muted">, {post.author_role}</span>}
               </p>
             )}
-            <PostMeta post={post} minutes={readingMinutes(post.body)} />
+            <PostMeta post={post} minutes={readingMinutes(post.body)} linkCategory />
             {post.modified_at && (
               <p className="text-sm text-muted">
                 Updated <time dateTime={post.modified_at}>{formatPostDate(post.modified_at)}</time>
@@ -128,11 +139,11 @@ export default async function PostPage({ params }: Props) {
           <h2 id="more-h" className="eyebrow text-muted">
             More from the blog
           </h2>
-          <ul className="mt-4 grid max-w-5xl gap-5 md:grid-cols-2">
+          <ul className="mt-4 grid max-w-6xl gap-5 md:grid-cols-3">
             {more.map((p) => (
               <li key={p.id}>
                 <Link href={postHref(p.slug)} className="glass group block h-full rounded-3xl p-6">
-                  <PostMeta post={p} />
+                  <PostMeta post={p} showAuthor />
                   <p className="mt-3 font-display text-xl font-extrabold tracking-[-0.03em] group-hover:text-accent">{p.title}</p>
                 </Link>
               </li>
