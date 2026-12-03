@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { CategoryNav, PostCard } from "@/components/blog/PostCard";
+import { PreferredSourceButton } from "@/components/blog/PreferredSource";
 import { BLOG_PATH } from "@/lib/blog";
 import { getPublishedPosts } from "@/lib/blog-data";
 import { blogIndexJsonLd, pageMetadata } from "@/lib/seo";
@@ -31,6 +32,7 @@ export default async function BlogPage() {
           Practical guides to every media channel, measurement that finance trusts, case studies and the industry news
           that changes how media is bought.
         </p>
+        <PreferredSourceButton className="mt-6" />
       </section>
 
       <div className="wrap border-t-2 border-ink pt-8 pb-20">

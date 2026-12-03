@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { Markdown } from "@/components/blog/Markdown";
 import { PostMeta } from "@/components/blog/PostMeta";
+import { PreferredSourceButton, PreferredSourceCard } from "@/components/blog/PreferredSource";
 import { BLOG_PATH, categoryHref, categoryName, formatPostDate, postHref, readingMinutes } from "@/lib/blog";
 import { getPublishedPost, getPublishedPosts } from "@/lib/blog-data";
 import { blogPostJsonLd, pageMetadata } from "@/lib/seo";
@@ -72,7 +73,7 @@ export default async function PostPage({ params }: Props) {
               )}
             </ol>
           </nav>
-          <h1 className="mx-auto mt-5 max-w-5xl text-balance text-[clamp(2.25rem,6vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">{post.title}</h1>
+          <h1 className="mx-auto mt-6 max-w-4xl text-balance text-[clamp(2.1rem,4.8vw,3.9rem)] leading-[1.08] font-extrabold tracking-[-0.025em]">{post.title}</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl">{post.description}</p>
           <div className="mt-6 space-y-3">
             {post.author_name && (
@@ -89,6 +90,9 @@ export default async function PostPage({ params }: Props) {
               </p>
             )}
             <PostMeta post={post} minutes={readingMinutes(post.body)} linkCategory center />
+            <div className="pt-2">
+              <PreferredSourceButton />
+            </div>
             {post.modified_at && (
               <p className="text-sm text-muted">
                 Updated <time dateTime={post.modified_at}>{formatPostDate(post.modified_at)}</time>
@@ -114,6 +118,7 @@ export default async function PostPage({ params }: Props) {
         <div className="wrap border-t-2 border-ink pt-6 pb-12">
           <div className="mx-auto max-w-3xl min-w-0 text-lg leading-relaxed">
             <Markdown>{post.body}</Markdown>
+            <PreferredSourceCard className="mt-14" />
           </div>
 
           {post.author_name && (post.author_bio || post.author_role) && (
@@ -145,7 +150,7 @@ export default async function PostPage({ params }: Props) {
               <li key={p.id}>
                 <Link href={postHref(p.slug)} className="glass group block h-full rounded-3xl p-6">
                   <PostMeta post={p} showAuthor />
-                  <p className="mt-3 font-display text-xl font-extrabold tracking-[-0.03em] group-hover:text-accent">{p.title}</p>
+                  <p className="mt-3 font-display text-xl leading-[1.25] font-extrabold tracking-[-0.015em] group-hover:text-accent">{p.title}</p>
                 </Link>
               </li>
             ))}

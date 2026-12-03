@@ -12,7 +12,7 @@ export function PostCard({ post, eager = false }: { post: BlogSummary; eager?: b
       )}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <PostMeta post={post} showAuthor />
-        <h2 className="mt-4 text-2xl font-extrabold group-hover:text-accent sm:text-[1.75rem]">{post.title}</h2>
+        <h2 className="mt-4 text-[1.45rem] leading-[1.2] font-extrabold tracking-[-0.015em] group-hover:text-accent sm:text-[1.6rem]">{post.title}</h2>
         <p className="mt-3 text-muted">{post.description}</p>
         <span className="mt-auto pt-6 font-display text-sm font-semibold text-accent-strong">
           Read article <span aria-hidden>→</span>

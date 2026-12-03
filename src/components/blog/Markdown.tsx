@@ -14,10 +14,10 @@ const REL_TITLES = new Set(["sponsored", "ugc", "nofollow"]);
 
 const components: Components = {
   // The post title is the page's only H1, so a "#" in the body becomes a section heading.
-  h1: ({ node: _n, ...p }) => <h2 className="mt-14 mb-4 text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold" {...p} />,
-  h2: ({ node: _n, ...p }) => <h2 className="mt-14 mb-4 text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold" {...p} />,
-  h3: ({ node: _n, ...p }) => <h3 className="mt-10 mb-3 font-display text-xl font-bold tracking-[-0.02em]" {...p} />,
-  h4: ({ node: _n, ...p }) => <h4 className="mt-8 mb-2 font-display text-lg font-bold tracking-[-0.02em]" {...p} />,
+  h1: ({ node: _n, ...p }) => <h2 className="mt-16 mb-5 text-[clamp(1.6rem,3vw,2.15rem)] leading-[1.18] font-extrabold tracking-[-0.02em]" {...p} />,
+  h2: ({ node: _n, ...p }) => <h2 className="mt-16 mb-5 text-[clamp(1.6rem,3vw,2.15rem)] leading-[1.18] font-extrabold tracking-[-0.02em]" {...p} />,
+  h3: ({ node: _n, ...p }) => <h3 className="mt-10 mb-3 font-display text-[1.3rem] leading-snug font-bold tracking-[-0.01em]" {...p} />,
+  h4: ({ node: _n, ...p }) => <h4 className="mt-8 mb-2 font-display text-lg leading-snug font-bold tracking-[-0.01em]" {...p} />,
   p: ({ node: _n, ...p }) => <p className="my-5" {...p} />,
   a: ({ node: _n, href = "", title, children }) => {
     const cls = "font-semibold text-accent-strong underline underline-offset-4 hover:text-accent";
