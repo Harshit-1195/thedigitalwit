@@ -46,9 +46,9 @@ export default async function PostPage({ params }: Props) {
     <>
       <JsonLd data={blogPostJsonLd(post)} />
       <article>
-        <header className="wrap pt-10 pb-10 sm:pt-14 lg:pt-16">
+        <header className="wrap pt-10 pb-10 text-center sm:pt-14 lg:pt-16">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 font-display text-sm font-semibold text-muted">
+            <ol className="flex flex-wrap items-center justify-center gap-2 font-display text-sm font-semibold text-muted">
               <li>
                 <Link href="/" className="hover:text-accent">
                   Home
@@ -72,8 +72,8 @@ export default async function PostPage({ params }: Props) {
               )}
             </ol>
           </nav>
-          <h1 className="mt-5 max-w-5xl text-[clamp(2.25rem,6vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">{post.title}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{post.description}</p>
+          <h1 className="mx-auto mt-5 max-w-5xl text-balance text-[clamp(2.25rem,6vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.05em]">{post.title}</h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl">{post.description}</p>
           <div className="mt-6 space-y-3">
             {post.author_name && (
               <p className="font-display font-semibold">
@@ -88,7 +88,7 @@ export default async function PostPage({ params }: Props) {
                 {post.author_role && <span className="font-normal text-muted">, {post.author_role}</span>}
               </p>
             )}
-            <PostMeta post={post} minutes={readingMinutes(post.body)} linkCategory />
+            <PostMeta post={post} minutes={readingMinutes(post.body)} linkCategory center />
             {post.modified_at && (
               <p className="text-sm text-muted">
                 Updated <time dateTime={post.modified_at}>{formatPostDate(post.modified_at)}</time>
@@ -98,7 +98,7 @@ export default async function PostPage({ params }: Props) {
         </header>
 
         {post.cover_image_url && (
-          <div className="wrap pb-8">
+          <div className="wrap flex justify-center pb-8">
             {/* Above the fold: load eagerly with high priority (Largest Contentful Paint). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -112,12 +112,12 @@ export default async function PostPage({ params }: Props) {
         )}
 
         <div className="wrap border-t-2 border-ink pt-6 pb-12">
-          <div className="max-w-3xl min-w-0 text-lg leading-relaxed">
+          <div className="mx-auto max-w-3xl min-w-0 text-lg leading-relaxed">
             <Markdown>{post.body}</Markdown>
           </div>
 
           {post.author_name && (post.author_bio || post.author_role) && (
-            <section aria-labelledby="author-h" className="glass mt-14 max-w-3xl rounded-3xl p-6 sm:p-7">
+            <section aria-labelledby="author-h" className="glass mx-auto mt-14 max-w-3xl rounded-3xl p-6 sm:p-7">
               <p className="eyebrow text-accent">About the author</p>
               <h2 id="author-h" className="mt-2 text-2xl font-extrabold">
                 {post.author_name}
@@ -136,10 +136,11 @@ export default async function PostPage({ params }: Props) {
 
       {more.length > 0 && (
         <aside aria-labelledby="more-h" className="wrap pb-20">
+          <div className="mx-auto max-w-6xl">
           <h2 id="more-h" className="eyebrow text-muted">
             More from the blog
           </h2>
-          <ul className="mt-4 grid max-w-6xl gap-5 md:grid-cols-3">
+          <ul className="mt-4 grid gap-5 md:grid-cols-3">
             {more.map((p) => (
               <li key={p.id}>
                 <Link href={postHref(p.slug)} className="glass group block h-full rounded-3xl p-6">
@@ -149,6 +150,7 @@ export default async function PostPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          </div>
         </aside>
       )}
     </>

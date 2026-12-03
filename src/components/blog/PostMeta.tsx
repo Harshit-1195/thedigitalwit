@@ -5,7 +5,7 @@ import { categoryHref, categoryName, formatPostDate, type BlogSummary } from "@/
  * Byline row shared by blog cards and the post header: category, author, date, reading time and the top three tags.
  * `minutes` overrides the stored reading time (the post page computes it from the body it already has).
  */
-export function PostMeta({ post, minutes, showAuthor = false, linkCategory = false }: { post: BlogSummary; minutes?: number; showAuthor?: boolean; linkCategory?: boolean }) {
+export function PostMeta({ post, minutes, showAuthor = false, linkCategory = false, center = false }: { post: BlogSummary; minutes?: number; showAuthor?: boolean; linkCategory?: boolean; center?: boolean }) {
   const mins = minutes ?? (post.reading_minutes > 0 ? post.reading_minutes : undefined);
   const cat = categoryName(post.category);
   const parts = [
@@ -20,7 +20,7 @@ export function PostMeta({ post, minutes, showAuthor = false, linkCategory = fal
 
   return (
     <div className="space-y-3 text-sm">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-semibold text-muted">
+      <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-semibold text-muted ${center ? "justify-center" : ""}`}>
         {cat &&
           (linkCategory ? (
             <Link href={categoryHref(post.category)} className="mr-1 rounded-full bg-ink px-3 py-1 text-xs text-white hover:bg-accent-strong">
@@ -37,7 +37,7 @@ export function PostMeta({ post, minutes, showAuthor = false, linkCategory = fal
         ))}
       </div>
       {post.tags.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+        <ul className={`flex flex-wrap gap-1.5 ${center ? "justify-center" : ""}`} aria-label="Tags">
           {post.tags.slice(0, 3).map((t) => (
             <li key={t} className="rounded-full bg-accent-soft px-2.5 py-0.5 font-display text-xs font-semibold">
               {t}
