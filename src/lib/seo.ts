@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { INVESTMENT_PHOTOS, PHOTOS, SERVICE_PHOTOS, TARGETING_PHOTOS, type Photo } from "./photos";
-import { BLOG_PATH, lastModified, postHref, wordCount, type BlogPost, type BlogSummary, categoryName } from "./blog";
+import { BLOG_PATH, categoryHref, categoryName, lastModified, postHref, wordCount, type BlogPost, type BlogSummary } from "./blog";
 import { calculatorHref, getCategory, oneLiner, SIDES, type Side } from "./calculators/data";
 import type { Calculator } from "./calculators/types";
 import { HOME_FAQS, INVESTMENT, PLATFORMS, REGIONS, SERVICES, serviceHref, TARGETING, type Service } from "./agency";
@@ -56,19 +56,46 @@ const PUBLISHER = { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SI
 
 const FREE_OFFER = { "@type": "Offer", price: "0", priceCurrency: "USD" };
 
+const LOGO = { "@type": "ImageObject", "@id": `${SITE_URL}/#logo`, url: `${SITE_URL}/logo.png`, contentUrl: `${SITE_URL}/logo.png`, width: 512, height: 512, caption: SITE.name };
+
+/** The organisation behind the site, in full. Pages reference it by @id. */
+function organization() {
+  return {
+    ...PUBLISHER,
+    logo: LOGO,
+    image: { "@id": LOGO["@id"] },
+    description: SITE.tagline,
+    email: SITE.contactEmail,
+    slogan: "Media that finds the buyer.",
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SITE.contactEmail,
+        url: abs("/contact"),
+        areaServed: ["Americas", "Europe", "GCC", "Asia", "CIS"],
+        availableLanguage: ["English", "Arabic"],
+      },
+    ],
+    knowsAbout: ["Media buying", "Media planning", "Programmatic advertising", "Paid social", "Growth marketing", "Connected TV advertising", "Digital audio advertising", "Retail media", "Digital out-of-home advertising", "Earned media", "Geotargeting", "Marketing measurement"],
+  };
+}
+
 export function siteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      PUBLISHER,
+      organization(),
       { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE.name, url: `${SITE_URL}/`, description: SITE.tagline, publisher: { "@id": PUBLISHER["@id"] }, inLanguage: "en" },
     ],
   };
 }
 
 function breadcrumbs(items: { name: string; path: string }[]) {
+  const last = items[items.length - 1]?.path ?? "/";
   return {
     "@type": "BreadcrumbList",
+    "@id": `${abs(last)}#breadcrumb`,
     itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path) })),
   };
 }
@@ -113,6 +140,52 @@ export function toolJsonLd(path: string) {
   };
 }
 
+/**
+ * A page entry (WebPage or a subtype) tied to the site and its breadcrumb trail, for pages without a
+ * more specific schema. `items` adds an ItemList of the pages it links to, for hub pages.
+ */
+export function pageJsonLd({
+  path,
+  name,
+  description,
+  type = "WebPage",
+  crumbs,
+  items,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  type?: "WebPage" | "ContactPage" | "CollectionPage" | "AboutPage";
+  crumbs: { name: string; path: string }[];
+  items?: { name: string; path: string }[];
+}) {
+  const trail = breadcrumbs(crumbs);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": type,
+        "@id": `${abs(path)}#webpage`,
+        url: abs(path),
+        name,
+        description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_URL}/#site` },
+        about: { "@id": PUBLISHER["@id"] },
+        breadcrumb: { "@id": trail["@id"] },
+        ...(items?.length && {
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: items.length,
+            itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: abs(it.path) })),
+          },
+        }),
+      },
+      trail,
+    ],
+  };
+}
+
 export function blogIndexJsonLd(posts: BlogSummary[]) {
   return {
     "@context": "https://schema.org",
@@ -135,7 +208,9 @@ export function blogPostJsonLd(post: BlogPost) {
   const path = postHref(post.slug);
   const author = {
     "@type": "Person",
+    "@id": `${SITE_URL}/#author-${post.author_name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
     name: post.author_name,
+    worksFor: { "@id": PUBLISHER["@id"] },
     ...(post.author_url ? { url: post.author_url } : {}),
     ...(post.author_role ? { jobTitle: post.author_role } : {}),
     ...(post.author_bio ? { description: post.author_bio } : {}),
@@ -149,10 +224,22 @@ export function blogPostJsonLd(post: BlogPost) {
         description: post.description,
         url: abs(path),
         mainEntityOfPage: abs(path),
-        image: [post.cover_image_url ?? abs("/opengraph-image")],
+        image: post.cover_image_url
+          ? [
+              {
+                "@type": "ImageObject",
+                url: post.cover_image_url,
+                caption: post.cover_image_alt || post.title,
+                // Covers uploaded through the editorial plan are 1600×840.
+                ...(post.cover_image_url.includes("/blog-covers/") && { width: 1600, height: 840 }),
+              },
+            ]
+          : [abs("/opengraph-image")],
+        thumbnailUrl: post.cover_image_url ?? undefined,
         datePublished: post.published_at,
         dateModified: lastModified(post),
         author: post.author_name ? [author] : [{ "@id": PUBLISHER["@id"] }],
+        breadcrumb: { "@id": `${abs(path)}#breadcrumb` },
         publisher: { "@id": PUBLISHER["@id"] },
         keywords: post.tags.join(", "),
         ...(categoryName(post.category) && { articleSection: categoryName(post.category) }),
@@ -163,6 +250,7 @@ export function blogPostJsonLd(post: BlogPost) {
       breadcrumbs([
         { name: "Home", path: "/" },
         { name: "Blog", path: BLOG_PATH },
+        ...(categoryName(post.category) ? [{ name: categoryName(post.category), path: categoryHref(post.category) }] : []),
         { name: post.title, path },
       ]),
     ],
@@ -312,4 +400,20 @@ export function investmentJsonLd() {
       ]),
     ],
   };
+}
+
+export function blogCategoryJsonLd(category: { slug: string; name: string; blurb: string }, posts: BlogSummary[]) {
+  const path = categoryHref(category.slug);
+  return pageJsonLd({
+    path,
+    name: `${category.name}: media buying blog`,
+    description: category.blurb,
+    type: "CollectionPage",
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Blog", path: BLOG_PATH },
+      { name: category.name, path },
+    ],
+    items: posts.map((p) => ({ name: p.title, path: postHref(p.slug) })),
+  });
 }

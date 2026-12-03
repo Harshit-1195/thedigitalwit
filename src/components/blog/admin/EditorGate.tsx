@@ -6,7 +6,7 @@ type Reason = Extract<EditorSession, { ok: false }>["reason"];
 const COPY: Record<Reason, { title: string; body: string }> = {
   "not-configured": { title: "Sign-in isn't set up", body: "Add the Supabase keys to the environment to use the blog CMS." },
   "signed-out": { title: "Sign in to manage the blog", body: "The blog CMS is for editors only." },
-  "not-editor": { title: "This account isn't a blog editor", body: "Ask the site owner to add your account to blog_editors in Supabase." },
+  "not-editor": { title: "This account doesn't have access", body: "The blog CMS and enquiries are limited to the site owner's account. Sign out and sign in with that account to continue." },
   "not-set-up": {
     title: "The blog database isn't set up yet",
     body: "Run supabase/migrations/0002_blog.sql in the Supabase SQL Editor, then reload this page.",

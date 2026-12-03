@@ -223,3 +223,21 @@ describe("lead pop-up copy", () => {
     for (const s of SERVICES) expect(servicePopup(s.slug)?.body, s.slug).toBeTruthy();
   });
 });
+
+describe("structured data", () => {
+  it("builds page breadcrumbs in order with an @id the page points to", async () => {
+    const { pageJsonLd } = await import("./seo");
+    const ld = pageJsonLd({ path: "/contact", name: "Contact", description: "d", type: "ContactPage", crumbs: [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }] });
+    const [page, trail] = ld["@graph"] as unknown as [Record<string, unknown>, { "@id": string; itemListElement: { position: number; name: string }[] }];
+    expect(page["@type"]).toBe("ContactPage");
+    expect((page.breadcrumb as { "@id": string })["@id"]).toBe(trail["@id"]);
+    expect(trail.itemListElement.map((i) => [i.position, i.name])).toEqual([[1, "Home"], [2, "Contact"]]);
+  });
+
+  it("gives the organisation a PNG logo and a sales contact point", async () => {
+    const { siteJsonLd } = await import("./seo");
+    const org = (siteJsonLd()["@graph"] as Record<string, unknown>[]).find((n) => n["@type"] === "Organization") as { logo: { url: string }; contactPoint: { contactType: string }[] };
+    expect(org.logo.url.endsWith("/logo.png")).toBe(true);
+    expect(org.contactPoint[0].contactType).toBe("sales");
+  });
+});
